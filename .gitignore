@@ -1,0 +1,13 @@
+# rendered frames and intermediates (rebuild with the scripts)
+render/
+frames/
+mix.wav
+goosebumps_v1.mp4
+# voice model files (about 350 MB)
+models/
+# secrets and local files
+.env*
+*.pem
+*.key
+__pycache__/
+*.log

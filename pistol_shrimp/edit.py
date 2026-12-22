@@ -53,8 +53,7 @@ add(tick(700,.09),22.75,.35);add(thump(85),23.48,.45);add(rise(1.2,90,300),24.05
 pad=sum(np.sin(2*np.pi*f*tt+p)*(.6+.4*np.sin(2*np.pi*.11*tt+p)) for f,p in((110,0),(164.8,1),(220,2),(277.2,3)))*.010
 mix=v+fx*.5+pad*np.clip(tt/.3,0,1)*np.clip((N/FPS-tt)/.3,0,1);mix=np.tanh(mix*1.05)*.93
 with wave.open('mix.wav','wb') as o:o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes((mix*32767).astype(np.int16).tobytes())
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r',str(FPS),'-i','-','-i','mix.wav','-vf','scale=1080:1920:flags=lanczos,unsharp=5:5:0.4','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-movflags','+faststart','-shortest','pistol_shrimp_v1.mp4'],stdin=subprocess.PIPE)
-for f in range(N):
+def frame(f):
     t=f/FPS;im=np.asarray(grade(Image.fromarray(load('f',f).clip(0,255).astype(np.uint8))),np.float32)
     s=max([ez(c-.14,c,t) if t<c else 1-ez(c,c+.16,t) for c in CUTS]+[0]);im=zoomblur(im,s)
     I=Image.fromarray(im.clip(0,255).astype(np.uint8))
@@ -62,5 +61,9 @@ for f in range(N):
         if a0<=t<b0:I.paste(LY[x],(0,0),LY[x])
     if 2.15<=t<3.9:
         q=TAG.copy();q.putalpha(TAG.getchannel('A').point(lambda v:int(v*min(1,(t-2.15)/.12,(3.9-t)/.15))));I.paste(q,(0,0),q)
-    p.stdin.write(I.tobytes())
-p.stdin.close();p.wait()
+    return I.tobytes()
+from multiprocessing import Pool
+pool=Pool(4)                      # started before ffmpeg so the pipe is not inherited
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r',str(FPS),'-i','-','-i','mix.wav','-vf','scale=1080:1920:flags=lanczos,unsharp=5:5:0.4','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-movflags','+faststart','-shortest','pistol_shrimp_v1.mp4'],stdin=subprocess.PIPE)
+for b in pool.imap(frame,range(N),chunksize=4):p.stdin.write(b)
+p.stdin.close();p.wait();pool.close()

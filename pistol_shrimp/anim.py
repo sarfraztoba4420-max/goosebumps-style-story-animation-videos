@@ -217,5 +217,5 @@ R.resolution_x,R.resolution_y=1080,1920;R.resolution_percentage=SC;R.threads_mod
 sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - High Contrast';sc.view_settings.exposure=-.05;os.makedirs(OUTD,exist_ok=True)
 for f in frames:
     t=f/FPS;z=time.time();frame(t);MO.location=(.05*t,0,.035*t)
-    for n in CA:n.inputs['W'].default_value=.55*t
+    for n in CA:n.inputs['W'].default_value=.05*t
     C.seed=f;y=time.time();R.filepath=f'{OUTD}/f{f:04d}.png';bpy.ops.render.render(write_still=True);print('F',SH,f,round(y-z,1),round(time.time()-y,1),flush=True)

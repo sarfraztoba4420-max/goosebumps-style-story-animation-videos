@@ -12,7 +12,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `splinter/` | Leaving a splinter in | Finished |
 | `spoon/` | The hollow McFlurry spoon | Finished |
 | `vessels/` | The blood vessel length myth | Rendering |
-| `armor/` | Why old armor has a bullet dent | Rendering |
+| `armor/` | Why old armor has a bullet dent | Finished |
 | `blown_vein/` | Why blood tests leave a bruise | Rendering |
 | `bone_graft/` | The bone your body eats | Rendering |
 | `saw/` | The saw that feels your finger | Rendering |

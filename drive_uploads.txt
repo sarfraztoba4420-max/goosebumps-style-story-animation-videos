@@ -8,3 +8,5 @@ splinter/splinter_v2.mp4
 splinter/splinter_post_text.txt
 spoon/spoon_v1.mp4
 spoon/spoon_post_text.txt
+armor/armor_v1.mp4
+armor/armor_post_text.txt

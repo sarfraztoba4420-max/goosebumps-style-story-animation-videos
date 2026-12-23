@@ -14,3 +14,5 @@ vessels/vessels_v1.mp4
 vessels/vessels_post_text.txt
 blown_vein/blown_vein_v1.mp4
 blown_vein/blown_vein_post_text.txt
+bone_graft/bone_graft_v1.mp4
+bone_graft/bone_graft_post_text.txt

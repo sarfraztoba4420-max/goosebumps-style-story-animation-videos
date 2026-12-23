@@ -180,6 +180,12 @@ class Person:
         def f(v):
             q=v.copy();m=v[i].mean(0);q[:,1]=m[1]+(v[:,1]-m[1])*(1-(1-yy)*k);q[:,0]=m[0]+(v[:,0]-m[0])*(1-(1-x)*k);return q
         return f
+    def smile(s,k=1.):
+        """shift of the face points for a happy look; pass it as extra= to act() or pose()"""
+        h=s.h;V=h.V;L=s.lips;d=np.zeros_like(V);b=np.zeros(len(V),bool);b[np.unique(np.concatenate([np.asarray(f) for f,g in zip(h.F,h.G) if g=='body']))]=True
+        for q in(-1,1):
+            for c,r,m in(((q*.25,L[1]+.10,L[2]),(.17,.34,.13),(q*.085,.045,.125)),((q*.40,L[1]+.22,L[2]+.33),(.21,.32,.17),(q*.01,-.045,.055)),((q*.31,L[1]+.42,h.head['eye.L'][2]-.13),(.17,.30,.07),(0,0,.030))): w=np.exp(-(((V-V3(*c))/V3(*r))**2).sum(1));d+=w[:,None]*V3(*m)
+        w=np.exp(-(((V-V3(0,L[1]+.05,L[2]-.03))/V3(.15,.30,.10))**2).sum(1));d+=w[:,None]*V3(0,0,-.035);d[~b]=0;return d*k
     def visible(s,on): show(on,*[p[0] for p in s.parts],*[r[0] for r in s.rigid])
 def woodf(n,k):
     i=np.arange(n*k).reshape(n,k);j=np.roll(i,-1,1);return np.stack([i[:-1],i[1:],j[1:],j[:-1]],-1).reshape(-1,4)

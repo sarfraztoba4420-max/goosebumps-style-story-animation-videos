@@ -9,14 +9,14 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `goosebumps/` | Why you get goosebumps | Finished |
 | `pistol_shrimp/` | The shrimp that fires a bubble | Finished |
 | `stitches/` | Stitches that vanish inside you | Finished |
-| `splinter/` | Leaving a splinter in | Rendering |
+| `splinter/` | Leaving a splinter in | Finished |
 | `spoon/` | The hollow McFlurry spoon | Rendering |
 | `vessels/` | The blood vessel length myth | Rendering |
 | `armor/` | Why old armor has a bullet dent | Rendering |
 | `blown_vein/` | Why blood tests leave a bruise | Rendering |
-| `bone_graft/` | The bone your body eats | Script and voice done |
-| `saw/` | The saw that feels your finger | Script and voice done |
-| `dice/` | How casinos catch loaded dice | Script and voice done |
+| `bone_graft/` | The bone your body eats | Rendering |
+| `saw/` | The saw that feels your finger | Rendering |
+| `dice/` | How casinos catch loaded dice | Rendering |
 | `trunk/` | The glowing handle in a car trunk | Script and voice done |
 | `skin_tag/` | What is inside a skin tag | Script and voice done |
 

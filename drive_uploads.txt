@@ -12,3 +12,5 @@ armor/armor_v1.mp4
 armor/armor_post_text.txt
 vessels/vessels_v1.mp4
 vessels/vessels_post_text.txt
+blown_vein/blown_vein_v1.mp4
+blown_vein/blown_vein_post_text.txt

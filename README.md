@@ -11,7 +11,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `stitches/` | Stitches that vanish inside you | Finished |
 | `splinter/` | Leaving a splinter in | Finished |
 | `spoon/` | The hollow McFlurry spoon | Finished |
-| `vessels/` | The blood vessel length myth | Rendering |
+| `vessels/` | The blood vessel length myth | Finished |
 | `armor/` | Why old armor has a bullet dent | Finished |
 | `blown_vein/` | Why blood tests leave a bruise | Rendering |
 | `bone_graft/` | The bone your body eats | Rendering |

@@ -2,3 +2,5 @@ goosebumps/goosebumps_v2.mp4
 goosebumps/goosebumps_post_text.txt
 pistol_shrimp/pistol_shrimp_v1.mp4
 pistol_shrimp/pistol_shrimp_post_text.txt
+stitches/stitches_v1.mp4
+stitches/stitches_post_text.txt

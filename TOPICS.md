@@ -1,6 +1,14 @@
 # Topic ideas
 
-Original topics only: the reference reels are used for style, never for topic, script or footage.
+The script, pictures, title and wording are always our own. Footage, scripts and titles are never copied.
+
+## In production: our own version of topics that went viral
+Stitches, splinters, the McFlurry spoon, blood vessel length, armor against bullets, blown veins, bone grafts, saws that stop for fingers, loaded dice, the car trunk handle, skin tags. All 11 scripts are fact-checked.
+
+Still open from the same list: a stray bullet, revolving doors, a dog walking upright.
+
+# New ideas
+
 None of these are fact-checked yet. Each gets checked before its script is written.
 
 Checked against the Zack D. Films fan wiki on 2026-12-23, through web search only. "Not found" is not

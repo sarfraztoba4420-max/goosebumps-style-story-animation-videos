@@ -20,3 +20,5 @@ dice/dice_v1.mp4
 dice/dice_post_text.txt
 saw/saw_v1.mp4
 saw/saw_post_text.txt
+trunk/trunk_v1.mp4
+trunk/trunk_post_text.txt

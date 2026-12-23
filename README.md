@@ -17,7 +17,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `bone_graft/` | The bone your body eats | Finished |
 | `saw/` | The saw that feels your finger | Finished |
 | `dice/` | How casinos catch loaded dice | Finished |
-| `trunk/` | The glowing handle in a car trunk | Rendering |
+| `trunk/` | The glowing handle in a car trunk | Finished |
 | `skin_tag/` | What is inside a skin tag | Rendering |
 
 ## Setup

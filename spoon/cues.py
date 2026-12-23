@@ -12,3 +12,6 @@ SFX=[('squish',.14,.40,dict(d=.5)),('squish',.62,.42,dict(d=.45)),('squish',1.08
  *[('clink',16.15+.07*i,.10+.05*((i*7)%5)/5,dict(f=1500+((i*613)%900))) for i in range(24)],('rise',16.3,.22,dict(d=1.6)),
  ('boom',18.38,.55),('motor',18.12,.13,dict(d=2.2)),('pop',20.37,.55),('whoosh',20.42,.45,dict(d=.4)),('thump',20.74,.65),('clink',21.21,.65),('ding',21.24,.25),('motor',21.25,.22,dict(d=.5)),
  ('ding',21.95,.24,dict(f=660)),('rise',22.4,.12,dict(d=1.2)),('ding',23.86,.30,dict(f=990)),('boom',24.72,.38)]
+# the follow ending
+CUT.append(29.7);CAPS+='|'+"Now you're in|on the *secret.*|*Follow,*|so you don't *miss*|the next one."
+SFX+=[('pop',27.45,0.75),('ding',27.5,0.55),('ding',27.62,0.4,dict(f=1320)),('rise',26.45,0.1,dict(d=0.9)),('motor',25.5,0.1,dict(d=1.9)),('whoosh',27.2,0.4,dict(d=0.35))]

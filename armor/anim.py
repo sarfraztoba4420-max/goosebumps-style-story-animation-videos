@@ -164,4 +164,6 @@ def L_():                                               # Paris
     def fr(t):
         u=S(23.0,25.7,t);v=u**1.35;hc=(c+c2)/2;look(lerp((5.0,-24.5,14.2),(HX+.03,-3.35,HZ-.02),v),lerp((.0,0,12.4),(HX-.35,8,HZ+.45),S(23.2,25.2,t)),lerp(44,34,v),t,.002,roll=lerp(.05,0,u))
     return fr
-if __name__=='__main__': run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_,L=L_),CUT,exposure=-.05)
+if __name__=='__main__':
+    import follow;Z_=lambda:follow.ending(25.95,28.01,30.55,follow.bullet)
+    run({**dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_,L=L_),'Z':Z_},CUT+[30.55],exposure=-.05)

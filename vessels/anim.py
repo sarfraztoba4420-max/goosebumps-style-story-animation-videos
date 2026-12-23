@@ -164,4 +164,6 @@ def K_():                                               # ... and squeeze throug
     def fr(t):
         q=t-24.3;x=9.2*(i-7.)+17.*q+.9*np.sin(6*t+i*2.1)*.5;cells(rb,x,t,g,46);u=S(24.0,27.2,t);look(lerp(lerp((2,-32,6),(48,-44,9),u),lerp((40,-46,8),(80,-25,5),u),u),lerp((13,0,0),(51,0,0),u),46,t,.004,roll=lerp(.06,-.06,u))
     return fr
-if __name__=='__main__': run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_),CUT,exposure=-.05)
+if __name__=='__main__':
+    import follow;Z_=lambda:follow.ending(26.95,29.77,31.4,follow.cells,top=(.55,.10,.12),low=(.14,.012,.03))
+    run({**dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_),'Z':Z_},CUT+[31.4],exposure=-.05)

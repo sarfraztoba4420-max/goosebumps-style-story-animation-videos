@@ -174,4 +174,6 @@ def K_():                                               # what is left is you
         lk=1-S(24.70,24.95,t);p.act({'head':[((0,0,1),-24*lk),((1,0,0),-5*lk-6*k)],'neck01':((0,0,1),-10*lk),'upperleg01.R':((1,0,0),-24*hop),'lowerleg01.R':((1,0,0),46*hop),'upperleg01.L':((1,0,0),-10*hop),'lowerleg01.L':((1,0,0),24*hop)},(1.9,0,hop),0,H,extra=p.smile(S(24.60,24.95,t)),gaze=lerp((-.45*0-.3,-1,.1),(0,-1,0),1-lk))
         f=1-S(24.35,25.15,t);g.set((-3.3,1.2,8.6+2.6*S(24.2,25.3,t)**1.5),t,f);sp.set(c+V3(0,0,1.5*S(24.2,25.3,t)),t-t0,.75,(0,0,3.0),.7);u=S(24.1,26,t);look(lerp((-4.5,-41,13.5),(2.2,-34,11.0),u),lerp((-.9,0,10.4),(1.2,0,10.6),S(24.4,25.4,t)),50,t,.004,roll=lerp(-.04,.04,u))
     return fr
-if __name__=='__main__': run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_),CUT,exposure=-.05)
+if __name__=='__main__':
+    import follow;Z_=lambda:follow.ending(25.95,29.25,30.4,follow.stamp(lambda:femur('ff'),5.05,.80,0.,lean=.35),top=(.10,.42,.70),low=(.012,.10,.26))
+    run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_,Z=Z_),CUT+[30.4],exposure=-.05)

@@ -201,4 +201,6 @@ def M_():                                               # and then, his own fing
     def fr(t):
         q=max(t-T,0);s.blade(t,T);sh=(1-S(T,T+.1,t));x=lerp(-2.75,-2.02,S(23.4,T,t))-.35*S(T+.02,T+.2,t);z=8.92+.012*math.sin(37*t)*sh+.35*S(T+.05,T+.3,t);hp=S(T+.12,T+.34,t);s.p.act({'spine03':((1,0,0),9),'neck01':[((1,0,0),4),((0,0,1),-22*hp-4)],'head':[((1,0,0),6*(1-hp)),((0,0,1),-20*hp-6)],'jaw':((1,0,0),(3.5+1.2*math.sin(21*t))*sh)},(-4.55,.42,-3.75),math.pi/2,{'R':dict(at=(x,-.16,z),x=(1,.10,-.10),z=(.10,-.10,1),pole=(-.3,-1,-.5),curl=(.03,.72,.80,.85),thumb=(.70,.5))},gaze=lerp((1.,-.12,-.75),(.55,-1,-.05),hp),extra=s.p.smile(lerp(-.55,1.,hp)));d.set(P,np.full(n,q),.9,(0,-.3,1.4),.5,2.2);k=math.exp(-7*q)*(q>0);gl.scale=(max(.62*k,1e-3),)*3;setalpha(MC['bgm'],.62*k);show(k>.02,gl);j=.05*math.exp(-7*q)*math.sin(48*q)*(q>0);u=S(23.4,T,t);look(lerp((3.3,-10.2,12.0),(2.6,-8.3,11.3),u)+V3(0,0,j),lerp((-1.75,0,10.75),(-1.70,0,10.7),u),50,t,.004,roll=lerp(.07,-.05,u))
     return fr
-if __name__=='__main__': run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_,L=L_,M=M_),CUT,exposure=-.05)
+if __name__=='__main__':
+    import follow;Z_=lambda:follow.ending(25.5,26.98,27.95,follow.finger(name='fo'))
+    run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_,L=L_,M=M_,Z=Z_),CUT+[27.95],exposure=-.05)

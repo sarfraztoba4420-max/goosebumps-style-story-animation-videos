@@ -7,3 +7,6 @@ SFX=[('scrape',.05,.30,dict(d=.7)),('squish',.35,.45),('heart',1.1,.30),('heart'
  ('heart',10.0,.35),('heart',10.45,.40),('rise',10.6,.30,dict(d=1.45,a=70,b=280)),('squish',11.05,.4,dict(d=.25)),('squish',11.43,.4,dict(d=.25)),('squish',11.77,.45,dict(d=.25)),('pop',12.03,.80,dict(f=180,d=.18)),('splash',12.06,.45),('fizz',12.3,.14,dict(d=.9,rate=50)),('whoosh',12.15,.5,dict(f=1500)),
  ('whoosh',13.45,.35,dict(d=.9,f=500)),('ding',15.06,.20,dict(f=880)),('squish',15.3,.35,dict(d=.7)),('squish',16.6,.50,dict(d=.9)),('squish',17.4,.45,dict(d=.8)),('zipp',18.6,.30,dict(d=.7)),('zipp',19.1,.28,dict(d=.7)),
  *[('thump',20.80+.2*i,.42,dict(f=110)) for i in range(6)],*[('clink',20.80+.2*i,.10,dict(f=900)) for i in range(6)],('boom',21.80,.45),('tick',22.62,.30,dict(f=1200)),('tick',23.3,.30,dict(f=1200)),('tick',24.0,.32,dict(f=1200))]
+# the follow ending
+CUT.append(28.2);CAPS+='|'+'So *follow,*|before your *body*|hides something *else*|from you.'
+SFX+=[('pop',25.62,0.75),('ding',25.67,0.55),('ding',25.79,0.4,dict(f=1320)),('rise',24.62,0.1,dict(d=0.9)),('whoosh',25.35,0.4,dict(d=0.35))]

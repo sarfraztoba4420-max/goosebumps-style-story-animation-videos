@@ -87,7 +87,8 @@ class Person:
             for g in('helper-upper-teeth','helper-lower-teeth'):s.add(g[7:],[f for f,k in zip(h.F,h.G) if k==g],mat('teeth',(.90,.87,.78),.2,coat=.6),None,1)
             s.add('tongue',[f for f,k in zip(h.F,h.G) if k=='helper-tongue'],mat('tongue',(.62,.12,.11),.3,coat=.6),None,1)
             if brows:s.browl(haircol)
-            if hair:s.hair(hair,haircol)
+            if hair=='flow':s.flow(haircol)
+            elif hair:s.hair(hair,haircol)
         if head: t=h.V[np.unique(np.concatenate([np.asarray(f) for f,g in zip(h.F,h.G) if g=='helper-upper-teeth']))];z=t[:,2].min()+.02;s.lips=s.cast((0,-6,z),(0,1,0))[0]
         s.pose({})
     def mouth(s,C):
@@ -147,6 +148,24 @@ class Person:
             cut=(7.05 if kind=='bob' else 6.3);dz=np.maximum(-D[...,2],1e-3);t=.15+.12*sm(8.7,7.9,z);R=r+t;side=sm(.75,-.55,D[...,2]);wide=1.06+.10*sm(-.2,-.8,D[...,2]);R=np.maximum(R,wide*side);R=np.where(D[...,2]<-.05,np.minimum(R,(c[2]-oz-cut)/dz),R)
             Y=c+D*R[...,None];X2,Y2,Z2=np.abs(Y[...,0]),Y[...,1]-oy,Y[...,2]-oz;face=sm(-.55,-.80,Y2)*sm(.80,.70,X2-.10*sm(8.0,7.2,Z2))*sm(9.12-.50*ax**2,9.04-.50*ax**2,Z2);R=R+(.06*(st-.47)+.12*(cl-.5))*(1-face);R=R*(1-face)+(np.minimum(r,1.0)-.30)*face
         col=np.asarray(col);C=mix(np.broadcast_to(col*.55,T.shape+(3,)),col*2.1,np.clip((st-.30)*1.9,0,1));o=mesh(s.n+'hair',(c+D*R[...,None]).reshape(-1,3),woodf(nT,nP),mat('hair_'+s.n,rough=.42,coat=.25,attr=True),C.reshape(-1,3));s.rigid.append((o,V3(0,0,0),'head'))
+    def flow(s,col,end=6.62,n=58,part=.16,seed=4):
+        """shoulder-long hair made of strands that fall to both sides of a parting"""
+        e=s.h.head['eye.L'];oz=e[2]-8.22;oy=e[1]+1.30;c=V3(0,-.42+oy,8.35+oz);g=np.random.default_rng(seed);el=np.linspace(-1.2,1.571,30);az=np.linspace(-math.pi,math.pi,61);R=np.zeros((30,61))
+        for i,a in enumerate(el):
+            for j,b in enumerate(az): h=s.cast(tuple(c),(math.cos(a)*math.sin(b),-math.cos(a)*math.cos(b),math.sin(a)));R[i,j]=1.05 if h is None else min(np.linalg.norm(h[0]-c),1.2)
+        for _ in range(4):R[1:-1]=(R[:-2]+2*R[1:-1]+R[2:])/4;R[:,1:-1]=(R[:,:-2]+2*R[:,1:-1]+R[:,2:])/4
+        def rad(d):
+            a=np.arcsin(np.clip(d[:,2],-1,1));b=np.arctan2(d[:,0],-d[:,1]);i=np.clip((a-el[0])/(el[1]-el[0]),0,28.999);j=np.clip((b-az[0])/(az[1]-az[0]),0,59.999);i0,j0=i.astype(int),j.astype(int);fi,fj=i-i0,j-j0;return (R[i0,j0]*(1-fj)+R[i0,j0+1]*fj)*(1-fi)+(R[i0+1,j0]*(1-fj)+R[i0+1,j0+1]*fj)*fi
+        P=[];W=[];C=[];nu,nv=18,16;u=np.linspace(0,1,nu);v=np.linspace(0,1,nv+1)[1:]
+        for lay in range(3):
+            for q in(-1,1):
+                for i in range(n):
+                    k=np.clip((i+g.uniform(-.4,.4))/(n-1),0,1);ps=lerp(-.93,.95,k);d0=nrm(V3(part*(1-.5*k)+q*.012,math.sin(ps),math.cos(ps)));f=lerp(1.18,3.10,k**.92)+g.normal(0,.03);el1=lerp(-.28,-.06,k)+g.normal(0,.03);d1=V3(q*math.cos(el1)*math.sin(f),-math.cos(el1)*math.cos(f),math.sin(el1));om=math.acos(np.clip(d0@d1,-1,1));w=u**.9;D=(np.sin((1-w)*om)[:,None]*d0+np.sin(w*om)[:,None]*d1)/math.sin(om);D/=np.linalg.norm(D,axis=1)[:,None]
+                    off=.035+.055*lay+g.uniform(0,.03)+.085*np.sin(np.clip(w*1.25,0,1)*math.pi)**.8*(.6+.4*k);a=c+D*(rad(D)+off)[:,None];p1=a[-1];o=nrm(V3(d1[0],d1[1],0));z1=end+oz+g.normal(0,.05)-.22*k*(1-k)*4*.3-.12*lay*0;t=np.clip(a[-1]-a[-2],-9,9);sl=np.linalg.norm(t);H=p1[2]-z1;b=np.stack([p1[0]+0*v,p1[1]+0*v,p1[2]-H*v],1)+o[None]*((.10*np.sin(v*math.pi*.9)-.17*v**3)*(1-.25*lay))[:,None]+np.cross(o,V3(0,0,1))[None]*(.035*np.sin(v*7+i*.55+lay))[:,None]
+                    q_=np.concatenate([a,b]);
+                    for _ in range(3):q_[nu-4:nu+5]=(q_[nu-5:nu+4]+2*q_[nu-4:nu+5]+q_[nu-3:nu+6])/4
+                    L=np.linspace(0,1,nu+nv);P.append(q_);W.append((.060+.010*g.random())*np.clip(L*9+.35,0,1)*np.clip((1-L)*5+.30,0,1));m=np.clip(.62+.55*g.random()+.35*np.exp(-((L-.36)/.13)**2),0,2.);C.append(np.asarray(col)[None]*m[:,None])
+        o=tubes(s.n+'hair',P,W,mat('hair_'+s.n,rough=.36,coat=.30,attr=True),7,C);s.rigid.append((o,V3(0,0,0),'head'))
     def pose(s,P,loc=(0,0,0),rz=0.,rot=None,gaze=(0,-1,0),warp=None,extra=None):
         """moves everything; the feet stay at loc. gaze: direction the eyes look, in head coordinates (or one per eye: left, right). warp: extra change of the points"""
         h=s.h;v=h.pose(P,extra);v=v if warp is None else warp(v);R=np.array(Matrix.Rotation(rz,3,'Z')) if rot is None else np.asarray(rot);b=V3(0,0,h.V[h.G_body][:,2].min()) if hasattr(h,'G_body') else V3(0,0,-8.45);tf=lambda p:(p-b)@R.T+np.asarray(loc,float);s.tf=tf

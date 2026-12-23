@@ -126,4 +126,6 @@ def H_():                                               # the prisoner
             for j in range(3): a=z*2.6+TAU*j/3+i;Q.append(np.stack([x+sh+.115*np.cos(a),-.62+.115*np.sin(a),z+g],1));Rr.append(np.full(150,.135))
         tubes('bars',Q,Rr,W_,10);k=S(20.2,22.6,t);b=.10*math.exp(-9*abs(t-21.78))*math.sin(70*t);look(lerp((2.8,-14.6,1.6),(-1.6,-11.4,.4),k)+V3(0,0,b),(0,0,0),50,t,.004,roll=lerp(.06,-.04,k))
     return fr
-if __name__=='__main__': run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_),CUT,exposure=-.05)
+if __name__=='__main__':
+    import follow;Z_=lambda:follow.ending(24.8,25.62,28.2,follow.stamp(lambda:splinter('fsp',7.,.42,2),0.,1.,0.))
+    run({**dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_),'Z':Z_},CUT+[28.2],exposure=-.05)

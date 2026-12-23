@@ -148,4 +148,6 @@ def L_():                                               # what makes it brown
         for i,(e,p) in enumerate(zip(ey,pu)): sg=-1 if i==0 else 1;c=V3(sg*.58,-1.98-.0*i,2.55*sq);z=S(24.55,24.8,t);gx=.16*math.sin(3*(t-24.6));put(e,c,(0,0,0),(z+1e-3,.7*z+1e-3,(z+1e-3)*(1-.92*bl)));put(p,c+V3(gx,-.30,.05-.25*(1-S(24.6,25.0,t))*0),(0,0,0),(z+1e-3,.6*z+1e-3,(z+1e-3)*(1-.92*bl)))
         a_=max(t-24.95,0);sk.set(V3(0,0,2.7)+sd*(2.4+4.5*(1-math.exp(-3*a_)))+V3(0,0,-1.2*a_*a_),ss*(0<a_<1.1)*math.exp(-1.2*a_)*(1+.5*np.sin(20*t+np.arange(ns)))+1e-5);v=S(23.2,25.7,t);look(lerp((-4.2,-23,8.2),(2.4,-15.5,5.0),v),lerp((0,0,4.4),(0,0,2.35),S(23.5,24.4,t)),50,t,.005,roll=lerp(-.08,.05,v))
     return fr
-if __name__=='__main__': run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_,L=L_),CUT,exposure=-.05)
+if __name__=='__main__':
+    import follow;Z_=lambda:follow.ending(25.9,27.88,29.4,follow.finger(name='fo',glove=(.06,.36,.62)),top=(.62,.34,.80),low=(.20,.10,.42))
+    run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_,L=L_,Z=Z_),CUT+[29.4],exposure=-.05)

@@ -13,3 +13,6 @@ SFX=[('motor',0,.42,dict(d=3.1,f=120,g=300)),('fizz',.02,.34,dict(d=1.75,rate=16
  ('pop',18.66,.26),('whoosh',18.92,.28,dict(d=.35)),('squish',19.22,.26,dict(d=.2)),('ding',19.56,.32),
  ('motor',20.45,.24,dict(d=2.15,f=115,g=115)),('squish',22.30,.18,dict(d=.25)),('thump',22.60,1.0),('crack',22.60,.80,dict(d=.25,f=120)),('boom',22.61,.50),('ding',23.02,.22),
  ('motor',23.45,.24,dict(d=1.45,f=115,g=135)),('heart',23.62,.42),('heart',24.10,.46),('heart',24.50,.50),('rise',23.6,.26,dict(d=1.3,a=150,b=560)),('thump',24.90,1.0),('crack',24.90,.80,dict(d=.25,f=120)),('boom',24.91,.50),('ding',25.12,.24)]
+# the follow ending
+CUT.append(27.95);CAPS+='|'+'Now use|*your* finger,|and hit *follow.*'
+SFX+=[('pop',26.98,0.75),('ding',27.03,0.55),('ding',27.15,0.4,dict(f=1320)),('rise',25.98,0.1,dict(d=0.9)),('whoosh',26.72,0.35,dict(d=0.35))]

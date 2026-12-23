@@ -13,3 +13,6 @@ SFX=[('whoosh',.02,.45,dict(d=1.3,f=480)),('ding',.62,.22,dict(f=700)),('clink',
  ('scrape',20.5,.12,dict(d=.35)),('boom',21.18,1.0),('crack',21.18,.7),('whoosh',21.25,.6,dict(d=.7,f=260)),
  ('crack',22.30,1.0),('boom',22.30,.9),('clink',22.32,.7),('crack',22.86,.7),('clink',22.9,.6),('clink',23.02,.4),
  ('whoosh',23.3,.35,dict(d=1.6,f=350)),('ding',24.7,.38,dict(f=840))]
+# the follow ending
+CUT.append(30.55);CAPS+='|'+"Not many people|hear *that* part.|*Follow,*|and you'll hear|the next one *first.*"
+SFX+=[('pop',28.01,0.75),('ding',28.06,0.55),('ding',28.18,0.4,dict(f=1320)),('rise',27.01,0.1,dict(d=0.9)),('whoosh',27.75,0.5,dict(d=0.35)),('clink',28.01,0.6,dict(f=1500)),('crack',28.01,0.35)]

@@ -146,4 +146,6 @@ def J_():                                               # a museum piece
     def fr(t):
         z=6.4+.35*math.sin(1.9*t);sp.matrix_world=Matrix.Translation((0,0,z))@Matrix.Rotation(.10,4,'Y')@Matrix.Rotation(1.15*(t-21.8)-.6,4,'Z');dst.set(mp+np.stack([.5*np.sin(.7*t+mp[:,2]),.3*np.cos(.6*t+mp[:,0]),.6*np.sin(.5*t+mp[:,1])],1),.05+.03*np.sin(3*t+mp[:,0]*3));u=S(21.6,25.6,t);look(lerp((-13,-36,14),(8,-46,8),u),lerp((0,0,9.6),(0,0,3.6),u),47,t,.004,roll=lerp(-.05,.03,u))
     return fr
-if __name__=='__main__': run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=Hh,I=I_,J=J_),CUT,exposure=-.05)
+if __name__=='__main__':
+    import follow;Z_=lambda:follow.ending(25.45,27.45,29.7,follow.stamp(lambda:spoon('sp'),13.,.50,7.5))
+    run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=Hh,I=I_,J=J_,Z=Z_),CUT+[29.7],exposure=-.05)

@@ -12,3 +12,6 @@ SFX=[('whoosh',.02,.40,dict(d=.55)),('squish',.50,.30,dict(d=.25)),('pop',.76,.3
  ('thump',16.15,.40),('thump',17.0,.40),('thump',18.12,.40),('rise',16.7,.16,dict(d=1.9,a=120,b=360)),
  ('heart',19.55,.42),('heart',20.35,.42),('heart',21.10,.42),('zipp',19.45,.18,dict(d=1.9)),('squish',21.85,.32,dict(d=.6)),('squish',22.45,.32,dict(d=.7)),('fizz',22.0,.14,dict(d=1.2,rate=50)),
  ('whoosh',23.42,.45,dict(d=.6)),('splash',24.0,.45),('pop',24.02,.40,dict(f=260)),('rise',24.05,.24,dict(d=.9,a=130,b=420)),('squish',24.1,.40,dict(d=.8)),('pop',24.60,.32,dict(f=420)),('ding',24.97,.28),('tick',25.34,.25)]
+# the follow ending
+CUT.append(29.4);CAPS+='|'+"*Sorry.*|You can't|*unlearn* that.|*Follow* for|the next one."
+SFX+=[('pop',27.88,0.75),('ding',27.93,0.55),('ding',28.05,0.4,dict(f=1320)),('rise',26.88,0.1,dict(d=0.9)),('whoosh',27.62,0.35,dict(d=0.35))]

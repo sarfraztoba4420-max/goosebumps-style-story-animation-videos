@@ -17,7 +17,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `bone_graft/` | The bone your body eats | Rendering |
 | `saw/` | The saw that feels your finger | Rendering |
 | `dice/` | How casinos catch loaded dice | Rendering |
-| `trunk/` | The glowing handle in a car trunk | Script and voice done |
+| `trunk/` | The glowing handle in a car trunk | Rendering |
 | `skin_tag/` | What is inside a skin tag | Script and voice done |
 
 ## Setup
@@ -35,7 +35,7 @@ Every reel folder holds `script.txt`, `voice.wav`, `words.json` (time of each wo
 4. Finished video: `python3 edit.py REEL`
 5. Checks: `python3 check.py REEL` (size, length, frozen or black pictures, loudness, flicker, and speech recognition against the script)
 
-Shared code: `kit.py` (scene, materials, shapes, camera), `flesh.py` (skin and cells), `props.py` (objects), `human.py` and `people.py` (people), `sound.py` (sound effects).
+Shared code: `kit.py` (scene, materials, shapes, camera), `flesh.py` (skin and cells), `props.py` (objects), `human.py` and `people.py` (people), `car.py` (car with an opening trunk), `follow.py` (the follow button at the end of a reel), `sound.py` (sound effects). `addline.py` adds the spoken follow line to a narration.
 
 The first two reels have their own older scripts inside their folders. `pistol_shrimp/shrimp.py` reuses code from `goosebumps/scene.py`, so keep both.
 

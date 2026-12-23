@@ -13,3 +13,6 @@ SFX=[('whoosh',.05,.5,dict(d=1.1,f=500)),('squish',.3,.35,dict(d=.9)),('whoosh',
  ('zipp',16.05,.45,dict(d=1.15)),('rise',16.05,.25,dict(d=1.15,a=420,b=90)),('pop',17.24,.5,dict(f=240)),('ding',17.3,.2,dict(f=990)),
  *[('heart',18.4+.62*i,.42) for i in range(3)],('whoosh',18.4,.45,dict(d=1.7,f=420)),('whoosh',20.4,.40,dict(d=1.8,f=380)),('pop',20.97,.4),
  ('squish',22.5,.45,dict(d=.7)),('squish',23.3,.50,dict(d=.7)),('pop',23.9,.35,dict(f=200,d=.14)),*[('squish',24.4+.54*i,.42,dict(d=.42)) for i in range(4)],*[('pop',24.62+.54*i,.40,dict(f=210+25*i,d=.13)) for i in range(4)],('heart',26.2,.35)]
+# the follow ending
+CUT.append(31.4);CAPS+='|'+'You just *outsmarted*|a *hundred* year|old *myth.*|*Follow* for|the next one.'
+SFX+=[('pop',29.77,0.75),('ding',29.82,0.55),('ding',29.94,0.4,dict(f=1320)),('rise',28.77,0.1,dict(d=0.9)),('squish',29.75,0.5,dict(d=0.4)),('whoosh',29.5,0.4,dict(d=0.35))]

@@ -12,3 +12,6 @@ SFX=[('whoosh',.05,.36,dict(d=.55)),('thump',.81,.62),('clink',.81,.34,dict(f=15
  ('zipp',19.40,.24,dict(d=.6)),*[('tick',20.0+.10*i,.18,dict(f=1200)) for i in range(4)],('thump',20.52,.95),('crack',20.52,.50,dict(d=.2,f=150)),
  ('motor',21.1,.20,dict(d=2.35,f=90,g=90)),('scrape',21.2,.20,dict(d=.7)),*[('thump',a,.85) for a in(22.42,22.90,23.36)],*[('crack',a,.42,dict(d=.15,f=170)) for a in(22.42,22.90,23.36)],*[('scrape',a+.14,.18,dict(d=.25)) for a in(22.42,22.90)],
  ('scrape',23.75,.18,dict(d=1.0)),('heart',23.9,.38),('heart',24.5,.42),('whoosh',24.88,.36,dict(d=.2)),('thump',25.04,1.0),('boom',25.05,.45),('rise',25.06,.30,dict(d=.25,a=620,b=930)),('rise',25.32,.30,dict(d=.25,a=930,b=620))]
+# the follow ending
+CUT.append(29.75);CAPS+='|'+"Now you know|their *tricks.*|*Follow,*|and you'll see|the next one *coming.*"
+SFX+=[('pop',27.34,0.75),('ding',27.39,0.55),('ding',27.51,0.4,dict(f=1320)),('rise',26.34,0.1,dict(d=0.9)),('whoosh',27.08,0.4,dict(d=0.35)),('thump',27.34,0.4),('clink',27.36,0.3,dict(f=2100))]

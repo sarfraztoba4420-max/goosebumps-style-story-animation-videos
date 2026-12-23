@@ -163,4 +163,6 @@ def F_():                                               # healed skin under tens
             q=.18*math.sin(5*t)*S(21,21.5,t);arrow('ar%d'%sd,(0,0,0),(sd,0),1.7,.24,y=0);o=bpy.data.objects['ar%d'%sd];put(o,(sd*(3.0+q+st),-.9,1.45),s=max(spring(21.1,t,.5,12),1e-3))
         q=S(19.4,25.6,t);look(lerp((1.2,-15.5,10.2),(-.6,-12.6,9.6),q),lerp((0,2.0,-.5),(0,2.0,-.35),q),lerp(47,51,S(22.8,25.5,t)),t,.004)
     return fr
-if __name__=='__main__': run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_),CUT,exposure=-.05)
+if __name__=='__main__':
+    import follow;Z_=lambda:follow.ending(25.5,28.46,29.95,follow.stitch)
+    run({**dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_),'Z':Z_},CUT+[29.95],exposure=-.05)

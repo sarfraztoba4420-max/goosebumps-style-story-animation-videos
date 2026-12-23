@@ -13,3 +13,6 @@ SFX=[('whoosh',.05,.40,dict(d=.9,f=520)),('zipp',.15,.22,dict(d=.7)),('boom',.96
  *[('tick',19.55+.2045*i,.20,dict(f=1100+30*i)) for i in range(12)],('squish',19.8,.26,dict(d=.6)),('squish',20.5,.26,dict(d=.6)),('squish',21.2,.26,dict(d=.6)),
  ('fizz',22.1,.18,dict(d=1.7,rate=60,lo=900,hi=2600)),('whoosh',23.2,.30,dict(d=.8,f=600)),
  ('whoosh',24.28,.32,dict(d=.9,f=500)),('ding',24.40,.15,dict(f=1180)),('whoosh',24.92,.34,dict(d=.35)),('pop',25.05,.35),('ding',25.30,.28),('thump',25.44,.55)]
+# the follow ending
+CUT.append(30.4);CAPS+='|'+'If you stayed|until the *end,*|this channel|was *made for you.*|*Follow.*'
+SFX+=[('pop',29.25,0.75),('ding',29.3,0.55),('ding',29.42,0.4,dict(f=1320)),('rise',28.25,0.1,dict(d=0.9)),('whoosh',29.0,0.4,dict(d=0.35)),('thump',29.25,0.5)]

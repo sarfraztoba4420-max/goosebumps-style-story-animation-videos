@@ -10,3 +10,4 @@ SFX=[('scrape',.05,.30,dict(d=.7)),('squish',.35,.45),('heart',1.1,.30),('heart'
 # the follow ending
 CUT.append(28.2);CAPS+='|'+'So *follow,*|before your *body*|hides something *else*|from you.'
 SFX+=[('pop',25.62,0.75),('ding',25.67,0.55),('ding',25.79,0.4,dict(f=1320)),('rise',24.62,0.1,dict(d=0.9)),('whoosh',25.35,0.4,dict(d=0.35))]
+VER='v2'

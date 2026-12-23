@@ -66,10 +66,10 @@ def axang(R):
     q=Matrix(np.asarray(R).tolist()).to_quaternion();ax,an=q.to_axis_angle();return (tuple(ax),math.degrees(an))
 class Person:
     """a whole dressed person. pose(P, loc, rz): P = bone rotations, loc = where the feet stand (1 unit = 10 cm), rz = turn around the vertical"""
-    def __init__(s,name='p',sex='male',tone=SKINC,hair='short',haircol=(.075,.035,.018),shirt=(.75,.12,.10),pants=(.06,.10,.22),shoes=(.03,.03,.035),eye=(.10,.045,.02),sleeve='short',head=True,sub=2,brows=True):
+    def __init__(s,name='p',sex='male',tone=SKINC,hair='short',haircol=(.075,.035,.018),shirt=(.75,.12,.10),pants=(.06,.10,.22),shoes=(.03,.03,.035),eye=(.10,.045,.02),sleeve='short',head=True,sub=2,brows=True,chest=False):
         h=s.h=Human(sex,name);s.n=name;s.parts=[];s.rigid=[];s.sex=sex;C=skincol(h,tone);W=list(h.W);s.bvh=None;s.mouth(C);arms=[b+'.'+q for q in'LR' for b in('lowerarm01','lowerarm02','wrist','metacarpal1','metacarpal2','metacarpal3','metacarpal4')]+['finger%d-%d.%s'%(i,j,q) for q in'LR' for i in range(1,6) for j in(1,2,3)]
         up=[b+'.'+q for q in'LR' for b in('upperarm01','upperarm02')];tor=[b for b in W if b.startswith(('spine','clavicle','shoulder','breast','pelvis','root'))];leg=[b for b in W if b.startswith(('upperleg','lowerleg'))];foot=[b for b in W if b.startswith(('foot','toe'))];neck=[b for b in W if b.startswith('neck')];face=[b for b in W if b not in arms+up+tor+leg+foot+neck]
-        m=mat('skin_'+name,rough=.42,coat=.22,bump=.08,bscale=9,bdist=.01,attr=True);bare=(face if head else [])+neck+arms+(up if sleeve!='long' else [])+['clavicle.L','clavicle.R','spine01','spine02']
+        m=mat('skin_'+name,rough=.42,coat=.22,bump=.08,bscale=9,bdist=.01,attr=True);bare=(face if head else [])+neck+arms+(up if sleeve!='long' else [])+['clavicle.L','clavicle.R','spine01','spine02']+(tor if chest else [])
         s.add('skin',h.region(bare,thr=.02),m,C,sub)
         sl=['upperarm01.L','upperarm01.R']+([] if sleeve=='none' else ['upperarm02.L','upperarm02.R'])+(['lowerarm01.L','lowerarm01.R','lowerarm02.L','lowerarm02.R'] if sleeve=='long' else [])
         nk=h.head['neck01'];hip=h.head['upperleg01.L'][2];cuts=[('ball',nk+V3(0,-.30,.34),1.0),('plane',(0,0,hip+.15),(0,0,-1))]

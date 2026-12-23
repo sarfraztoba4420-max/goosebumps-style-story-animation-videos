@@ -10,7 +10,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `pistol_shrimp/` | The shrimp that fires a bubble | Finished |
 | `stitches/` | Stitches that vanish inside you | Finished |
 | `splinter/` | Leaving a splinter in | Finished |
-| `spoon/` | The hollow McFlurry spoon | Rendering |
+| `spoon/` | The hollow McFlurry spoon | Finished |
 | `vessels/` | The blood vessel length myth | Rendering |
 | `armor/` | Why old armor has a bullet dent | Rendering |
 | `blown_vein/` | Why blood tests leave a bruise | Rendering |
@@ -18,7 +18,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `saw/` | The saw that feels your finger | Rendering |
 | `dice/` | How casinos catch loaded dice | Rendering |
 | `trunk/` | The glowing handle in a car trunk | Rendering |
-| `skin_tag/` | What is inside a skin tag | Script and voice done |
+| `skin_tag/` | What is inside a skin tag | Rendering |
 
 ## Setup
 

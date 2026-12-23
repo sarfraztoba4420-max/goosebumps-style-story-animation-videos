@@ -8,3 +8,4 @@ SFX=[('rise',.05,.20,dict(d=1.0)),('fizz',1.0,.16,dict(d=1.3,rate=70,lo=900,hi=2
 # the follow ending
 CUT.append(29.95);CAPS+='|'+'You just *learned*|what your *scar*|never told you.|*Follow* for|the next *secret.*'
 SFX+=[('pop',28.46,0.75),('ding',28.51,0.55),('ding',28.63,0.4,dict(f=1320)),('rise',27.46,0.1,dict(d=0.9)),('whoosh',28.2,0.4,dict(d=0.35))]
+VER='v2'

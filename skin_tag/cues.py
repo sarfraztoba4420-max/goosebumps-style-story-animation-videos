@@ -8,7 +8,7 @@ SFX=[('whoosh',.18,.40,dict(d=.3)),('squish',.40,.55,dict(d=.25)),('rise',1.10,.
  *[('scrape',3.0+.476*i,.20,dict(d=.30)) for i in range(4)],('pop',3.95,.45),('squish',4.6,.35,dict(d=.5)),('ding',6.0,.30,dict(f=990)),*[('pop',5.64+.05*i,.18) for i in range(8)],('whoosh',6.15,.35,dict(d=.4)),('ding',6.72,.32,dict(f=1180)),*[('pop',6.74+.05*i,.18) for i in range(8)],
  ('zipp',7.62,.40,dict(d=.45)),('squish',7.9,.40,dict(d=.5)),('pop',8.88,.40),('whoosh',10.0,.35,dict(d=.45)),('rise',10.7,.18,dict(d=.6)),('heart',11.1,.50),('heart',11.65,.50),('heart',12.15,.45),
  ('pop',12.84,.70),('ding',12.88,.50),('squish',12.55,.35,dict(d=.4)),('zipp',14.05,.45,dict(d=.9)),('scrape',14.3,.25,dict(d=.6)),('rise',13.9,.25,dict(d=1.1,a=90,b=330)),
- ('heart',15.15,.65),('heart',15.50,.55),('thump',15.86,1.0),('boom',15.87,.55),('fizz',16.2,.22,dict(d=1.0)),('hum',16.2,.16,dict(d=1.3,f=60)),('crack',17.50,.70,dict(d=.2,f=150)),('whoosh',17.55,.45,dict(d=.45)),('thump',18.0,.45),
+ ('heart',15.15,.36),('heart',15.50,.30),('thump',15.86,.45),('boom',15.87,.28),('fizz',16.2,.22,dict(d=1.0)),('hum',16.2,.16,dict(d=1.3,f=60)),('crack',17.50,.70,dict(d=.2,f=150)),('whoosh',17.55,.45,dict(d=.45)),('thump',18.0,.45),
  ('clink',18.35,.35,dict(f=2300)),('zipp',19.05,.50,dict(d=.65)),('squish',19.6,.45,dict(d=.25)),('ding',19.95,.28,dict(f=880)),*[('pop',20.62+1.30*(i/46)**.75,.20+.10*(i%3)/3) for i in range(0,46,2)],('rise',20.6,.25,dict(d=1.5)),
  ('squish',22.50,.35,dict(d=.2)),*[('tick',22.64+.075*i,.45) for i in range(5)],*[('ding',a,.38,dict(f=1760,d=.12)) for a in(23.03,23.17,23.31)],
  ('clink',24.18,.55,dict(f=1500)),*[('clink',24.30+.21*i,.28,dict(f=900+60*(i%3))) for i in range(6)],*[('thump',24.05+.052*i,.10+.05*(i%2)) for i in range(0,34,2)]]

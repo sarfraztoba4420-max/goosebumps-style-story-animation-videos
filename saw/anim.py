@@ -116,7 +116,7 @@ def B_():                                               # a tiny signal runs thr
     for p in P:p.visible_shadow=False
     def fr(t):
         b.put(I,.9*t);k0=S(3.25,3.7,t);c.scale=(k0*(.95+.12*math.sin(17*t)),)*3;setalpha(MC['com'],.55*k0)
-        for i,p in enumerate(P): a=(t-3.75-.34*i)%1.7 if t>3.75+.34*i else -1;q=max(a,0)/1.25;r=lerp(.5,5.7,min(q,1)**.8);p.matrix_world=Matrix.Translation((0,-.42,0))@FACE@Matrix.Scale(r,4);setalpha(MC['pum%d'%i],(0<q<1)*(1-q)**.5);show(0<q<1,p)
+        for i,p in enumerate(P): a=(t-3.75-.34*i)%1.7 if t>3.75+.34*i else -1;q=max(a,0)/1.25;r=lerp(.5,5.7,min(q,1)**.8);p.matrix_world=Matrix.Translation((0,-.42,0))@FACE@Matrix.Scale(r,4);setalpha(MC['pum%d'%i],max(0,1-q)**.5*(0<q<1));show(0<q<1,p)
         k=S(4.55,5.3,t);s.set(t,.30*k,k,M=I);n=7;an=np.arange(n)*TAU/n+.9*t;e=lerp(1.3,4.6,S(4.0,5.0,t));bolts('bo',np.stack([.9*np.cos(an),0*an-.35,.9*np.sin(an)],1),np.stack([e*np.cos(an+.25),0*an-.25,e*np.sin(an+.25)],1),t,.04,k=S(3.9,4.2,t)*.9);u=S(3.1,5.7,t);look(lerp((-6.0,-13.5,-1.5),(3.6,-21.5,2.0),u),lerp((0,0,0),(0,0,0),u),50,t,.005,roll=lerp(-.12,.08,u))
     return fr
 def cutset(): dark();L=[light((-12,-17,13),(-2,0,-2),2900,6),light((11,-13,-9),(1,0,-4),1200,8,(1,.88,.76)),light((2,13,13),(0,0,-2),2200,7,(.7,.85,1))];table(True);return L

@@ -2,7 +2,7 @@ CUT=[0,3.1,5.62,7.5,9.0,10.28,12.95,15.75,17.35,18.42,20.45,21.95,23.45,25.5]
 CAPS="This saw|can feel|the difference|between *wood,*|and *your finger.*|A tiny|*electrical signal*|runs through|the *blade.*|Wood barely|changes it.|But *skin* does.|And the moment|it *touches* you,|a block of|*aluminum* slams|into the *teeth.*|The blade stops|in about|*five thousandths*|of a second,|and drops|*under the table.*|It *wrecks* the blade,|but you|*walk away*|with a *scratch.*|To test it,|the inventor|used a *hot dog.*|And then,|he used|*his own finger.*"
 CLK=lambda t:'%.3f s'%(.005*min(max((t-13.05)/2.43,0),1)**1.15)
 TAGS=[(6.05,7.45,'WOOD',dict(size=120,y=300,col=(120,255,150))),(7.90,8.95,'SKIN',dict(size=120,y=300,col=(255,90,70))),(13.05,15.72,CLK,dict(size=170,y=300))]
-SFX=[('motor',0,.42,dict(d=3.1,f=120,g=300)),('fizz',.02,.34,dict(d=1.75,rate=160,lo=1600,hi=6500)),('scrape',.05,.24,dict(d=1.6)),('whoosh',1.55,.30,dict(d=.5)),('rise',2.0,.26,dict(d=1.0,a=180,b=520)),
+SFX=[('motor',0,.17,dict(d=3.1,f=120,g=300)),('fizz',.02,.15,dict(d=1.75,rate=160,lo=1600,hi=6500)),('scrape',.05,.10,dict(d=1.6)),('whoosh',1.55,.30,dict(d=.5)),('rise',2.0,.26,dict(d=1.0,a=180,b=520)),
  ('zipp',3.30,.30,dict(d=.8)),('hum',3.55,.24,dict(d=2.0,f=110)),*[('pop',3.78+.34*i,.20,dict(f=330+60*i)) for i in range(5)],('rise',4.55,.20,dict(d=.8,a=240,b=620)),
  ('hum',5.62,.18,dict(d=2.2,f=150)),('fizz',6.1,.26,dict(d=1.35,rate=120,lo=1400,hi=5200)),('ding',6.62,.16,dict(f=880)),('zipp',7.86,.62,dict(d=.7)),('crack',7.87,.42,dict(d=.18,f=240)),('boom',7.88,.34),('hum',7.95,.26,dict(d=1.0,f=75)),
  ('rise',9.05,.24,dict(d=.62,a=120,b=460)),('heart',9.10,.42),('zipp',9.66,.55,dict(d=.35)),('tick',9.66,.50,dict(f=2400)),('heart',9.95,.46),

@@ -15,7 +15,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `armor/` | Why old armor has a bullet dent | Finished |
 | `blown_vein/` | Why blood tests leave a bruise | Finished |
 | `bone_graft/` | The bone your body eats | Finished |
-| `saw/` | The saw that feels your finger | Rendering |
+| `saw/` | The saw that feels your finger | Finished |
 | `dice/` | How casinos catch loaded dice | Finished |
 | `trunk/` | The glowing handle in a car trunk | Rendering |
 | `skin_tag/` | What is inside a skin tag | Rendering |

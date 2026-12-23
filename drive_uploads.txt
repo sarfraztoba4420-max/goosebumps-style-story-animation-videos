@@ -22,3 +22,5 @@ saw/saw_v1.mp4
 saw/saw_post_text.txt
 trunk/trunk_v1.mp4
 trunk/trunk_post_text.txt
+skin_tag/skin_tag_v1.mp4
+skin_tag/skin_tag_post_text.txt

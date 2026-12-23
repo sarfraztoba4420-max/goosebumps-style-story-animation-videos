@@ -3,13 +3,27 @@
 Original topics only: the reference reels are used for style, never for topic, script or footage.
 None of these are fact-checked yet. Each gets checked before its script is written.
 
-1. Why your fingers wrinkle in water
-2. What happens when you crack your knuckles
-3. How a popcorn kernel explodes
-4. How a Venus flytrap counts before it closes
-5. How a gecko walks on glass
-6. How a woodpecker survives its own pecking
-7. What a hiccup really is
-8. How a bombardier beetle fires a boiling spray
-9. Why onions make you cry
-10. What happens to a coin falling into a black hole
+Checked against the Zack D. Films fan wiki on 2026-12-23, through web search only. "Not found" is not
+proof: the channel has over 4,300 videos. Check again before scripting.
+
+## Not found on his channel
+Body and everyday life (closest to what gets the most views):
+1. Why your foot falls asleep
+2. What brain freeze really is
+3. How a broken bone heals itself
+4. Why onions make you cry
+5. How a popcorn kernel explodes
+
+Animals:
+6. How a bombardier beetle fires a boiling spray
+7. How a gecko walks on glass
+
+## Not checked yet
+- How a woodpecker survives its own pecking
+- What happens to a coin falling into a black hole
+
+## Dropped: he already has a video on it
+- Why your fingers wrinkle in water
+- What happens when you crack your knuckles
+- What a hiccup really is
+- How a Venus flytrap counts before it closes

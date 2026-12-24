@@ -26,3 +26,5 @@ skin_tag/skin_tag_v1.mp4
 skin_tag/skin_tag_post_text.txt
 bullet/bullet_v1.mp4
 bullet/bullet_post_text.txt
+door/door_v1.mp4
+door/door_post_text.txt

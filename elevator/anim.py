@@ -71,9 +71,9 @@ def A_():                                               # your elevator cable ju
         look(lerp((6.,-33,17.),(2.6,-24,12.5),u)*(1-w)+V3(-3.5,-29,21)*w+V3(j,0,j),lerp((0,0,4.6),(0,0,6.0),u)*(1-w)+V3(0,0,-5.)*w,46,t,.004,roll=lerp(-.10,.05,u)+.10*w)
     return fr
 def B_():                                               # but you won't fall
-    shaftlight(.8,(0,0,10));sh=Shaft();c=Car();p=victim();L=Lines(50);lp=light((0,-3,20),(0,0,8),700,5,(1,.92,.78))
+    shaftlight(.8,(0,0,10));sh=Shaft();c=Car();p=victim();L=Lines(50);lp=light((0,-3,20),(0,0,8),700,5,(1,.92,.78));lp.visible_glossy=False
     def fr(t):
-        a=t-1.7;c.set(.10*math.sin(33*t),.08*math.sin(41*t),.012*math.sin(27*t));sh.set(70*a);L.set(70*a,.8);f=1.-.55*(math.sin(47*t)>.55);lp.data.energy=700*f;tint(MC['clamp'],None,(1.,.90,.72),2.4*f);floaty(p,t,.5+1.9*S(1.7,2.5,t)+.2*math.sin(5*t),S(1.6,2.1,t),14,(0,-1,.18));u=S(1.78,2.86,t);look(lerp((3.6,-37,7.5),(-1.8,-29,10.5),u)+V3(.08*math.sin(50*t),0,.08*math.sin(61*t)),(0,0,lerp(11.2,12.3,u)),50,t,.003,roll=lerp(.09,-.05,u))
+        a=t-1.7;c.set(.10*math.sin(33*t),.08*math.sin(41*t),.012*math.sin(27*t));sh.set(70*a);L.set(70*a,.8);f=1.-.35*math.exp(-((t-1.98)/.09)**2);lp.data.energy=360*f;tint(MC['clamp'],None,(1.,.90,.72),2.4*f);floaty(p,t,.5+1.9*S(1.7,2.5,t)+.2*math.sin(5*t),S(1.6,2.1,t),14,(0,-1,-.22));u=S(1.78,2.86,t);look(lerp((3.6,-37,7.5),(-1.8,-29,10.5),u)+V3(.08*math.sin(50*t),0,.08*math.sin(61*t)),(0,0,lerp(11.2,12.3,u)),50,t,.003,roll=lerp(.09,-.05,u))
     return fr
 def C_():                                               # go too fast, and this wheel locks
     world(top=(.10,.50,.74),low=(.012,.15,.32),k=.75);light((-13,-20,17),(0,0,0),5600,7,(1,.97,.92));light((15,-14,-3),(0,0,0),1900,9,(1,.80,.55));light((2,16,14),(0,0,0),3600,8,(.75,.9,1));red=mat('red',(.80,.03,.02),.28,coat=.7);T=4.22

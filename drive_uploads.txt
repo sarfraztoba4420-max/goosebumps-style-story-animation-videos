@@ -34,3 +34,5 @@ blindspot/blindspot_v1.mp4
 blindspot/blindspot_post_text.txt
 popcorn/popcorn_v1.mp4
 popcorn/popcorn_post_text.txt
+elevator/elevator_v1.mp4
+elevator/elevator_post_text.txt

@@ -28,3 +28,5 @@ bullet/bullet_v1.mp4
 bullet/bullet_post_text.txt
 door/door_v1.mp4
 door/door_post_text.txt
+dog/dog_v1.mp4
+dog/dog_post_text.txt

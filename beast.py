@@ -80,16 +80,15 @@ DOGJ={'root':(0,2.05,4.2),'TB':(0,2.62,4.62),'TT':(0,3.35,5.05),'LS':(0,1.55,4.7
 def dogparts(right=False,left=True):
     P=[('thx','e',((0,-1.05,3.98),(.92,1.55,1.14)),.35),('thx','e',((0,-1.75,3.78),(.74,.85,.92)),.35),('thx','s',((0,-1.9,4.5),(0,.1,4.42),.52,.52),.4),('loin','s',((0,.1,4.12),(0,1.5,4.2),.82,.74),.45),('pel','e',((0,2.0,4.2),(.80,.80,.72)),.4),('neck','s',((0,-1.75,4.35),(0,-2.72,5.75),.80,.56),.45),
      ('head','e',((0,-3.05,6.22),(.62,.76,.58)),.22),('head','e',((.28,-3.42,6.0),(.34,.46,.34)),.18),('head','e',((-.28,-3.42,6.0),(.34,.46,.34)),.18),('head','e',((.27,-3.56,6.50),(.20,.22,.13)),.12),('head','e',((-.27,-3.56,6.50),(.20,.22,.13)),.12),('head','s',((0,-3.55,5.98),(0,-4.40,5.94),.36,.285),.16),('head','e',((.15,-4.22,5.80),(.19,.42,.20)),.10),('head','e',((-.15,-4.22,5.80),(.19,.42,.20)),.10),('tail','s',((0,2.55,4.55),(0,3.15,4.95),.24,.15),.2)]
-    H=[('fem.L','s',((.46,2.15,4.05),(.64,1.42,2.92),.70,.40),.35),('fem.L','e',((.56,2.20,3.45),(.40,.55,.72)),.35),('tib.L','s',((.66,1.42,2.80),(.60,2.32,1.58),.37,.17),.18),('tib.L','e',((.63,1.85,2.42),(.24,.30,.46)),.2),('mtt.L','s',((.60,2.42,1.44),(.60,2.22,.42),.175,.15),.1),('mtt.L','e',((.60,2.52,1.52),(.13,.15,.17)),.08),('toe.L','e',((.60,1.98,.22),(.30,.42,.23)),.10)]
-    H+=[('toe.L','e',((.60+dx,1.72+dy,.16),(.095,.17,.14)),.05) for dx,dy in((-.18,.07),(-.065,0),(.065,0),(.18,.07))]
-    F=[('thx','e',((.48,-1.75,4.1),(.36,.55,.75)),.35),('hum.L','s',((.55,-2.05,3.70),(.61,-1.36,2.76),.42,.27),.28),('rad.L','s',((.62,-1.32,2.66),(.62,-1.48,1.12),.245,.155),.14),('mtc.L','s',((.62,-1.48,1.08),(.62,-1.55,.40),.165,.15),.1),('fto.L','e',((.62,-1.74,.22),(.28,.37,.22)),.1)]+[('fto.L','e',((.62+dx,-1.96+dy,.16),(.09,.15,.13)),.05) for dx,dy in((-.17,.06),(-.06,0),(.06,0),(.17,.06))]
+    H=[('fem.L','s',((.46,2.15,4.05),(.64,1.42,2.92),.70,.40),.35),('fem.L','e',((.56,2.20,3.45),(.40,.55,.72)),.35),('tib.L','s',((.66,1.42,2.80),(.60,2.32,1.58),.37,.17),.18),('tib.L','e',((.63,1.85,2.42),(.24,.30,.46)),.2),('mtt.L','s',((.60,2.42,1.44),(.60,2.22,.42),.175,.15),.1),('mtt.L','e',((.60,2.52,1.52),(.13,.15,.17)),.08),('toe.L','e',((.60,2.02,.22),(.22,.30,.19)),.10)]
+    F=[('thx','e',((.48,-1.75,4.1),(.36,.55,.75)),.35),('hum.L','s',((.55,-2.05,3.70),(.61,-1.36,2.76),.42,.27),.28),('rad.L','s',((.62,-1.32,2.66),(.62,-1.48,1.12),.245,.155),.14),('mtc.L','s',((.62,-1.48,1.08),(.62,-1.55,.40),.165,.15),.1),('fto.L','e',((.62,-1.70,.22),(.21,.27,.19)),.1)]
     A=mir(P+H+F);A+=[('thx','e',((-.48,-1.75,4.1),(.36,.55,.75)),.35)];A=[q for q in A if not((not right and q[0] in('hum.R','rad.R','mtc.R','fto.R')) or (not left and q[0] in('hum.L','rad.L','mtc.L','fto.L')))]
     if not right:A.append(('thx','e',((-.52,-1.95,3.72),(.34,.40,.42)),.3))
     return A
 WH,OR=V3(.90,.86,.78),V3(.62,.245,.055)
 def dogcol(c,dom,N=None):
     x,y,z=c.T;n=fbm(c[:,1]*1.1+3,c[:,2]*1.1+x*.8,4);body=~np.isin(dom,['head']);C=np.broadcast_to(WH,c.shape).copy();pat=np.maximum.reduce([sm(1.10,.85,np.hypot((y+.55)/1.15,(z-4.95)/.62)+.5*(n-.45)),sm(1.1,.85,np.hypot((y-2.15)/1.0,(z-4.75)/.70)+.5*(n-.45)),sm(1.1,.9,np.hypot((y+2.05)/.95,(z-5.25)/.55)+.4*(n-.45))])*body
-    hd=(~body)*sm(.13,.21,np.abs(x)-.10*sm(-3.2,-4.0,y)*0+.05*(n-.5))*sm(-3.98,-3.78,y+.06*np.sin(9*z))*sm(5.62,5.80,z+.10*n);C=mix(C,OR*(.85+.35*n[:,None]),np.maximum(pat,hd));fk=fbm(x*7,y*7+z*5,9);leg=starts(dom,('rad','mtc','mtt'));C=mix(C,OR,.55*sm(.60,.68,fk)*leg);C=mix(C,OR,.5*sm(.62,.70,fk)*(~body)*(y<-3.9));C=mix(C,[.34,.15,.11],.75*np.exp(-((z-5.66)/.05)**2)*(~body)*(y<-3.6));return C
+    hd=(~body)*sm(.13,.21,np.abs(x)-.10*sm(-3.2,-4.0,y)*0+.05*(n-.5))*sm(-3.98,-3.78,y+.06*np.sin(9*z))*sm(5.62,5.80,z+.10*n);C=mix(C,OR*(.85+.35*n[:,None]),np.maximum(pat,hd));fk=fbm(x*7,y*7+z*5,9);leg=starts(dom,('rad','mtc','mtt'));C=mix(C,[.34,.15,.11],.75*np.exp(-((z-5.66)/.05)**2)*(~body)*(y<-3.6));return C
 def dogflow(c,dom):
     x,y,z=c.T;d=np.zeros_like(c);d[:]=(0,1,-.35);L=np.full(len(c),.30);hd=dom=='head';leg=starts(dom,('tib','mtt','rad','mtc','hum'));th=starts(dom,'fem');ft=starts(dom,('toe','fto'));d[leg]=(0,.25,-1);d[th]=(0,.7,-1);d[ft]=(0,-1,-.1);nk=dom=='neck';d[nk]=(0,.6,-1);d[hd]=(0,1,.05);L[hd]=.10+.10*sm(-3.7,-3.0,y[hd]);L[leg]=.15;L[ft]=.09;L[th]=.24+.26*sm(2.1,2.6,y[th]);L[nk]=.28;ch=(dom=='thx')&((z<3.4)|(y<-2.2));L[ch]=.38;d[ch]=(0,.35,-1);tl=dom=='tail';L[tl]=.30;d[tl]=(0,1,.35);return d,L
 def eye(name,r=.17,iris=(.20,.075,.02),pup=.62,slot=None):
@@ -100,6 +99,16 @@ def fixed(o,loc,R=np.eye(3)):
 def tufts(name,o,n,L,flow,C,m,seed=2,w=.05):
     """short hair on a part that does not bend"""
     me=o.data;k=len(me.vertices);v=np.zeros(k*3,np.float32);me.vertices.foreach_get('co',v);v=v.reshape(-1,3);N=np.zeros(k*3,np.float32);me.vertices.foreach_get('normal',N);N=N.reshape(-1,3);r=np.random.default_rng(seed);i=r.integers(0,k,n);g=np.asarray(flow,float)+r.normal(0,.25,(n,3));nn=N[i];g-=nn*np.sum(g*nn,1)[:,None];g/=np.linalg.norm(g,axis=1)[:,None]+1e-9;l=L*r.uniform(.6,1.2,n);q=np.cross(nn,g)*w*r.uniform(.6,1.1,n)[:,None];p=v[i]-nn*.01;c=np.asarray(C)[i] if np.ndim(C)==2 else np.broadcast_to(C,(n,3));c=np.repeat((c*r.uniform(.85,1.1,n)[:,None])[:,None],3,1);return mesh(name,np.stack([p-q,p+q,p+(g+nn*r.uniform(.1,.3,n)[:,None])*l[:,None]],1).reshape(-1,3),np.arange(n*3).reshape(-1,3),m,np.clip(c,0,1))
+def paw(n,x,y,m):
+    """a dog's paw: four toes with claws, the two in the middle further forward, and dark pads below"""
+    T=[(dx,(x+dx*.8,y+b,.25),(x+dx,y+f,.125)) for dx,b,f in((-.235,.02,-.20),(-.085,-.10,-.40),(.085,-.10,-.40),(.235,.02,-.20))]
+    def f(p):
+        t=None
+        for dx,a,c in T:d=smin(seg(p,a,c,.105,.098),ell(p,(c[0],c[1]+.10,c[2]+.055),(.102,.12,.10)),.04);t=d if t is None else smin(t,d,.016)
+        return np.maximum(smin(t,ell(p,(x,y+.10,.23),(.235,.27,.20)),.05),.025-p[2])
+    o=sdf(n+'pw',f,V3(x-.45,y-.65,-.05),V3(x+.45,y+.5,.6),.020,m,lambda v:np.broadcast_to(WH,v.shape)*(1-.22*np.exp(-(np.min([np.abs(v[:,0]-x-k) for k in(-.16,0,.16)],0)/.018)**2)*sm(y-.02,y-.16,v[:,1]))[:,None])
+    k=sdf(n+'cw',lambda p:np.minimum.reduce([smin(seg(p,(c[0],c[1]-.06,c[2]+.035),(c[0],c[1]-.145,c[2]+.005),.034,.026),seg(p,(c[0],c[1]-.145,c[2]+.005),(c[0],c[1]-.20,c[2]-.055),.026,.010),.01) for _,a,c in T]),V3(x-.45,y-.75,-.02),V3(x+.45,y+.1,.4),.012,mat('claw',(.055,.040,.034),.30,coat=.5))
+    g=sdf(n+'pd',lambda p:np.minimum(smin(ell(p,(x-.07,y+.02,.045),(.10,.11,.045)),ell(p,(x+.07,y+.02,.045),(.10,.11,.045)),.05),np.minimum.reduce([ell(p,(c[0],c[1]+.03,.042),(.062,.085,.038)) for _,a,c in T])),V3(x-.4,y-.6,-.03),V3(x+.4,y+.3,.2),.018,mat('padm',(.060,.042,.040),.55,bump=.5,bscale=30,bdist=.01));return[o,tufts(n+'pf',o,1500,.05,(0,-.6,-.3),WH*.98,m,3,.018),k,g]
 class Dog:
     """whole dog. right/left: is that front leg there. big: size of the head (puppy = 1.25)"""
     def __init__(s,name,M0,rig,right=False,left=True,h=.055,fur=42000):
@@ -112,6 +121,10 @@ class Dog:
         nv,nf=ico(4);nv=nv*[.150,.115,.112]*(1-.25*np.clip(-nv[:,2:3],0,1)*[1,0,0]);o=mesh(name+'no',nv+[0,-4.70,6.03],nf,blk);add('head',o)
         jaw=sdf(name+'jw',lambda p:smin(seg([p[0],p[1],(p[2]-5.62)*1.5+5.62],(0,-3.35,5.66),(0,-4.18,5.60),.27,.20),ell(p,(0,-3.35,5.72),(.30,.36,.22)),.1),V3(-.5,-4.6,5.2),V3(.5,-2.8,6.1),.035,m,lambda v:mix(np.broadcast_to(WH,v.shape),[.30,.12,.10],sm(5.67,5.72,v[:,2])));add('head',jaw);jh=tufts(name+'jh',jaw,1500,.12,(0,1,-.3),np.array([c.color[:3] for c in jaw.data.color_attributes['Col'].data]),m,9,.035);add('head',jh)
         tg=sdf(name+'tg',lambda p:seg([p[0]*.62,p[1],(p[2]-5.72+.10*np.clip(-(p[1]+4.05),0,1)*2.2)*2.2],(0,-3.5,0),(0,-4.42,0),.12,.125),V3(-.4,-4.8,5.2),V3(.4,-3.2,6.0),.03,mat('tong',(.80,.19,.20),.28,coat=.6));add('head',tg);s.jw=[jaw.name,jh.name,tg.name];s.eh=[name+'ea1',name+'eh1',name+'ea-1',name+'eh-1']
+        for q,sg in(('L',1),('R',-1)):
+            for b,x,y in(('toe',.60,1.98),('fto',.62,-1.74)):
+                if b=='fto' and not(left if q=='L' else right): continue
+                for i,o in enumerate(paw(name+b+q,sg*x,y,m)): add(b+'.'+q,o)
     def set(s,M,jaw=12.,ear=(0.,0.)):
         """jaw: how far the mouth is open (degrees); ear: swing of the left and right ear"""
         J=turn((0,-3.2,5.85),RX(jaw));T=turn((0,-3.2,5.85),RX(jaw*.72));E=[turn((.50,-2.98,6.6),RY(-ear[0])@RX(ear[0]*.4)),turn((-.50,-2.98,6.6),RY(ear[1])@RX(ear[1]*.4))];s.b.set(M);s.r.set(M,{s.jw[0]:J,s.jw[1]:J,s.jw[2]:T,s.eh[0]:E[0],s.eh[1]:E[0],s.eh[2]:E[1],s.eh[3]:E[1]});return s

@@ -42,7 +42,7 @@ class Cart:
 def A_():                                               # this dog walks like a human
     street();g,d=dogup()
     def fr(t):
-        y=5.5-3.4*t;d.set(upright(g,t,0,y,3.4,.50,head=(9*math.sin(1.6*t),4*math.sin(3*t),2)),15+4*math.sin(8*t),(12+10*math.sin(12.6*t),12-10*math.sin(12.6*t)));u=S(0,1.92,t);look((lerp(-5.,2.6,u),y-lerp(16.5,12.4,u),lerp(3.4,7.6,u)),(0,y,lerp(5.6,6.7,u)),44,t,.007,roll=lerp(-.07,.05,u))
+        y=5.5-3.4*t;d.set(upright(g,t,0,y,3.4,.50,head=(9*math.sin(1.6*t),4*math.sin(3*t),2)),15+4*math.sin(8*t),(12+10*math.sin(12.6*t),12-10*math.sin(12.6*t)));u=S(0,1.92,t);look((lerp(-5.,2.6,u),y-lerp(16.5,14.6,u),lerp(3.4,7.4,u)),(0,y,lerp(5.6,5.9,u)),44,t,.007,roll=lerp(-.07,.05,u))
     return fr
 def B_():                                               # nobody taught him
     street((0,-4,6));g,d=dogup();m=Person('mn','male',hair='short',haircol=(.09,.045,.02),shirt=(.05,.30,.52),pants=(.10,.10,.13),sleeve='long')
@@ -60,7 +60,7 @@ def C_():                                               # as a puppy he was hit 
     return fr
 def ghostleg(name,rig,M0,m):
     """shape of the missing front leg"""
-    P=[q for q in dogparts(True,True) if q[0] in('hum.R','rad.R','mtc.R','fto.R')];return Beast(name,rig,P,M0,lambda c,d,N:np.ones((len(c),3)),.05,m=m)
+    P=[q for q in dogparts(True,True) if q[0] in('hum.R','rad.R','mtc.R','fto.R')]+[('fto.R','s',((-.62+dx*.8,-1.74+b,.25),(-.62+dx,-1.74+f,.125),.11,.10),.03) for dx,b,f in((-.235,.02,-.20),(-.085,-.10,-.40),(.085,-.10,-.40),(.235,.02,-.20))];return Beast(name,rig,P,M0,lambda c,d,N:np.ones((len(c),3)),.05,m=m)
 def D_():                                               # he lost one front leg, the other was badly hurt
     studio();g=Rig(DOGJ);M0=fours(g);d=Dog('d',M0,g,False,True);gm=glow('ghl',(.10,.62,1.),1.6,.95,edge=-.8);gl=ghostleg('gl',g,M0,gm);R=Rigid();wt=mat('band',(.93,.90,.84),.8,bump=.4,bscale=20,bdist=.02);J=g.J;A,B=J['elb.L']+V3(0,-.03,-.22),J['car.L']+V3(0,.0,-.10);u=np.linspace(0,1,260);w=u*TAU*9;c=A+(B-A)*u[:,None];rr=.30-.085*u;R.add('rad.L',tubes('bnd',[np.stack([c[:,0]+rr*np.cos(w),c[:,1]+rr*np.sin(w),c[:,2]],1)],[np.full(260,.105)],wt,8));R.add('rad.L',sdf('bn2',lambda p:seg(p,A,B,.30,.215),V3(.1,-2.1,.6),V3(1.2,-.7,3.0),.04,wt));red=[ball('rd%d'%i,(0,0,0),r,glow('rdm%d'%i,(1.,.06,.03),1.4,a,edge=2.),4) for i,(r,a) in enumerate(((1.15,.55),(.62,.7)))]
     for o in red+[gl.o]:o.visible_shadow=False

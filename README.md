@@ -51,4 +51,4 @@ The first two reels have their own older scripts inside their folders. `pistol_s
 - Earth map: [Natural Earth](https://www.naturalearthdata.com/) (public domain)
 - Handwriting font: Patrick Hand (SIL Open Font License, see `assets/font/OFL.txt`)
 
-**YouTube uploads**: always send a searchable title, a description that opens with the main search words, the tags from `REEL_post_text.txt`, category 27 (Education), language en-US, and the AI label (`containsSyntheticMedia: true`).
+**YouTube uploads**: always send a searchable title, a description that opens with the main search words, the tags from `REEL_post_text.txt`, category 27 (Education), language en-US, the AI label (`containsSyntheticMedia: true`) and not made for kids (`madeForKids: false`).

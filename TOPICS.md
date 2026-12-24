@@ -5,7 +5,7 @@ The script, pictures, title and wording are always our own. Footage, scripts and
 ## In production: our own version of topics that went viral
 Stitches, splinters, the McFlurry spoon, blood vessel length, armor against bullets, blown veins, bone grafts, saws that stop for fingers, loaded dice, the car trunk handle, skin tags. All 11 scripts are fact-checked.
 
-Still open from the same list: a stray bullet, revolving doors, a dog walking upright.
+The last three from the same list, a stray bullet, revolving doors and a dog walking upright, are in `bullet/`, `door/` and `dog/`.
 
 # New ideas
 

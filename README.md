@@ -35,7 +35,7 @@ Every reel folder holds `script.txt`, `voice.wav`, `words.json` (time of each wo
 1. Voice: `python3 voice.py REEL` (narrator `am_michael`, speed 1.08), then `python3 timing.py REEL`
 2. Quick look at some frames: `./try.sh REEL OUTDIR 30 "A:10,30 B:60"`
 3. All frames: `./render.sh REEL "A B C4 D"`. One letter per shot; a digit sets the samples (default 3, use 4 for shots with people). It skips frames that already exist. Expect 1 to 2 hours on 4 CPU cores.
-4. Finished video: `python3 edit.py REEL`
+4. Finished video: `python3 edit.py REEL` (only new sound: `./resound.sh REEL`). `DUCK=.78` in `cues.py` makes the effects dip more while the narrator speaks.
 5. Checks: `python3 check.py REEL` (size, length, frozen or black pictures, loudness, flicker, and speech recognition against the script)
 
 Since `blindspot/` there is no separate follow scene at the end: `CHIP` in `cues.py` puts a small follow button over a shot shortly before the reveal, and a tag with a negative start time is on screen from the first frame.

@@ -77,7 +77,7 @@ if __name__=='__main__':
         for f in map(int,sys.argv[2].split(',')): Image.frombytes('RGB',(W,H),frame(f)).save(f'{sys.argv[3]}/e{f:04d}.png')
         sys.exit()
     miss=[f for f in range(N) if not os.path.exists(f'{D}/render/f{f:04d}.png')];assert not miss,('frames missing',miss[:20],len(miss))
-    import sound;sound.build(D+'/voice.wav',D+'/mix.wav',N/FPS,X['SFX'],CUT[1:-1])
+    import sound;sound.build(D+'/voice.wav',D+'/mix.wav',N/FPS,X['SFX'],CUT[1:-1],dip=X.get('DUCK',.45))
     from multiprocessing import Pool
     pool=Pool(4);out=f'{D}/{T}_{VER}.mp4'            # workers start before ffmpeg so the pipe is not inherited
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',D+'/mix.wav','-c:v','libx264','-crf','18','-maxrate','14M','-bufsize','28M','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)

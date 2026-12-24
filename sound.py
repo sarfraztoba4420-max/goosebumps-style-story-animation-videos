@@ -28,12 +28,12 @@ def heart(): q=q_(.5);a=np.sin(2*np.pi*52*q)*np.exp(-q*18);o=a.copy();k=int(.17*
 def boom(d=1.2,f=48): q=q_(d);return np.sin(2*np.pi*(f*q+30*(1-np.exp(-q*14))/14*2))*np.exp(-q*4)+low(noise(len(q)),500)*np.exp(-q*9)*1.2
 def scrape(d=.6): q=q_(d);u=q/d;return band(noise(len(q)),1800,6000)*np.sin(np.pi*u)*(.6+.4*np.sin(2*np.pi*31*q))*.7
 FX={k:v for k,v in globals().items() if callable(v) and k not in('q_','band','low','noise','butter','sosfilt')}
-def build(voice,out,dur,cues,cuts,pad=.010):
-    """cues: (name, time, loudness, {options}); a soft whoosh is added on every cut"""
+def build(voice,out,dur,cues,cuts,pad=.010,dip=.45):
+    """cues: (name, time, loudness, {options}); a soft whoosh is added on every cut; dip = how far effects step back under the voice (DUCK in cues.py)"""
     D=int(dur*SR);v=np.zeros(D);a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',voice,'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32);n=min(D,len(a));v[:n]=a[:n];v*=.89/np.abs(v).max();fx=np.zeros(D);tt=np.arange(D)/SR
     for c in [('whoosh',c-.24,.50) for c in cuts]+list(cues):
         s=FX[c[0]](**(c[3] if len(c)>3 else {}));i=max(int(c[1]*SR),0);n=min(len(s),D-i)
         if n>0:fx[i:i+n]+=s[:n]*c[2]
-    env=np.sqrt(np.maximum(low(v*v,6),0));duck=1-.45*np.clip(env/.12,0,1)                                      # effects step back while Michael talks
+    env=np.sqrt(np.maximum(low(v*v,6),0));duck=1-dip*np.clip(env/(.12 if dip<.5 else .07),0,1)                                      # effects step back while Michael talks
     bed=sum(np.sin(2*np.pi*f*tt+p)*(.6+.4*np.sin(2*np.pi*.11*tt+p)) for f,p in((110,0),(164.8,1),(220,2),(277.2,3)))*pad;x=v+fx*.62*duck+bed*np.clip(tt/.3,0,1)*np.clip((dur-tt)/.3,0,1);x=np.tanh(x*1.05)*.93
     with wave.open(out,'wb') as o:o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes((x*32767).astype(np.int16).tobytes())

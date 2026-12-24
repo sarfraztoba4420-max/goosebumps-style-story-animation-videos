@@ -107,7 +107,7 @@ def peck(t,T):
 def A_():                                               # this bird's tongue is wrapped around its skull
     night();b=Bird(False);i=Inside(brain_=False);tree((-.1,));T=[.42,.74,1.06,1.38,1.70,2.02];c=Chips(50)
     def fr(t):
-        a=peck(t,T);M=b.set(a);i.set(0.,M,1.,(t*.9)%1);c.set(t,(BX+.2,-.4,0),1.);u=S(0,2.2,t);j=sum(shake(t,[(x,.35)],.2) for x in T);look(lerp((-1.5,-25.,3.4),(3.4,-31,1.),u)+V3(j,0,j),lerp((.3,0,.4),(1.0,0,-.4),u),50,t,.004,roll=lerp(-.10,.06,u))
+        a=peck(t,T);M=b.set(a);i.set(0.,M,1.,(t*.9)%1);c.set(t,(BX+.2,-.4,0),1.);u=S(0,2.2,t);j=sum(shake(t,[(x,.35)],.2) for x in T);look(lerp((-1.8,-27.5,3.4),(2.2,-31,1.),u)+V3(j,0,j),lerp((.15,0,.2),(-.2,0,-.4),u),50,t,.004,roll=lerp(-.10,.06,u))
     return fr
 def B_():                                               # it splits in two, goes behind the head, and over the top
     night();i=Inside(brain_=False)

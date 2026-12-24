@@ -1,0 +1,7 @@
+CUT=[0,1.22,7.38,9.62,11.36,12.98,14.50,17.58,19.76,21.0]
+CAPS="Close your|*left eye.*|Now stare|at the *cross,*|and bring|your phone|*closer.*|Slowly.|Don't look|at the *ghost.*|*Gone.*|You have a *hole*|in your vision,|*right now.*|It's where|your eye *plugs*|into your brain,|so *nothing* there|can see.|*Follow,*|if your ghost|*disappeared.*|Because your brain|*noticed* the hole,|and *painted*|over it.|It's been *faking*|that spot|your *whole life.*|Didn't work?|*Go again.*"
+TAGS=[(-.5,1.12,'CLOSE YOUR\nLEFT EYE',dict(size=132,y=330)),(1.40,3.75,'LOOK AT THE CROSS',dict(size=88,y=330)),(3.80,7.36,'COME CLOSER...',dict(size=104,y=330)),(7.42,8.5,'GONE?',dict(size=190,y=330)),(19.86,21,'TRY IT AGAIN',dict(size=112,y=330))]
+CHIP=(13.06,13.78,14.48)
+SFX=[('pop',.12,.5),('ding',.30,.35),('pop',1.36,.35),*[('tick',1.7+.62*i,.16,dict(f=900)) for i in range(3)],*[('heart',3.9+.80*i,.34+.05*i) for i in range(4)],('rise',5.4,.22,dict(d=1.95,a=90,b=420)),('boom',7.42,.5),('pop',7.5,.5),('hum',7.6,.12,dict(d=1.9,f=60)),
+ ('zipp',9.75,.35,dict(d=.6)),('ding',10.36,.3,dict(f=990)),('whoosh',10.6,.3,dict(d=.6)),('fizz',11.4,.16,dict(d=1.5,rate=60,lo=1500,hi=5000)),('pop',13.08,.6),('tick',13.78,.5),('ding',13.80,.5),('pop',14.12,.7),('fizz',14.14,.3,dict(d=.35,rate=120)),
+ *[('scrape',14.95+.27*i,.22,dict(d=.25)) for i in range(9)],('ding',17.3,.4),('clink',17.75,.25),('rise',18.4,.12,dict(d=1.2)),('pop',19.88,.5),('tick',20.3,.2,dict(f=900))]

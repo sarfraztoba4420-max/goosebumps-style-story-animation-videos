@@ -40,7 +40,7 @@ class Hand:
             b='finger%d-3.%s'%(i,sd);t=h.tail[b];d=h.dir(b);zz=nrm(z-d*(z@d)) if i>1 else nrm(nrm(y*.35+z*.95)-d*(nrm(y*.35+z*.95)@d));r=h.V-(t-d*.10);a=r@d;u=r@zz;w=np.linalg.norm(r-np.outer(a,d)-np.outer(u,zz),axis=1);k=sm(.115,.085,np.sqrt((a/1.25)**2+w**2))*(u>.0);C[:]=mix(C,[.93,.66,.58],k)
     def set(s,o,x,z,curl=(.1,.1,.1,.1),thumb=(.2,.1),spread=0.,scale=1.,extra=None,fix=None):
         """fix: last change of the finished points, e.g. to keep the skin outside an object"""
-        h=s.h;P=fingers(h,s.sd,curl,spread,thumb);P.update(extra or {});v=h.pose(P);x=nrm(np.asarray(x,float));z=np.asarray(z,float);z=nrm(z-x*(z@x));y=np.cross(z,x)*(1 if np.cross(s.B[2],s.B[0])@s.B[1]>0 else -1);T=np.stack([x,y,z]);s.v=(v-s.c)@s.B.T@T*scale+np.asarray(o);s.v=s.v if fix is None else fix(s.v);s.mv(s.v);return s
+        h=s.h;P=fingers(h,s.sd,curl,spread,thumb);P.update(extra or {});v=h.pose(P);x=nrm(np.asarray(x,float));z=np.asarray(z,float);z=nrm(z-x*(z@x));y=np.cross(z,x)*(1 if np.cross(s.B[2],s.B[0])@s.B[1]>0 else -1);T=np.stack([x,y,z]);s.T=T;s.O=np.asarray(o,float);s.v=(v-s.c)@s.B.T@T*scale+np.asarray(o);s.v=s.v if fix is None else fix(s.v);s.mv(s.v);return s
 def vnormals(v,F):
     """smooth normals for a mesh with 3- and 4-cornered faces"""
     n=np.zeros_like(v);Q=np.array([f if len(f)==4 else list(f)+[f[2]] for f in F]);c=np.cross(v[Q[:,2]]-v[Q[:,0]],v[Q[:,3]]-v[Q[:,1]])

@@ -56,7 +56,7 @@ class Beast:
         W=np.stack(W,1);W/=W.sum(1,keepdims=True);s.W=W;s.v=v;inv=np.stack([np.linalg.inv(M0[b]) for b in bn]);X=np.c_[v,np.ones(len(v))];s.c=np.einsum('nb,bij,nj->ni',W,inv[:,:3],X);dom=np.array(bn)[W.argmax(1)];s.dom=dom
         fn=np.cross(v[F[:,1]]-v[F[:,0]],v[F[:,2]]-v[F[:,0]]);N=np.zeros_like(v);[np.add.at(N,F[:,i],fn) for i in range(3)];s.N=N/(np.linalg.norm(N,axis=1)[:,None]+1e-9);s.C=np.asarray(colf(s.c,dom,s.N),float);s.m=m or mat(name+'sk',rough=.75,coat=0.,attr=True);s.hair=None
         if fur:
-            n,flow=fur;r=np.random.default_rng(seed);ar=np.linalg.norm(fn,axis=1);fi=r.choice(len(F),n,p=ar/ar.sum());i=F[fi,r.integers(0,3,n)];g,L=flow(s.c[i],dom[i]);Rb=np.einsum('nb,bij->nij',W[i],np.stack([M0[b][:3,:3] for b in bn]));g=np.einsum('nij,nj->ni',Rb,g)+r.normal(0,.20,(n,3));nn=s.N[i];g=g-nn*np.sum(g*nn,1)[:,None];g/=np.linalg.norm(g,axis=1)[:,None]+1e-9;L=L*r.uniform(.6,1.15,n);w=np.cross(nn,g)*(.055*np.clip(L/.3,.45,1.2)*r.uniform(.7,1.2,n))[:,None];p=v[i]-nn*.015;tip=p+(g+nn*r.uniform(.10,.34,n)[:,None])*L[:,None]
+            n,flow=fur[:2];thin=fur[2] if len(fur)>2 else 1.;r=np.random.default_rng(seed);ar=np.linalg.norm(fn,axis=1);fi=r.choice(len(F),n,p=ar/ar.sum());i=F[fi,r.integers(0,3,n)];g,L=flow(s.c[i],dom[i]);Rb=np.einsum('nb,bij->nij',W[i],np.stack([M0[b][:3,:3] for b in bn]));g=np.einsum('nij,nj->ni',Rb,g)+r.normal(0,.20,(n,3));nn=s.N[i];g=g-nn*np.sum(g*nn,1)[:,None];g/=np.linalg.norm(g,axis=1)[:,None]+1e-9;L=L*r.uniform(.6,1.15,n);w=np.cross(nn,g)*(.055*thin*np.clip(L/.3,.45,1.2)*r.uniform(.7,1.2,n))[:,None];p=v[i]-nn*.015;tip=p+(g+nn*r.uniform(.10,.34,n)[:,None])*L[:,None]
             s.hi=i;s.hv=np.stack([p-w,p+w,tip],1);c=s.C[i]*r.uniform(.86,1.08,n)[:,None];s.hc=np.repeat(np.clip(c,0,1)[:,None],3,1)*np.array([.93,.93,1.06])[None,:,None];s.hair=True
         s.set(M0)
     def set(s,M):
@@ -111,8 +111,8 @@ def paw(n,x,y,m):
     g=sdf(n+'pd',lambda p:np.minimum(smin(ell(p,(x-.07,y+.02,.045),(.10,.11,.045)),ell(p,(x+.07,y+.02,.045),(.10,.11,.045)),.05),np.minimum.reduce([ell(p,(c[0],c[1]+.03,.042),(.062,.085,.038)) for _,a,c in T])),V3(x-.4,y-.6,-.03),V3(x+.4,y+.3,.2),.018,mat('padm',(.060,.042,.040),.55,bump=.5,bscale=30,bdist=.01));return[o,tufts(n+'pf',o,1500,.05,(0,-.6,-.3),WH*.98,m,3,.018),k,g]
 class Dog:
     """whole dog. right/left: is that front leg there. big: size of the head (puppy = 1.25)"""
-    def __init__(s,name,M0,rig,right=False,left=True,h=.055,fur=42000):
-        s.rig=rig;s.b=Beast(name,rig,dogparts(right,left),M0,dogcol,h,fur=(fur,dogflow) if fur else None);s.r=Rigid();m=s.b.m;add=lambda b,o:s.r.add(b,o);blk=mat('nosem',(.018,.014,.014),.22,coat=.9,bump=.5,bscale=26,bdist=.02);s.n=name
+    def __init__(s,name,M0,rig,right=False,left=True,h=.055,fur=42000,fine=False):
+        s.rig=rig;s.b=Beast(name,rig,dogparts(right,left),M0,dogcol,h,fur=(fur*4,lambda c,d:(lambda q:(q[0],q[1]*.72))(dogflow(c,d)),.42) if fine else (fur,dogflow) if fur else None);s.r=Rigid();m=s.b.m;add=lambda b,o:s.r.add(b,o);blk=mat('nosem',(.018,.014,.014),.22,coat=.9,bump=.5,bscale=26,bdist=.02);s.n=name
         for sg in(1,-1):
             add('head',fixed(eye(name+'ey%d'%sg),(.315*sg,-3.70,6.29),RZ(18*sg)));rim=lathe(name+'er%d'%sg,[(.158+.021*math.cos(q),.021*math.sin(q)) for q in np.linspace(0,TAU,9)],mat('lid',(.05,.025,.02),.5),40);add('head',fixed(rim,(.325*sg,-3.765,6.29),RZ(18*sg)@RX(90)))
             f=lambda p,sg=sg:smin(seg([p[0]*1.,p[1]*.62,p[2]],(.50*sg,-2.98*.62,6.55),(.80*sg,-2.92*.62,5.95),.20,.30,1.),seg([p[0],p[1]*.62,p[2]],(.80*sg,-2.92*.62,5.95),(.80*sg,-2.98*.62,5.45),.30,.22),.1)
@@ -125,6 +125,8 @@ class Dog:
             for b,x,y in(('toe',.60,1.98),('fto',.62,-1.74)):
                 if b=='fto' and not(left if q=='L' else right): continue
                 for i,o in enumerate(paw(name+b+q,sg*x,y,m)): add(b+'.'+q,o)
+        if fine:
+            for o in [s.b.ho]+[o for _,o in s.r.O if o.name.startswith((name+'jh',name+'eh'))]:o.visible_shadow=False
     def set(s,M,jaw=12.,ear=(0.,0.)):
         """jaw: how far the mouth is open (degrees); ear: swing of the left and right ear"""
         J=turn((0,-3.2,5.85),RX(jaw));T=turn((0,-3.2,5.85),RX(jaw*.72));E=[turn((.50,-2.98,6.6),RY(-ear[0])@RX(ear[0]*.4)),turn((-.50,-2.98,6.6),RY(ear[1])@RX(ear[1]*.4))];s.b.set(M);s.r.set(M,{s.jw[0]:J,s.jw[1]:J,s.jw[2]:T,s.eh[0]:E[0],s.eh[1]:E[0],s.eh[2]:E[1],s.eh[3]:E[1]});return s

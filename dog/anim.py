@@ -90,7 +90,7 @@ def F_():                                               # one day he just stood 
         d.set(M,lerp(8,16,k),(6*math.sin(9*t),-6*math.sin(9*t)));s=max(t-10.35,0);e=1-math.exp(-1.6*s);c.set(Matrix.Translation((-5.0*e,-1.2*e,0))@Matrix.Rotation(-1.0*e,4,'Z'),-5*e);u=S(9.98,11.0,t);v=S(11.2,12.2,t);look(lerp(lerp((9.4,-12.4,3.4),(5.4,-14.6,4.4),u),(1.6,-17.4,6.8),v),lerp(lerp((0,-.5,3.8),(0,1.2,5.8),u),(0,-.6,6.3),v),46,t,.006,roll=lerp(-.05,.05,(t-9.98)/2.22))
     return fr
 def G_():                                               # here is the strange part
-    street((0,0,8));g,d=dogup()
+    street((0,0,8));g,d=dogup(fine=True)
     def fr(t):
         k=S(12.5,12.85,t);M=upright(g,t,0,0,0,.6,head=(lerp(-26,4,S(12.25,12.6,t)),18*k*(1-.25*S(13.3,13.6,t)),2+2*math.sin(2*t)),stand=True);M=moved(M,M4(np.eye(3),(0,0,.03*math.sin(9*t))));d.set(M,14+4*math.sin(12*t),(7*math.sin(5*t)+20*k,7*math.sin(5*t+1)-8*k));u=S(12.2,13.88,t);look(lerp((-4.6,-8.4,8.0),(1.0,-6.0,8.7),u),lerp((0,-.6,7.9),(0,-.9,8.35),u),44,t,.006,roll=lerp(-.06,.04,u))
     return fr
@@ -124,7 +124,12 @@ def J_():                                               # a scientist looked ins
         if t>T0 and on:
             for b,o in B.r.O:show(min((o.matrix_world@Vector(c))[2] for c in o.bound_box)>z-.25,o)
         G.set(M);show(t>T0,G.o)
-        if on and t>T0:
+        if on and t>T0:                                  # the glass body only above the ring, the skin only below it
+            q=G.pv.copy()
+            for sg in(-1,1):
+                m_=q[:,0]*sg>=0;lo=m_&(q[:,2]<z);nr=q[m_&(np.abs(q[:,2]-z)<.12)];hi=q[m_&(q[:,2]>=z)];c=nr if len(nr) else hi
+                q[lo]=(*c.mean(0)[:2],z) if len(c) else (0,0,-60)
+            mesh('gg',q)
             up=v[:,2]>z;nr=np.abs(v[:,2]-z)<.12
             for sg in(-1,1):
                 sd=(v[:,0]*sg>=0)&up;c0=v[nr&(v[:,0]*sg>=0)];v[sd]=(*(c0.mean(0)[:2] if len(c0) else v[~up].mean(0)[:2]),z)

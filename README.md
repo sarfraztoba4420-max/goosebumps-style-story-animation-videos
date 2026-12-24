@@ -19,7 +19,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `dice/` | How casinos catch loaded dice | Finished |
 | `trunk/` | The glowing handle in a car trunk | Finished |
 | `skin_tag/` | What is inside a skin tag | Finished |
-| `bullet/` | Where a bullet fired into the air goes | Rendering |
+| `bullet/` | Where a bullet fired into the air goes | Finished |
 | `door/` | Why revolving doors have a normal door beside them | Rendering |
 | `dog/` | The dog that walks upright | Rendering |
 

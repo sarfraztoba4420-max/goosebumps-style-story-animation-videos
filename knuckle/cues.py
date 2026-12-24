@@ -9,3 +9,4 @@ SFX=[*[('crack',a,1.,dict(d=.14,f=260+30*i)) for i,a in enumerate(K)],*[('pop',a
  ('squish',7.86,.5,dict(d=.6)),('squish',8.7,.35,dict(d=.5)),('fizz',8.3,.10,dict(d=1.4,rate=30)),('rise',10.1,.42,dict(d=1.4,a=110,b=620)),('scrape',10.4,.18,dict(d=1.1)),('crack',11.52,1.,dict(d=.16,f=240)),('pop',11.52,1.,dict(f=200)),('boom',11.53,.7),('fizz',11.6,.25,dict(d=.8,rate=120)),('pop',12.68,.8,dict(f=220)),('pop',12.86,.5,dict(f=260)),('pop',13.05,.5,dict(f=300)),('pop',13.74,.6),('heart',13.9,.4),('heart',14.6,.4),('tick',14.48,.5),('ding',14.5,.5),
  *[('crack',15.45+.105*i,.42,dict(d=.08,f=300+20*(i%5))) for i in range(12)],('zipp',17.0,.4),('hum',17.0,.25,dict(d=1.2)),('ding',18.46,.6),('ding',18.72,.6),('pop',19.36,.5),('squish',19.4,.2)]
 DUCK=.78
+LOOP=11

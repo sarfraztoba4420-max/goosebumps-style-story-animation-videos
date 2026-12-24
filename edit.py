@@ -1,12 +1,13 @@
 """Finish a reel: colour, cuts, captions and sound -> REEL/REEL_v1.mp4
 usage: python3 edit.py REEL            whole video (needs REEL/render/f####.png)
        python3 edit.py REEL f,f,f OUT  only some finished frames, as pictures in OUT
-REEL/cues.py holds CUT (shot times + end), CAPS (caption chunks split by |, *word* = yellow), TAGS, SFX and CHIP (the follow button that pops up in the middle of the story)."""
+REEL/cues.py holds CUT (shot times + end), CAPS (caption chunks split by |, *word* = yellow), TAGS, SFX, CHIP (the follow button that pops up in the middle of the story)
+and LOOP (extra frames at the end that push back into the opening picture and land on frame 0, so the video repeats without a visible jump)."""
 import sys,os,json,math,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 os.environ.setdefault('OMP_NUM_THREADS','1')
 R=os.path.dirname(os.path.abspath(__file__));T=sys.argv[1].strip('/');D=f'{R}/{T}';X={};exec(open(D+'/cues.py').read(),X);FPS=24;W,H=1080,1920
-CUT=X['CUT'];N=round(CUT[-1]*FPS);VER=X.get('VER','v1');FN='/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf';YCAP=X.get('YCAP',1462)
+CUT=X['CUT'];N=round(CUT[-1]*FPS);LOOP=X.get('LOOP',0);NT=N+LOOP;VER=X.get('VER','v1');FN='/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf';YCAP=X.get('YCAP',1462)
 ez=lambda a,b,x:(lambda t:t*t*(3-2*t))(min(max((x-a)/(b-a),0),1))
 # ---- captions: chunks of the script, timed from words.json ----
 WORDS=json.load(open(D+'/words.json'));CAP=[];i=0
@@ -55,16 +56,18 @@ def zoomblur(f,s):                                    # fast push through each c
     for i in range(n): z=1+s*.24*i/(n-1);w,h=W/z,H/z;acc+=np.asarray(I.resize((W,H),Image.BILINEAR,box=((W-w)/2,(H-h)/2,(W+w)/2,(H+h)/2)),np.float32)
     return acc/n/255
 def frame(f):
-    t=f/FPS;im=Image.open(f'{D}/render/f{f:04d}.png').convert('RGB').resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2,60,0));x=grade(np.asarray(im));s=max([ez(c-.13,c,t) if t<c else 1-ez(c,c+.15,t) for c in CUT[1:-1]]+[0]);x=zoomblur(x,s)
+    tail=f>=N;now=f/FPS;src=NT-f if tail else f;t=src/FPS
+    im=Image.open(f'{D}/render/f{src:04d}.png').convert('RGB').resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2,60,0));x=grade(np.asarray(im));s=max([ez(c-.13,c,now) if now<c else 1-ez(c,c+.15,now) for c in (CUT[1:] if LOOP else CUT[1:-1])]+[0]);x=zoomblur(x,s)
     for a,b,k in X.get('FLASH',[]):
         if a<=t<b:x=x+(1-x)*k*(1-(t-a)/(b-a))**2
     I=Image.fromarray((x*255).clip(0,255).astype(np.uint8))
     for g in X.get('TAGS',[]):
         a,b,txt=g[:3];o=dict(g[3]) if len(g)>3 else {}
         if a<=t<b:
-            q=t-a;z=.6+.5*min(1,q/.09) if q<.09 else max(1.,1.1-(q-.09)*1.1);im=tagimg(txt(t) if callable(txt) else txt,z=z,**o);al=min(1,q/.06,(b-t)/.12)
+            q=t-a;z=.6+.5*min(1,q/.09) if q<.09 else max(1.,1.1-(q-.09)*1.1);im=tagimg(txt(t) if callable(txt) else txt,z=z,**o);al=min(1,q/.06,(b-t)/.12)*(ez(CUT[-1]+.02,CUT[-1]+.20,now) if tail else 1)
             if al<1:im.putalpha(im.getchannel('A').point(lambda v:int(v*al)))
             I.paste(im,(0,0),im)
+    if tail:return I.tobytes()
     if 'CHIP' in X:
         c=chip(t)
         if c:I.paste(c[0],c[1],c[0])
@@ -77,9 +80,9 @@ if __name__=='__main__':
         for f in map(int,sys.argv[2].split(',')): Image.frombytes('RGB',(W,H),frame(f)).save(f'{sys.argv[3]}/e{f:04d}.png')
         sys.exit()
     miss=[f for f in range(N) if not os.path.exists(f'{D}/render/f{f:04d}.png')];assert not miss,('frames missing',miss[:20],len(miss))
-    import sound;sound.build(D+'/voice.wav',D+'/mix.wav',N/FPS,X['SFX'],CUT[1:-1],dip=X.get('DUCK',.45))
+    import sound;sound.build(D+'/voice.wav',D+'/mix.wav',NT/FPS,X['SFX'],CUT[1:] if LOOP else CUT[1:-1],dip=X.get('DUCK',.45),loop=LOOP>0)
     from multiprocessing import Pool
     pool=Pool(4);out=f'{D}/{T}_{VER}.mp4'            # workers start before ffmpeg so the pipe is not inherited
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',D+'/mix.wav','-c:v','libx264','-crf','18','-maxrate','14M','-bufsize','28M','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
-    for b in pool.imap(frame,range(N),chunksize=4):p.stdin.write(b)
+    for b in pool.imap(frame,range(NT),chunksize=4):p.stdin.write(b)
     p.stdin.close();assert p.wait()==0;pool.close();print(out,round(os.path.getsize(out)/1e6,1),'MB')

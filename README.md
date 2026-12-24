@@ -38,7 +38,7 @@ Every reel folder holds `script.txt`, `voice.wav`, `words.json` (time of each wo
 4. Finished video: `python3 edit.py REEL` (only new sound: `./resound.sh REEL`). `DUCK=.78` in `cues.py` makes the effects dip more while the narrator speaks.
 5. Checks: `python3 check.py REEL` (size, length, frozen or black pictures, loudness, flicker, and speech recognition against the script)
 
-Since `blindspot/` there is no separate follow scene at the end: `CHIP` in `cues.py` puts a small follow button over a shot shortly before the reveal, and a tag with a negative start time is on screen from the first frame.
+Since `blindspot/` there is no separate follow scene at the end: `CHIP` in `cues.py` puts a small follow button over a shot shortly before the reveal, and a tag with a negative start time is on screen from the first frame. `LOOP=11` in `cues.py` (from `knuckle/` on) adds 11 frames that push back into the opening picture, so the reel repeats without a visible jump.
 Several reels in a row: `./queue.sh "REEL|A B C4" "REEL2|A B"`. Wait for another reel first: `./after.sh OTHER FRAMES "REEL|A B"`.
 
 Shared code: `kit.py` (scene, materials, shapes, camera), `flesh.py` (skin and cells), `props.py` (objects), `human.py` and `people.py` (people), `car.py` (car with an opening trunk), `extras.py` (ghost, brain, hand bones, doctor's coat), `follow.py` (the follow button at the end of a reel), `sound.py` (sound effects). `addline.py` adds the spoken follow line to a narration.

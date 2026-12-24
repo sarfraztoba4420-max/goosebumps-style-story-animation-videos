@@ -6,3 +6,4 @@ SFX=[('squish',0,.45,dict(d=.7)),('squish',.55,.5,dict(d=.5)),('pop',.3,.35,dict
  ('whoosh',7.28,.4,dict(d=.35)),('rise',7.35,.35,dict(d=1.,a=80,b=240)),('scrape',7.4,.18,dict(d=.9)),('boom',8.36,.5),('ding',7.92,.35),('squish',9.12,.5,dict(d=.25)),('zipp',9.5,.5),('thump',9.6,1.),('whoosh',10.1,.45,dict(d=.6)),('splash',10.72,.35),*[('squish',10.95+.26*i,.35,dict(d=.22)) for i in range(5)],('fizz',11.4,.15,dict(d=1.2,rate=50)),('rise',11.75,.16,dict(d=.9,a=160,b=520)),('ding',12.7,.5),('pop',13.07,.6),('ding',13.8,.5),('hum',13.6,.4,dict(d=2.5)),('heart',14.5,.5),('heart',15.2,.6),('heart',15.8,.6),
  ('whoosh',16.18,.35,dict(d=.3)),('thump',16.95,.7),('boom',17.14,.22),('whoosh',17.78,.5,dict(d=1.0)),('hum',17.1,.16,dict(d=1.7)),('splash',17.9,.7),('splash',18.1,.9)]
 DUCK=.92
+LOOP=11

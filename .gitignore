@@ -14,3 +14,6 @@ __pycache__/
 long/*/wide.wav
 long/*/tall.wav
 long/*/short.wav
+# full-size long videos can pass GitHub's 100 MB limit; the copy made for GitHub is added with "git add -f"
+long/*/*_wide.mp4
+long/*/*_tall.mp4

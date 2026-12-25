@@ -83,6 +83,8 @@ for s,w,d,txt in X['TAGS']:
         try:a=out(word(s,w)-.05) if w else ST[ID[s]]
         except AssertionError as e:print('TAG skipped',e.args[0]);continue
         if a is not None:TG.append((a,a+d,txt))
+TG.sort();[print('TAG shortened',x[2],round(x[1]-y[0],2)) for x,y in zip(TG,TG[1:]) if x[1]>y[0]-.04]
+TG=[(a,min(b,TG[i+1][0]-.04) if i+1<len(TG) else b,x) for i,(a,b,x) in enumerate(TG)]   # one big text at a time
 def tagimg(txt,z):
     F=F_((120 if TALL else 128)*z)
     while F.getlength(txt)>W*.92:F=F_(F.size-4)

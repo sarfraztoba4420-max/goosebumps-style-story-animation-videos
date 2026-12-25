@@ -11,3 +11,6 @@ models/
 *.key
 __pycache__/
 *.log
+long/*/wide.wav
+long/*/tall.wav
+long/*/short.wav

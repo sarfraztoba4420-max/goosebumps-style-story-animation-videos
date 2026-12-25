@@ -1,0 +1,1014 @@
+{
+"fps": 24,
+"frames": 5881,
+"sections": [
+[
+"hook",
+"",
+0.0
+],
+[
+"ears",
+"",
+19.823
+],
+[
+"float",
+"",
+40.303
+],
+[
+"blood",
+"",
+60.053
+],
+[
+"record",
+"",
+85.141
+],
+[
+"ask",
+"",
+120.447
+],
+[
+"dark",
+"",
+131.997
+],
+[
+"wreck",
+"",
+155.99
+],
+[
+"trench",
+"",
+174.784
+],
+[
+"bottom",
+"",
+195.573
+],
+[
+"end",
+"",
+233.901
+]
+],
+"shots": [
+{
+"id": "s000",
+"src": "new:fall",
+"a": 0.0,
+"b": 2.375,
+"f0": 0,
+"n": 57,
+"sec": "hook",
+"cam": {},
+"text": "You just fell off a boat. And you are going to sink."
+},
+{
+"id": "s001",
+"src": "new:sink",
+"a": 0.0,
+"b": 4.083333333333333,
+"f0": 57,
+"n": 98,
+"sec": "hook",
+"cam": {
+"yaw": [
+-20,
+10
+]
+},
+"text": "All the way to the bottom. Almost seven miles, straight down."
+},
+{
+"id": "s002",
+"src": "new:can",
+"a": 0.0,
+"b": 5.25,
+"f0": 155,
+"n": 126,
+"sec": "hook",
+"cam": {},
+"text": "And everybody thinks they know how this ends. The ocean crushes you, like a soda can."
+},
+{
+"id": "s003",
+"src": "new:sink",
+"a": 6.0,
+"b": 6.791666666666667,
+"f0": 281,
+"n": 19,
+"sec": "hook",
+"cam": {
+"yaw": [
+30,
+20
+],
+"zoom": [
+1.7,
+2.0
+]
+},
+"text": "It doesn't."
+},
+{
+"id": "s004",
+"src": "new:glide",
+"a": 0.0,
+"b": 3.2916666666666665,
+"f0": 300,
+"n": 79,
+"sec": "hook",
+"cam": {},
+"text": "What really happens to your body, is a lot stranger."
+},
+{
+"id": "s005",
+"src": "new:sink",
+"a": 11.0,
+"b": 15.041666666666668,
+"f0": 379,
+"n": 97,
+"sec": "hook",
+"cam": {
+"yaw": [
+-40,
+-15
+],
+"zoom": [
+1.5,
+1.2
+]
+},
+"text": "So for the next few minutes, you don't need to breathe. But everything else is real."
+},
+{
+"id": "s006",
+"src": "new:ear",
+"a": 0.0,
+"b": 3.0,
+"f0": 476,
+"n": 72,
+"sec": "ears",
+"cam": {},
+"text": "Ten feet. Your ears go first. The water is pushing your eardrums inwards. That's the pain you feel, at the bottom of a pool."
+},
+{
+"id": "s007",
+"src": "new:ear",
+"a": 2.6,
+"b": 7.433333333333334,
+"f0": 548,
+"n": 116,
+"sec": "ears",
+"cam": {
+"yaw": [
+-10,
+-22
+],
+"zoom": [
+1.25,
+1.6
+]
+},
+"text": ""
+},
+{
+"id": "s008",
+"src": "new:face",
+"a": 0.0,
+"b": 3.4583333333333335,
+"f0": 664,
+"n": 83,
+"sec": "ears",
+"cam": {},
+"text": "But something else just happened. Cold water touched your face."
+},
+{
+"id": "s009",
+"src": "new:heart",
+"a": 0.0,
+"b": 1.7083333333333333,
+"f0": 747,
+"n": 41,
+"sec": "ears",
+"cam": {},
+"text": "And your heart, slowed down."
+},
+{
+"id": "s010",
+"src": "new:seal",
+"a": 0.0,
+"b": 3.3333333333333335,
+"f0": 788,
+"n": 80,
+"sec": "ears",
+"cam": {},
+"text": "Seals do it. Whales do it. And so do you."
+},
+{
+"id": "s011",
+"src": "new:heart",
+"a": 5.0,
+"b": 9.125,
+"f0": 868,
+"n": 99,
+"sec": "ears",
+"cam": {
+"yaw": [
+-30,
+-10
+],
+"zoom": [
+1.2,
+1.5
+]
+},
+"text": "It's the oldest diving trick there is. Your body is saving oxygen."
+},
+{
+"id": "s012",
+"src": "new:lungs",
+"a": 0.0,
+"b": 2.7916666666666665,
+"f0": 967,
+"n": 67,
+"sec": "float",
+"cam": {},
+"text": "33 feet. The pressure has already doubled. So the air in your lungs, is squeezed to half its size."
+},
+{
+"id": "s013",
+"src": "new:lungs",
+"a": 2.4,
+"b": 6.441666666666666,
+"f0": 1034,
+"n": 97,
+"sec": "float",
+"cam": {
+"yaw": [
+18,
+34
+],
+"zoom": [
+1.2,
+1.5
+]
+},
+"text": ""
+},
+{
+"id": "s014",
+"src": "new:arrows",
+"a": 0.0,
+"b": 3.2083333333333335,
+"f0": 1131,
+"n": 77,
+"sec": "float",
+"cam": {},
+"text": "And that's a problem. Because less air, means less float."
+},
+{
+"id": "s015",
+"src": "new:arrows",
+"a": 5.0,
+"b": 10.25,
+"f0": 1208,
+"n": 126,
+"sec": "float",
+"cam": {},
+"text": "Around 65 feet, the ocean stops pushing you up. And it starts, pulling you down."
+},
+{
+"id": "s016",
+"src": "new:glide",
+"a": 4.0,
+"b": 8.458333333333332,
+"f0": 1334,
+"n": 107,
+"sec": "float",
+"cam": {
+"yaw": [
+-30,
+-60
+],
+"zoom": [
+1.3,
+1.6
+]
+},
+"text": "You don't have to swim anymore. You just fall. Freedivers call it, the free fall."
+},
+{
+"id": "s017",
+"src": "new:shirt",
+"a": 0.0,
+"b": 2.9583333333333335,
+"f0": 1441,
+"n": 71,
+"sec": "blood",
+"cam": {},
+"text": "100 feet. Look at your shirt. It was bright red. Now it looks almost black. Water swallows red light first."
+},
+{
+"id": "s018",
+"src": "new:shirt",
+"a": 2.4,
+"b": 6.8583333333333325,
+"f0": 1512,
+"n": 107,
+"sec": "blood",
+"cam": {
+"yaw": [
+-20,
+-34
+],
+"zoom": [
+1.3,
+1.6
+]
+},
+"text": ""
+},
+{
+"id": "s019",
+"src": "new:lungs",
+"a": 10.0,
+"b": 13.333333333333334,
+"f0": 1619,
+"n": 80,
+"sec": "blood",
+"cam": {
+"yaw": [
+-24,
+-6
+]
+},
+"text": "130 feet. Your lungs are now a fifth of their size."
+},
+{
+"id": "s020",
+"src": "new:ribs",
+"a": 0.0,
+"b": 2.5,
+"f0": 1699,
+"n": 60,
+"sec": "blood",
+"cam": {},
+"text": "So by now, your ribs should be in real trouble."
+},
+{
+"id": "s021",
+"src": "new:shift",
+"a": 0.0,
+"b": 4.916666666666667,
+"f0": 1759,
+"n": 118,
+"sec": "blood",
+"cam": {},
+"text": "But your body has a trick. Blood leaves your arms and your legs, and rushes into your chest."
+},
+{
+"id": "s022",
+"src": "new:shift",
+"a": 6.0,
+"b": 10.75,
+"f0": 1877,
+"n": 114,
+"sec": "blood",
+"cam": {
+"yaw": [
+20,
+30
+],
+"zoom": [
+1.9,
+2.2
+]
+},
+"text": "It fills the space where the air used to be. And liquid can't really be squeezed."
+},
+{
+"id": "s023",
+"src": "new:ribs",
+"a": 4.0,
+"b": 6.166666666666666,
+"f0": 1991,
+"n": 52,
+"sec": "blood",
+"cam": {
+"yaw": [
+-30,
+-10
+]
+},
+"text": "So your own blood, holds your chest open."
+},
+{
+"id": "s024",
+"src": "new:dim",
+"a": 0.0,
+"b": 7.333333333333333,
+"f0": 2043,
+"n": 176,
+"sec": "record",
+"cam": {},
+"text": "656 feet. Look up. The sun is just a dim blue spot. This is the twilight zone."
+},
+{
+"id": "s025",
+"src": "new:sled",
+"a": 0.0,
+"b": 3.6666666666666665,
+"f0": 2219,
+"n": 88,
+"sec": "record",
+"cam": {},
+"text": "And in 2012, one human went even deeper, on a single breath. Herbert Nitsch rode a weighted sled, down to 830 feet."
+},
+{
+"id": "s026",
+"src": "new:sled",
+"a": 3.0,
+"b": 7.541666666666667,
+"f0": 2307,
+"n": 109,
+"sec": "record",
+"cam": {
+"yaw": [
+40,
+24
+],
+"zoom": [
+1.3,
+1.7
+]
+},
+"text": ""
+},
+{
+"id": "s027",
+"src": "new:sled",
+"a": 8.0,
+"b": 9.458333333333334,
+"f0": 2416,
+"n": 35,
+"sec": "record",
+"cam": {
+"yaw": [
+-50,
+-30
+]
+},
+"text": "He made it back alive."
+},
+{
+"id": "s028",
+"src": "new:bubbles",
+"a": 0.0,
+"b": 3.625,
+"f0": 2451,
+"n": 87,
+"sec": "record",
+"cam": {},
+"text": "But on the way up, bubbles formed in his blood. He had several strokes. And afterwards, he couldn't walk without help."
+},
+{
+"id": "s029",
+"src": "new:bubbles",
+"a": 3.4,
+"b": 6.525,
+"f0": 2538,
+"n": 75,
+"sec": "record",
+"cam": {
+"yaw": [
+16,
+4
+],
+"zoom": [
+1.3,
+1.6
+]
+},
+"text": ""
+},
+{
+"id": "s030",
+"src": "new:hydra",
+"a": 0.0,
+"b": 5.458333333333333,
+"f0": 2613,
+"n": 131,
+"sec": "record",
+"cam": {},
+"text": "1,752 feet. The deepest that divers have ever worked, in the open sea."
+},
+{
+"id": "s031",
+"src": "new:helmet",
+"a": 0.0,
+"b": 6.125,
+"f0": 2744,
+"n": 147,
+"sec": "record",
+"cam": {},
+"text": "At this pressure, normal air would knock you out. So the gas they breathed, was almost half hydrogen."
+},
+{
+"id": "s032",
+"src": "new:sink",
+"a": 0.0,
+"b": 3.375,
+"f0": 2891,
+"n": 81,
+"sec": "ask",
+"cam": {
+"yaw": [
+20,
+40
+]
+},
+"text": "Quick question. If you could turn around right now, how deep would you go? Put your number in the comments."
+},
+{
+"id": "s033",
+"src": "new:sink",
+"a": 5.0,
+"b": 8.375,
+"f0": 2972,
+"n": 81,
+"sec": "ask",
+"cam": {
+"yaw": [
+-60,
+-30
+],
+"zoom": [
+1.6,
+1.3
+]
+},
+"text": ""
+},
+{
+"id": "s034",
+"src": "new:button",
+"a": 0.0,
+"b": 4.791666666666667,
+"f0": 3053,
+"n": 115,
+"sec": "ask",
+"cam": {},
+"text": "And if you want to see what's waiting at the bottom, hit this button. Because it's about to get dark."
+},
+{
+"id": "s035",
+"src": "new:dark",
+"a": 0.0,
+"b": 5.041666666666667,
+"f0": 3168,
+"n": 121,
+"sec": "dark",
+"cam": {},
+"text": "3,280 feet. The last of the sunlight is gone. For good."
+},
+{
+"id": "s036",
+"src": "new:jelly",
+"a": 0.0,
+"b": 2.8333333333333335,
+"f0": 3289,
+"n": 68,
+"sec": "dark",
+"cam": {},
+"text": "From here to the bottom, every light you see, is alive."
+},
+{
+"id": "s037",
+"src": "new:angler",
+"a": 0.0,
+"b": 1.25,
+"f0": 3357,
+"n": 30,
+"sec": "dark",
+"cam": {},
+"text": "And some of those lights, are bait."
+},
+{
+"id": "s038",
+"src": "new:whale",
+"a": 0.0,
+"b": 6.041666666666667,
+"f0": 3387,
+"n": 145,
+"sec": "dark",
+"cam": {},
+"text": "9,816 feet. The deepest dive ever recorded, for any mammal. A beaked whale."
+},
+{
+"id": "s039",
+"src": "new:whale",
+"a": 4.6,
+"b": 10.058333333333334,
+"f0": 3532,
+"n": 131,
+"sec": "dark",
+"cam": {
+"yaw": [
+-26,
+-10
+],
+"zoom": [
+1.3,
+1.6
+]
+},
+"text": "And here's how it survives. It doesn't fight the pressure. It lets its lungs fold flat."
+},
+{
+"id": "s040",
+"src": "new:lungs",
+"a": 30.0,
+"b": 33.375,
+"f0": 3663,
+"n": 81,
+"sec": "dark",
+"cam": {
+"yaw": [
+-10,
+14
+],
+"zoom": [
+1.1,
+1.35
+]
+},
+"text": "Remember that. Because the same thing just happened to yours."
+},
+{
+"id": "s041",
+"src": "new:wreck",
+"a": 0.0,
+"b": 5.75,
+"f0": 3744,
+"n": 138,
+"sec": "wreck",
+"cam": {},
+"text": "12,500 feet. That's the Titanic. It feels like the bottom of the world."
+},
+{
+"id": "s042",
+"src": "new:wreck",
+"a": 5.0,
+"b": 6.583333333333333,
+"f0": 3882,
+"n": 38,
+"sec": "wreck",
+"cam": {
+"yaw": [
+10,
+20
+],
+"zoom": [
+1.0,
+0.85
+]
+},
+"text": "And you're only a third of the way down."
+},
+{
+"id": "s043",
+"src": "new:sink",
+"a": 8.0,
+"b": 10.75,
+"f0": 3920,
+"n": 66,
+"sec": "wreck",
+"cam": {
+"yaw": [
+60,
+100
+]
+},
+"text": "So you keep falling. The water is just above freezing. There's no sound. And there's no up."
+},
+{
+"id": "s044",
+"src": "new:sink",
+"a": 11.0,
+"b": 13.708333333333334,
+"f0": 3986,
+"n": 65,
+"sec": "wreck",
+"cam": {
+"yaw": [
+-20,
+-50
+],
+"zoom": [
+0.8,
+0.6
+]
+},
+"text": ""
+},
+{
+"id": "s045",
+"src": "new:trench",
+"a": 0.0,
+"b": 6.0,
+"f0": 4051,
+"n": 144,
+"sec": "wreck",
+"cam": {},
+"text": "20,000 feet. And now, the sea floor opens up. You are sinking, into a trench."
+},
+{
+"id": "s046",
+"src": "new:snail",
+"a": 0.0,
+"b": 4.041666666666667,
+"f0": 4195,
+"n": 97,
+"sec": "trench",
+"cam": {},
+"text": "27,349 feet. The deepest fish ever filmed. It's about the size of a pen. And it's as soft as jelly."
+},
+{
+"id": "s047",
+"src": "new:snail",
+"a": 3.0,
+"b": 8.041666666666668,
+"f0": 4292,
+"n": 121,
+"sec": "trench",
+"cam": {
+"yaw": [
+30,
+46
+],
+"zoom": [
+1.3,
+1.7
+]
+},
+"text": ""
+},
+{
+"id": "s048",
+"src": "new:snail",
+"a": 7.0,
+"b": 9.708333333333334,
+"f0": 4413,
+"n": 65,
+"sec": "trench",
+"cam": {
+"yaw": [
+-30,
+-16
+],
+"zoom": [
+1.5,
+1.9
+]
+},
+"text": "It has no air inside. So there's nothing to crush."
+},
+{
+"id": "s049",
+"src": "new:sub",
+"a": 0.0,
+"b": 6.0,
+"f0": 4478,
+"n": 144,
+"sec": "trench",
+"cam": {},
+"text": "30,000 feet. In 1960, two men came down here in a steel ball."
+},
+{
+"id": "s050",
+"src": "new:crack",
+"a": 0.0,
+"b": 3.0,
+"f0": 4622,
+"n": 72,
+"sec": "trench",
+"cam": {},
+"text": "And one of the outer windows, cracked. They kept going."
+},
+{
+"id": "s051",
+"src": "new:land",
+"a": 0.0,
+"b": 4.458333333333333,
+"f0": 4694,
+"n": 107,
+"sec": "bottom",
+"cam": {},
+"text": "35,876 feet. The bottom."
+},
+{
+"id": "s052",
+"src": "new:elephant",
+"a": 0.0,
+"b": 3.25,
+"f0": 4801,
+"n": 78,
+"sec": "bottom",
+"cam": {},
+"text": "There are almost eight tons, pushing on every square inch of you. That's like a big elephant, standing on a postage stamp."
+},
+{
+"id": "s053",
+"src": "new:elephant",
+"a": 3.2,
+"b": 6.491666666666667,
+"f0": 4879,
+"n": 79,
+"sec": "bottom",
+"cam": {
+"yaw": [
+26,
+14
+],
+"zoom": [
+1.2,
+1.5
+]
+},
+"text": ""
+},
+{
+"id": "s054",
+"src": "new:stamps",
+"a": 0.0,
+"b": 2.8333333333333335,
+"f0": 4958,
+"n": 68,
+"sec": "bottom",
+"cam": {
+"yaw": [
+-6,
+6
+],
+"zoom": [
+1.2,
+1.35
+]
+},
+"text": "Now cover your whole body, in those stamps."
+},
+{
+"id": "s055",
+"src": "new:land",
+"a": 3.0,
+"b": 4.458333333333333,
+"f0": 5026,
+"n": 35,
+"sec": "bottom",
+"cam": {
+"yaw": [
+30,
+16
+],
+"zoom": [
+1.0,
+1.15
+]
+},
+"text": "So why aren't you flat?"
+},
+{
+"id": "s056",
+"src": "new:pair",
+"a": 0.0,
+"b": 5.75,
+"f0": 5061,
+"n": 138,
+"sec": "bottom",
+"cam": {},
+"text": "Watch what happens, when you send two things down here. A can full of air. And a balloon, full of water."
+},
+{
+"id": "s057",
+"src": "new:pair",
+"a": 6.0,
+"b": 9.25,
+"f0": 5199,
+"n": 78,
+"sec": "bottom",
+"cam": {
+"zoom": [
+1.1,
+1.35
+]
+},
+"text": "The can never had a chance. But the balloon, barely changes."
+},
+{
+"id": "s058",
+"src": "new:glass",
+"a": 0.0,
+"b": 5.25,
+"f0": 5277,
+"n": 126,
+"sec": "bottom",
+"cam": {},
+"text": "And you are mostly water. Even down here, water only shrinks by about five percent."
+},
+{
+"id": "s059",
+"src": "new:lungs",
+"a": 20.0,
+"b": 25.5,
+"f0": 5403,
+"n": 132,
+"sec": "bottom",
+"cam": {
+"yaw": [
+30,
+10
+],
+"zoom": [
+1.2,
+1.5
+]
+},
+"text": "Your lungs, and your ears, are full of water by now. Every empty space, is gone."
+},
+{
+"id": "s060",
+"src": "new:land",
+"a": 7.0,
+"b": 10.291666666666666,
+"f0": 5535,
+"n": 79,
+"sec": "bottom",
+"cam": {
+"yaw": [
+-34,
+-14
+],
+"zoom": [
+1.0,
+1.12
+]
+},
+"text": "But the rest of you, is still here. And still, you shaped."
+},
+{
+"id": "s061",
+"src": "new:can",
+"a": 3.6,
+"b": 6.433333333333334,
+"f0": 5614,
+"n": 68,
+"sec": "end",
+"cam": {
+"yaw": [
+-20,
+-6
+]
+},
+"text": "So the ocean was never trying to crush you."
+},
+{
+"id": "s062",
+"src": "new:up",
+"a": 0.0,
+"b": 3.375,
+"f0": 5682,
+"n": 81,
+"sec": "end",
+"cam": {},
+"text": "It just wants to fill the places, where your air used to be."
+},
+{
+"id": "s063",
+"src": "new:up",
+"a": 6.0,
+"b": 10.916666666666668,
+"f0": 5763,
+"n": 118,
+"sec": "end",
+"cam": {
+"yaw": [
+30,
+60
+],
+"zoom": [
+1.0,
+0.8
+]
+},
+"text": "Which leaves one more question. How do you get back up?"
+}
+]
+}

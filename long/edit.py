@@ -87,6 +87,18 @@ def tagimg(txt,z):
     F=F_((120 if TALL else 128)*z)
     while F.getlength(txt)>W*.92:F=F_(F.size-4)
     y=495 if TALL else 185;im=Image.new('RGBA',(W,H),(0,0,0,0));sh=Image.new('L',(W,H),0);ImageDraw.Draw(sh).text((W/2+4,y+7),txt,font=F,fill=255,stroke_width=9,anchor='mm');im.putalpha(sh.filter(ImageFilter.GaussianBlur(8)).point(lambda v:int(v*.65)));ImageDraw.Draw(im).text((W/2,y),txt,font=F,fill=(255,214,60),stroke_width=7,stroke_fill=(20,15,5),anchor='mm');return im
+# ---- running depth: a number and a thin gauge with a marker that sinks ----
+GA=X.get('GAUGE')
+if GA:import importlib;_g=importlib.import_module(GA['module']);GT=_g.table();gv=_g.depth
+def gauge(I,t):
+    v=gv(t);d=ImageDraw.Draw(I,'RGBA');q=min([t-a for a,_ in GT if t>=a-1e-6] or [9]);z=1+.22*math.exp(-q*7) if t>.5 else 1.;s=f'{int(round(v)):,}';u=(v/GA['max'])**.5
+    if TALL:x0,y,fs,x1,ya,yb=540,322,112,1046,PY+40,PY+PH-40
+    else:x0,y,fs,x1,ya,yb=92,104,92,1866,120,860
+    F=F_(fs*z);f=F_(fs*.42);w=F.getlength(s);wu=f.getlength(' '+GA['unit']);x=x0-(w+wu)/2 if TALL else x0;sw=dict(stroke_width=6,stroke_fill=(10,12,18));d.text((x,y),s,font=F,fill='white',anchor='ls' if not TALL else 'ls',**sw);d.text((x+w,y),' '+GA['unit'],font=f,fill=YEL,anchor='ls',**sw)
+    if not TALL:d.text((x0+3,y+24),GA['name'],font=F_(26),fill=YEL,anchor='lt',stroke_width=4,stroke_fill=(10,12,18))
+    d.rounded_rectangle((x1-5,ya-3,x1+5,yb+3),5,fill=(8,14,30,150));ym=ya+(yb-ya)*u;d.rounded_rectangle((x1-3,ya,x1+3,ym),3,fill=(255,214,60,255))
+    for ft in(0,1000,5000,12500,20000,35876):yy_=ya+(yb-ya)*(ft/GA['max'])**.5;d.line((x1-11,yy_,x1-5,yy_),fill=(255,255,255,200),width=3)
+    d.ellipse((x1-11,ym-11,x1+11,ym+11),fill='white',outline=(10,12,18,255),width=3)
 # ---- picture ----
 PW,PH=(1080,1080) if TALL else (1920,1080);PY=420       # the picture; its top edge in the tall version
 yy,xx=np.mgrid[-1:1:PH*1j,-1:1:PW*1j];VIG=(1-.18*np.clip(xx**2*.5+yy**2*.6,0,1))[...,None].astype(np.float32)
@@ -109,9 +121,10 @@ def frame(f):
         b=I.resize((90,90)).crop((20,0,70,90)).resize((W//8,H//8),Image.BICUBIC).filter(ImageFilter.GaussianBlur(9)).resize((W,H),Image.BICUBIC).point(lambda v:int(v*.46));b.paste(I,(0,PY));I=b;d=ImageDraw.Draw(I);d.rectangle((0,PY-5,W,PY-1),fill='white');d.rectangle((0,PY+PH,W,PY+PH+4),fill='white')
         q=out(SEC[SH[i]['sec']][1]) if SH[i]['sec'] in SEC and MODE!='short' else None
         if q is None or MODE=='short':
-            for n,l in enumerate(X['HEAD'][MODE]):d.text((W/2,215+n*98),l,font=F_(78),fill=YEL if n else 'white',stroke_width=6,stroke_fill=(12,12,14),anchor='mm')
+            for n,l in enumerate(X['HEAD'][MODE]):d.text((W/2,(215+n*98) if not GA else 95+n*66),l,font=F_(78 if not GA else 56),fill=YEL if n else 'white',stroke_width=6,stroke_fill=(12,12,14),anchor='mm')
     if not TALL:                                         # thin line that fills up as the video runs
         d=ImageDraw.Draw(I,'RGBA');d.rectangle((0,H-7,W,H),fill=(0,0,0,90));d.rectangle((0,H-7,int(W*f/N),H),fill=(255,214,60,255))
+    if GA:gauge(I,SH[i]['f0']/FPS+k/FPS)
     for a,b,txt in TG:
         if a<=t<b:
             q=t-a;z=.6+.5*q/.09 if q<.09 else max(1.,1.1-(q-.09)*1.1);g=tagimg(txt,z);al=min(1,q/.06,(b-t)/.12);g.putalpha(g.getchannel('A').point(lambda v:int(v*al)));I.paste(g,(0,0),g)

@@ -19,7 +19,7 @@ def look(loc,tgt,lens=50,t=0.,sway=.0,roll=0.,focus=None,fstop=2.8):
 kit.look=look
 EXPO=dict(spoon=-.05,door=-.05,trunk=-.05,window=0.,elevator=-.1,popcorn=-.45,saw=-.05,dice=-.05);ALIAS={('spoon','H'):'Hh',('popcorn','H'):'H1_'}
 def main():
-    X=dict(ROOT=ROOT);exec(open(f'{ROOT}/long/{V}/shots.py').read(),X);S=X['SHOTS'];s=next(q for q in S if q['id']==ID);n=s['n'];C.update(s.get('cam',{}))
+    X=dict(ROOT=ROOT);exec(open(f'{ROOT}/long/{V}/shots.py').read(),X);S=X['SHOTS'];s=next(q for q in S if q['id']==ID);n=s['n'];os.environ['SHOT']=ID;C.update(s.get('cam',{}))
     fr=[k for k in(ONLY_ if ONLY_ is not None else range(n)[WK::NWK]) if not os.path.exists(f'{OUT}/{ID}_{k:04d}.png')]
     if not fr:return
     global ZD;ZD=1. if s['src'][:4]=='new:' else 1.35;m,l=s['src'].split(':');mod=importlib.import_module(f'long.{V}.new' if m=='new' else m+'.anim');sc=kit.sc;r=sc.render;c=sc.cycles

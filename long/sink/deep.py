@@ -72,7 +72,7 @@ def seal_():                                             # seals do it, whales d
         for i,q in enumerate((-1,1)):
             ff[i].matrix_world=M@TR(-3.6,q*1.6,-.7)@RZ(q*1.05)@RX(q*(-.35+.25*math.sin(2.3*t)))@RY(.30);e=f(np.array([[8.8,0,0]]))[0];sl=1.1*4.6*0+.55*math.cos(4.6*t-.35*8.8-.7)
             hf_[i].matrix_world=M@TR(*e)@RZ(sl+q*.22)@RX(math.pi/2+q*.3);c=V3(-7.45,q*.98,.98);ey[i].matrix_world=M@TR(*c);gl[i].matrix_world=M@TR(*(c+V3(-.08,q*.22,.12)))
-        sinkpose(p,t,(3,30,13.5),rz=1.7,rx=-.9);r.set(t,.8);sn.set(t,5.,2.);u=LU(t);look(lerp((-7,-30,-2),(-2,-26,2),u),lerp((1.5,0,.4),(-.5,0,.2),u),50,t,.006,roll=lerp(-.05,.06,u))
+        sinkpose(p,t,(3,30,10.5),rz=1.7,rx=-.9);r.set(t,.8);sn.set(t,5.,2.);u=LU(t);look(lerp((-7,-30,-2),(-2,-26,2),u),lerp((1.5,0,.4),(-.5,0,.2),u),50,t,.006,roll=lerp(-.05,.06,u))
     return fr
 class Whale:
     """a goose-beaked whale (6.5 m = 21 units): cigar body, short beak with an upturned mouth line, pale head, small fin far back, flukes without a notch"""

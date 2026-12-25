@@ -4,7 +4,7 @@ STORY=[
  ('new:fall',"You just fell off a boat. And you are going to sink.",{}),
  ('new:sink',"All the way to the bottom. Almost seven miles, straight down.",{'yaw':(-20,10)}),
  ('new:can',"And everybody thinks they know how this ends. The ocean crushes you, like a soda can.",{}),
- ('new:sink',"It doesn't.",{'a':6.,'yaw':(30,20),'zoom':(1.7,2.0)}),
+ ('new:sink',"It doesn't.",{'a':6.,'yaw':(30,20),'zoom':(1.0,1.35)}),
  ('new:glide',"What really happens to your body, is a lot stranger.",{}),
  ('new:sink',"So for the next few minutes, you don't need to breathe. But everything else is real.",{'a':11.,'yaw':(-40,-15),'zoom':(1.5,1.2)})]),
 ('ears','',[
@@ -17,7 +17,7 @@ STORY=[
  ('new:lungs',"33 feet. The pressure has already doubled. So the air in your lungs, is squeezed to half its size.",{'split':[dict(w=2.2),dict(a=2.4,w=3.2,yaw=(18,34),zoom=(1.2,1.5))]}),
  ('new:arrows',"And that's a problem. Because less air, means less float.",{}),
  ('new:arrows',"Around 65 feet, the ocean stops pushing you up. And it starts, pulling you down.",{'a':5.}),
- ('new:glide',"You don't have to swim anymore. You just fall. Freedivers call it, the free fall.",{'a':4.,'yaw':(-30,-60),'zoom':(1.3,1.6)})]),
+ ('new:glide',"You don't have to swim anymore. You just fall. Freedivers call it, the free fall.",{'a':4.,'yaw':(-30,-60),'zoom':(1.0,1.12)})]),
 ('blood','',[
  ('new:shirt',"100 feet. Look at your shirt. It was bright red. Now it looks almost black. Water swallows red light first.",{'split':[dict(w=2.),dict(a=2.4,w=3.,yaw=(-20,-34),zoom=(1.3,1.6))]}),
  ('new:lungs',"130 feet. Your lungs are now a fifth of their size.",{'a':10.,'yaw':(-24,-6)}),

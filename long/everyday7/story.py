@@ -18,7 +18,7 @@ STORY=[
  ('spoon:F',"So every single cup got a brand new mixer.",{}),
  ('spoon:G',"And nobody ever had to wash one.",{}),
  ('spoon:H',"But that's a lot of plastic.",{}),
- ('spoon:I',"So in 2023, McDonald's announced a smaller spoon, and a mixer that stays on the machine.",{'split':[{'a': 18.12, 'b': 19.9}, {'a': 19.9, 'b': 21.76, 'yaw': (-20, 0), 'zoom': (1.6, 1.35)}]}),
+ ('spoon:I',"So in 2023, McDonald's announced a smaller spoon, and a mixer that stays on the machine.",{'split':[{'a': 18.12, 'b': 19.9, 'zoom': (1.0, 1.0)}, {'a': 19.9, 'b': 21.76, 'yaw': (-12, 0), 'zoom': (1.0, 1.0)}]}),
  ('spoon:J',"If the old one is still in your kitchen drawer, you own a retired machine part.",{'yaw':(20,-10),'zoom':(1.2,1.7)})]),
 ('6','POPCORN',[
  ('popcorn:A',"Number six. Popcorn.",{}),

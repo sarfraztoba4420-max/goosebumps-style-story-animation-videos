@@ -48,3 +48,4 @@ long/everyday7/everyday7_short.mp4
 long/everyday7/everyday7_post_text.txt
 long/everyday7/everyday7_wide.mp4
 long/everyday7/everyday7_tall.mp4
+long/sink/sink_short.mp4

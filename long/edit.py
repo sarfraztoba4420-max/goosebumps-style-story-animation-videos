@@ -199,6 +199,6 @@ if __name__=='__main__':
     if len(sys.argv)>4:sys.exit()
     miss=[path(i,k) for i,k in FR if not os.path.exists(path(i,k))];assert not miss,('pictures missing',miss[:9],len(miss))
     from multiprocessing import Pool
-    pool=Pool(4);o=f'{D}/{V}_{MODE}.mp4';p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',wav,'-c:v','libx264','-crf','19','-maxrate','12M','-bufsize','24M','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-movflags','+faststart','-shortest',o],stdin=subprocess.PIPE)
+    pool=Pool(4);o=f'{D}/{V}_{MODE}.mp4';p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',wav,'-c:v','libx264','-crf','19','-maxrate','12M','-bufsize','24M','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5,alimiter=limit=0.8:level=disabled','-ar','48000','-movflags','+faststart','-shortest',o],stdin=subprocess.PIPE)
     for b in pool.imap(frame,range(N),chunksize=4):p.stdin.write(b)
     p.stdin.close();assert p.wait()==0;pool.close();print(o,round(os.path.getsize(o)/1e6,1),'MB')

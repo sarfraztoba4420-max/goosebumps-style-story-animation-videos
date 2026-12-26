@@ -6,7 +6,7 @@ from lights.eye import Eye,Retina
 from lights.outside import *
 from door.anim import Flames
 CUT=[0,4.05,6.55,9.15,14.42,16.42,18.72,19.92,20.55,23.62,24.60]
-HERO=dict(sex='male',shirt=(.92,.60,.04),haircol=(.10,.045,.018),sleeve='long',eye=(.05,.17,.27));PAX=['sit%d_%d'%(k,j) for k in range(6) for j in(0,1)]
+HERO=dict(sex='male',shirt=(.92,.60,.04),haircol=(.10,.045,.018),sleeve='long',eye=(.05,.17,.27),fineeye=True);PAX=['sit%d_%d'%(k,j) for k in range(6) for j in(0,1)]
 class Hero:
     """the traveller in the yellow shirt, seat 4 on the aisle"""
     def __init__(s,row=4):s.p=Person('hero',**HERO);s.at=V3(SX[0],row*PITCH,0)+SEAT+V3(0,0,-3.05);s.head=s.at+V3(0,-.6,15.9)

@@ -66,7 +66,7 @@ def axang(R):
     q=Matrix(np.asarray(R).tolist()).to_quaternion();ax,an=q.to_axis_angle();return (tuple(ax),math.degrees(an))
 class Person:
     """a whole dressed person. pose(P, loc, rz): P = bone rotations, loc = where the feet stand (1 unit = 10 cm), rz = turn around the vertical"""
-    def __init__(s,name='p',sex='male',tone=SKINC,hair='short',haircol=(.075,.035,.018),shirt=(.75,.12,.10),pants=(.06,.10,.22),shoes=(.03,.03,.035),eye=(.10,.045,.02),sleeve='short',head=True,sub=2,brows=True,chest=False):
+    def __init__(s,name='p',sex='male',tone=SKINC,hair='short',haircol=(.075,.035,.018),shirt=(.75,.12,.10),pants=(.06,.10,.22),shoes=(.03,.03,.035),eye=(.10,.045,.02),sleeve='short',head=True,sub=2,brows=True,chest=False,fineeye=False):
         h=s.h=Human(sex,name);s.n=name;s.parts=[];s.rigid=[];s.sex=sex;C=skincol(h,tone);W=list(h.W);s.bvh=None;s.mouth(C);arms=[b+'.'+q for q in'LR' for b in('lowerarm01','lowerarm02','wrist','metacarpal1','metacarpal2','metacarpal3','metacarpal4')]+['finger%d-%d.%s'%(i,j,q) for q in'LR' for i in range(1,6) for j in(1,2,3)]
         up=[b+'.'+q for q in'LR' for b in('upperarm01','upperarm02')];tor=[b for b in W if b.startswith(('spine','clavicle','shoulder','breast','pelvis','root'))];leg=[b for b in W if b.startswith(('upperleg','lowerleg'))];foot=[b for b in W if b.startswith(('foot','toe'))];neck=[b for b in W if b.startswith('neck')];face=[b for b in W if b not in arms+up+tor+leg+foot+neck]
         m=mat('skin_'+name,rough=.42,coat=.22,bump=.08,bscale=9,bdist=.01,attr=True);bare=(face if head else [])+neck+arms+(up if sleeve!='long' else [])+['clavicle.L','clavicle.R','spine01','spine02']+(tor if chest else [])
@@ -83,7 +83,9 @@ class Person:
         if shoes is not None:s.add('shoes',[f for f,k in zip(T,ce[:,2]<ank+.25) if k],mat('shoes_'+name,shoes,.4,coat=.4),None,sub,.10)
         if head:
             for sd in'LR':
-                i=np.unique(np.concatenate([np.asarray(f) for f,g in zip(h.F,h.G) if g=='helper-%s-eye'%sd.lower()]));p=h.V[i];c=(p.max(0)+p.min(0))/2;r=(p.max(0)-p.min(0)).max()/2;v,f=ico(5);a=np.arccos(np.clip(-v[:,1],-1,1));C_=np.broadcast_to(V3(.88,.87,.85),v.shape);C_=mix(C_,np.asarray(eye)*(1+.0*a[:,None]),sm(.47,.43,a));C_=mix(C_,np.asarray(eye)*.35,np.exp(-((a-.45)/.035)**2));C_=mix(C_,[.004,.004,.004],sm(.21,.18,a));o=mesh(name+'eye'+sd,v*r*.985,f,mat('eye',rough=.08,coat=1.,attr=True),C_);s.rigid.append((o,c,'eye'+sd))
+                i=np.unique(np.concatenate([np.asarray(f) for f,g in zip(h.F,h.G) if g=='helper-%s-eye'%sd.lower()]));p=h.V[i];c=(p.max(0)+p.min(0))/2;r=(p.max(0)-p.min(0)).max()/2;v,f=ico(5);a=np.arccos(np.clip(-v[:,1],-1,1));C_=np.broadcast_to(V3(.88,.87,.85),v.shape);C_=mix(C_,np.asarray(eye)*(1+.0*a[:,None]),sm(.47,.43,a));C_=mix(C_,np.asarray(eye)*.35,np.exp(-((a-.45)/.035)**2));C_=mix(C_,[.004,.004,.004],sm(.21,.18,a))
+                if fineeye:v,f,C_=roundeye(eye)
+                o=mesh(name+'eye'+sd,v*r*.985,f,mat('eye',rough=.08,coat=1.,attr=True),C_);s.rigid.append((o,c,'eye'+sd))
             for g in('helper-upper-teeth','helper-lower-teeth'):s.add(g[7:],[f for f,k in zip(h.F,h.G) if k==g],mat('teeth',(.90,.87,.78),.2,coat=.6),None,1)
             s.add('tongue',[f for f,k in zip(h.F,h.G) if k=='helper-tongue'],mat('tongue',(.62,.12,.11),.3,coat=.6),None,1)
             if brows:s.browl(haircol)
@@ -206,5 +208,11 @@ class Person:
             for c,r,m in(((q*.25,L[1]+.10,L[2]),(.17,.34,.13),(q*.085,.045,.125)),((q*.40,L[1]+.22,L[2]+.33),(.21,.32,.17),(q*.01,-.045,.055)),((q*.31,L[1]+.42,h.head['eye.L'][2]-.13),(.17,.30,.07),(0,0,.030))): w=np.exp(-(((V-V3(*c))/V3(*r))**2).sum(1));d+=w[:,None]*V3(*m)
         w=np.exp(-(((V-V3(0,L[1]+.05,L[2]-.03))/V3(.15,.30,.10))**2).sum(1));d+=w[:,None]*V3(0,0,-.035);d[~b]=0;return d*k
     def visible(s,on): show(on,*[p[0] for p in s.parts],*[r[0] for r in s.rigid])
+def roundeye(col,pupil=.215):
+    """eyeball for close-ups: rings around the line of sight, so the pupil and the coloured part have clean round edges and fibres"""
+    k=240;a=np.r_[0.002,np.linspace(.03,pupil-.012,6),np.linspace(pupil-.006,pupil+.012,5),np.linspace(pupil+.03,.43,16),np.linspace(.438,.478,8),np.linspace(.50,1.,14),np.linspace(1.1,math.pi-.002,22)];n=len(a);b=np.linspace(0,TAU,k,endpoint=False);T,P=np.meshgrid(a,b,indexing='ij')
+    v=np.stack([np.sin(T)*np.cos(P),-np.cos(T),np.sin(T)*np.sin(P)],-1);c=np.asarray(col,float);f=.5*fbm(np.cos(P)*14+40+T*3,np.sin(P)*14+40+T*3,3,3)+.5*fbm(np.cos(P)*34+90+T*4,np.sin(P)*34+90,5,2);q=np.clip((T-pupil)/(.45-pupil),0,1)[...,None]
+    I=mix(np.broadcast_to(c*.75,v.shape),np.minimum(c*2.6+.05,.9),np.clip((f-.36)*2.6,0,1));I=mix(I,[.42,.24,.07],np.exp(-((q[...,0]-.12)/.13)**2)*.55);I=I*(1-.85*sm(.72,1.,q[...,0])[...,None])
+    C=mix(np.broadcast_to(V3(.88,.87,.85),v.shape),I,sm(.468,.442,T));C=mix(C,[.004,.004,.004],sm(pupil+.006,pupil-.004,T));return v.reshape(-1,3),woodf(n,k)[:,::-1],C.reshape(-1,3)
 def woodf(n,k):
     i=np.arange(n*k).reshape(n,k);j=np.roll(i,-1,1);return np.stack([i[:-1],i[1:],j[1:],j[:-1]],-1).reshape(-1,4)

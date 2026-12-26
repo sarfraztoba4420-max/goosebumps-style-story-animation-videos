@@ -52,6 +52,10 @@ def C_():                                               # imagine they stayed on
         e=[q for q in MC['pane'].node_tree.nodes if q.type=='EMISSION'][0];e.inputs[0].default_value=(*lerp(V3(.015,.03,.075),V3(.42,.045,.01),f),1);e.inputs[1].default_value=float(1+.8*f);show(f<.05,c.city.o);show(f>.05,fo);FL.set(t,max(f*1.05,.01));fl.data.energy=float(60000*f)
         for i,(q,o) in enumerate(c.pas.items()):o.data=M['scare%d'%(i%6)] if bad else cal[q]
         H=shrug(h,t,3.6) if t<4.25 else ({sd:dict(at=h.at+V3(q*1.8,-4.2,13.8+.15*math.sin(30*t)),x=(0,-.3,1),z=(0,1,.3),pole=(q,.6,-.7),curl=(.12,.12,.15,.2),spread=.7,thumb=(.1,.1)) for sd,q in(('L',1),('R',-1))} if bad else None);h.sit(t,(.3 if bad else 0,-1,0),turn=16 if bad else 0,hands=H,jaw=18 if bad else 0,lean=8 if bad else 0,smile=0 if bad else .4);asleep(n,na,t);R(t)
+        if 5.86<t<5.94:                                # the camera swings right through a row here
+            e=sc.camera.matrix_world.translation
+            for q,o in c.pas.items():show(math.hypot(o.location[0]-e[0],o.location[1]-e[1])>5.5,o)
+            show(False,*[bpy.data.objects['seat%d_%d'%(r,q)] for r in(2,3,4) for q in range(3)])
     return fr
 def D_():                                               # a full plane must empty in ninety seconds
     c=plane(['scare%d'%k for k in range(6)],skip=(),density=.42);p=Person('hero',**HERO);N=9;M=people(['run%d_%d'%(k,i) for k in range(6) for i in range(8)]);r=np.random.default_rng(4);ph=r.uniform(0,1,N);V_=25.;T0=6.55;y0=58.

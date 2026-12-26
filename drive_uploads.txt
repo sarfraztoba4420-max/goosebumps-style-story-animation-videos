@@ -51,3 +51,5 @@ long/everyday7/everyday7_tall.mp4
 long/sink/sink_short.mp4
 long/sink/sink_wide.mp4
 long/sink/sink_tall.mp4
+lights/lights_v1.mp4
+lights/lights_post_text.txt

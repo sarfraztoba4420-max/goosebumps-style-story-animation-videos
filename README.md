@@ -29,7 +29,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `knuckle/` | What cracks when you crack a knuckle | Finished |
 | `window/` | The little hole in a plane window | Finished |
 | `woodpecker/` | The tongue around a woodpecker's skull | Finished |
-| `lights/` | Why planes go dark before landing (moving camera, one connected place) | Rendering |
+| `lights/` | Why planes go dark before landing (moving camera, one connected place) | Finished |
 
 ## Setup
 

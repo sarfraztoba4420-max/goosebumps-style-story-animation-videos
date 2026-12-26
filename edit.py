@@ -63,7 +63,7 @@ def motionblur(im,f):
     import cv2;cv2.setNumThreads(1);q=json.load(open(p));M=[np.array(m) for m in q['m']];d=max(q['d'],.5);K=np.array([(0,0),(W,0),(W,H),(0,H)],np.float32);C=M[2];F=q['l'][2]/36*H;c=np.c_[(K[:,0]-W/2)/F*d,-(K[:,1]-H/2)/F*d,np.full(4,-d),np.ones(4)]@C.T
     def corners(s):
         i=min(int((s+1)*2),3);k=(s+1)*2-i;m=M[i]*(1-k)+M[i+1]*k;l=(q['l'][i]*(1-k)+q['l'][i+1]*k)/36*H;v=c@np.linalg.inv(m).T;z=np.minimum(v[:,2],-.05*d);return np.stack([W/2-v[:,0]/z*l,H/2+v[:,1]/z*l],1).astype(np.float32)
-    b=X['BLUR'];e=max(np.abs(corners(-b)-K).max(),np.abs(corners(b)-K).max());n=int(min(max(e/5,1),72))
+    b=X['BLUR'];e=max(np.abs(corners(-b)-K).max(),np.abs(corners(b)-K).max());n=int(min(max(e/1.5,3),110))
     if e<1.5:return im
     a=np.asarray(im,np.float32);sc_=.5 if e>40 else 1.;small=cv2.resize(a,None,fx=sc_,fy=sc_,interpolation=cv2.INTER_AREA) if sc_<1 else a;acc=np.zeros_like(small);n=max(n,3)
     for s in np.linspace(-b,b,n):acc+=cv2.warpPerspective(small,cv2.getPerspectiveTransform(K*sc_,corners(s)*sc_),(small.shape[1],small.shape[0]),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)

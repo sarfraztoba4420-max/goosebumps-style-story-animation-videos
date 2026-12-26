@@ -30,14 +30,14 @@ def neighbour():
     n=Person('nb','female',hair='flow',haircol=(.30,.12,.03),shirt=(.10,.45,.42),sleeve='long');mask(n);return n,V3(SX[1],4*PITCH,0)+SEAT+V3(0,0,-3.05)
 def asleep(n,na,t):
     b=math.sin(1.9*t);P=sit();P['neck01']=[((0,1,0),-11),(X,-2+1.5*b)];P['head']=[((0,1,0),-13),(X,-3+1.5*b)];P['jaw']=(X,8+4*b);P['spine03']=(X,1.5*b);n.act(P,na,0,lap(n,*na[:2],na[2]+3.05))
-def shrug(h,t,t0,k=1.): return {sd:dict(at=h.at+V3(q*2.05,-3.7,14.6+.35*math.sin(9*(t-t0))*math.exp(-3*max(t-t0,0))),x=(q*.75,-.55,.35),z=(0,.25,-1),pole=(q*.4,.5,-1),curl=(.1,.12,.15,.2),spread=.5,thumb=(.0,.0)) for sd,q in(('L',1),('R',-1))}
+def shrug(h,t,t0,k=1.): return {sd:dict(at=h.at+V3(q*2.15,-3.9,13.3+.35*math.sin(9*(t-t0))*math.exp(-3*max(t-t0,0))),x=(q*.62,-.62,.48),z=(q*.1,.55,-.85),pole=(q*.55,.6,-1),curl=(.1,.12,.15,.2),spread=.5,thumb=(.0,.0)) for sd,q in(('L',1),('R',-1))}
 def row_lights(c,a,t,d=.035,on=False):
     """strips switch one after another from the far end"""
     n=len(c.strip);k=[S(a+d*(n-1-i),a+d*(n-1-i)+.08,t) for i in range(n)];return k if on else [1-q for q in k]
 def A_():                                               # when your plane lands at night, the lights go out. and it's not so you can sleep
     c=plane();h=Hero();n,na=neighbour();hd=h.head;nh=na+V3(.1,-.8,15.6)
     R=Rail([(0,.42,((0,-19,15.2),(0,30,12.5)),((0,-8,15.),(0,30,12.3)),dict(roll=-.05,lens=34)),(.95,1.58,((-.6,17,14.2),(1.6,44,13.2)),((-.5,18.6,14.),(1.8,44,13.2)),dict(roll=.03,lens=34)),
-            (1.88,2.34,(hd+V3(-3.6,-9.5,.5),hd+V3(.1,0,-.5)),(hd+V3(-3.2,-8.0,.3),hd+V3(.1,0,-.4)),dict(roll=-.03,lens=45)),(2.62,3.28,(nh+V3(-3.0,-8.4,-.4),nh+V3(0,0,-.5)),(nh+V3(-2.4,-7.0,-.5),nh+V3(0,0,-.4)),dict(roll=.05,lens=45)),(3.56,4.05,(hd+V3(-1.4,-12.6,-.6),hd+V3(.3,0,-2.2)),(hd+V3(-1.1,-11.6,-.6),hd+V3(.3,0,-2.1)),dict(roll=-.02,lens=42))])
+            (1.88,2.34,(hd+V3(-3.6,-9.5,.5),hd+V3(.1,0,-.5)),(hd+V3(-3.2,-8.0,.3),hd+V3(.1,0,-.4)),dict(roll=-.03,lens=45)),(2.62,3.28,(nh+V3(-3.0,-8.4,-.4),nh+V3(0,0,-.5)),(nh+V3(-2.4,-7.0,-.5),nh+V3(0,0,-.4)),dict(roll=.05,lens=45)),(3.56,4.05,(hd+V3(-1.2,-13.2,-.4),hd+V3(.1,0,-2.0)),(hd+V3(-.9,-12.4,-.4),hd+V3(.1,0,-1.9)),dict(roll=-.02,lens=34))])
     def fr(t):
         c.set(1-S(1.3,1.85,t),kk=row_lights(c,1.22,t));show(t<1.66,*c.near);up=S(1.5,1.75,t)*(1-S(2.35,2.6,t));tn=S(2.4,2.7,t);sh=S(3.42,3.7,t)
         h.sit(t,(.25*tn*(1-sh)-.1*up,-1,.36*up),turn=26*tn*(1-sh),nod=-13*up,hands=shrug(h,t,3.6) if t>3.42 else None,smile=.4*sh);asleep(n,na,t);R(t)
@@ -45,7 +45,7 @@ def A_():                                               # when your plane lands 
 def C_():                                               # imagine they stayed on, and something goes wrong
     c=plane();h=Hero();n,na=neighbour();hd=h.head;M=people(['scare%d'%k for k in range(6)]);T=5.34;fl=light((40,38,12),(5,34,12),1.,14,(1.,.38,.08));cal={k:o.data for k,o in c.pas.items()};wn=V3(17.8,3*PITCH-2.4,10.6);FL=Flames('wfl',[(x,0,0) for x in np.linspace(-.72,.72,6)],h=3.7,r=.30,seed=3);fo=bpy.data.objects['wfl'];fo.matrix_world=Matrix.Translation((17.70,wn[1],9.05))@Matrix.Rotation(-math.pi/2,4,'Z')
     def jolt(t): a=t-T;return (0,0,0,0) if a<0 else tuple(q*math.exp(-2.6*a) for q in(.55*math.sin(47*a),.2*math.sin(39*a),.8*math.sin(41*a+1),.07*math.sin(31*a)))
-    R=Rail([(4.05,4.14,(hd+V3(-1.1,-11.6,-.6),hd+V3(.3,0,-2.1)),(hd+V3(-1.05,-11.4,-.6),hd+V3(.3,0,-2.1)),dict(roll=-.02,lens=42)),(4.5,5.2,((.4,12,13.6),(-1.2,60,16.4)),((.1,15,13.8),(-.8,60,16.)),dict(roll=.05,lens=30)),
+    R=Rail([(4.05,4.14,(hd+V3(-.9,-12.4,-.4),hd+V3(.1,0,-1.9)),(hd+V3(-.85,-12.2,-.4),hd+V3(.1,0,-1.9)),dict(roll=-.02,lens=34)),(4.5,5.2,((.4,12,13.6),(-1.2,60,16.4)),((.1,15,13.8),(-.8,60,16.)),dict(roll=.05,lens=30)),
             (5.44,5.86,(wn+V3(-9.0,-4.,1.2),wn+V3(0,.3,0)),(wn+V3(-7.4,-3.2,.8),wn+V3(0,.2,0)),dict(roll=-.08,lens=40)),(6.10,6.55,((.2,6,14.6),(0,44,12.6)),((.1,9.5,14.4),(0,44,12.4)),dict(roll=.07,lens=32))],jolt)
     def fr(t):
         k=S(4.16,4.5,t);bad=t>T+.05;red=.62*(.5+.5*math.sin(15*(t-T)))*S(T+.1,T+.3,t);c.set(k,kk=row_lights(c,4.12,t,.016,True),red=red);show(not 4.05<=t<4.3 and not 5.3<t<6.0,*c.near);f=(.75+.25*math.sin(43*t)*math.sin(29*t))*S(T,T+.06,t)

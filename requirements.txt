@@ -6,3 +6,4 @@ scikit-image
 kokoro-onnx
 soundfile
 faster-whisper
+opencv-python-headless

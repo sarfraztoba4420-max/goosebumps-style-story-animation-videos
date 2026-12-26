@@ -10,6 +10,9 @@ The last three from the same list, a stray bullet, revolving doors and a dog wal
 ## Week of 7 January 2027
 Shorter reels (18 to 24 seconds) with the hook on the first frame and the follow line before the reveal, all fact-checked: `blindspot/`, `elevator/`, `quicksand/`, `popcorn/`, `knuckle/` (the Donald Unger story), `window/` (the hole in a plane window), `woodpecker/` (the tongue around the skull).
 
+## New style from 14 January 2027
+One connected 3D place per story, a camera that swings, settles and creeps in, and the "imagine it wasn't there" way of explaining: `lights/` (why planes go dark before landing).
+
 # New ideas
 
 None of these are fact-checked yet. Each gets checked before its script is written.

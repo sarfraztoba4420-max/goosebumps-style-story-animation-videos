@@ -22,6 +22,14 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `bullet/` | Where a bullet fired into the air goes | Finished |
 | `door/` | Why revolving doors have a normal door beside them | Finished |
 | `dog/` | The dog that walks upright | Finished |
+| `blindspot/` | The hole in your vision | Finished |
+| `elevator/` | What happens when an elevator cable snaps | Finished |
+| `quicksand/` | Why quicksand can't swallow you | Finished |
+| `popcorn/` | What makes popcorn pop | Finished |
+| `knuckle/` | What cracks when you crack a knuckle | Finished |
+| `window/` | The little hole in a plane window | Finished |
+| `woodpecker/` | The tongue around a woodpecker's skull | Finished |
+| `lights/` | Why planes go dark before landing (moving camera, one connected place) | Rendering |
 
 ## Setup
 
@@ -39,9 +47,10 @@ Every reel folder holds `script.txt`, `voice.wav`, `words.json` (time of each wo
 5. Checks: `python3 check.py REEL` (size, length, frozen or black pictures, loudness, flicker, and speech recognition against the script)
 
 Since `blindspot/` there is no separate follow scene at the end: `CHIP` in `cues.py` puts a small follow button over a shot shortly before the reveal, and a tag with a negative start time is on screen from the first frame. `LOOP=11` in `cues.py` (from `knuckle/` on) adds 11 frames that push back into the opening picture, so the reel repeats without a visible jump.
+Since `lights/` the camera swings from place to place and creeps in between: `rail.py` drives it and stores its path, and `BLUR=.42` in `cues.py` turns that path into real motion blur in the edit. `ZOOMCUTS` lists the few cuts that still get the zoom push, `SEAM=True` says that the last frame already flows into the first. Run `for k in 0 1 2 3 4 5; do python3 lights/bake.py $k; done` once before rendering `lights/` (it builds the passengers).
 Several reels in a row: `./queue.sh "REEL|A B C4" "REEL2|A B"`. Wait for another reel first: `./after.sh OTHER FRAMES "REEL|A B"`.
 
-Shared code: `kit.py` (scene, materials, shapes, camera), `flesh.py` (skin and cells), `props.py` (objects), `human.py` and `people.py` (people), `car.py` (car with an opening trunk), `extras.py` (ghost, brain, hand bones, doctor's coat), `follow.py` (the follow button at the end of a reel), `sound.py` (sound effects). `addline.py` adds the spoken follow line to a narration.
+Shared code: `kit.py` (scene, materials, shapes, camera), `flesh.py` (skin and cells), `props.py` (objects), `human.py` and `people.py` (people), `car.py` (car with an opening trunk), `extras.py` (ghost, brain, hand bones, doctor's coat), `follow.py` (the follow button at the end of a reel), `rail.py` (moving camera), `sound.py` (sound effects). `addline.py` adds the spoken follow line to a narration.
 
 The first two reels have their own older scripts inside their folders. `pistol_shrimp/shrimp.py` reuses code from `goosebumps/scene.py`, so keep both.
 

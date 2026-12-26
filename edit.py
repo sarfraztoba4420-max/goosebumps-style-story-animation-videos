@@ -2,6 +2,7 @@
 usage: python3 edit.py REEL            whole video (needs REEL/render/f####.png)
        python3 edit.py REEL f,f,f OUT  only some finished frames, as pictures in OUT
 REEL/cues.py holds CUT (shot times + end), CAPS (caption chunks split by |, *word* = yellow), TAGS, SFX, CHIP (the follow button that pops up in the middle of the story)
+BLUR (0..1: camera motion blur, needs rail.py), ZOOMCUTS (only these cuts get the zoom push), SEAM (the last frame already flows into the first)
 and LOOP (extra frames at the end that push back into the opening picture and land on frame 0, so the video repeats without a visible jump)."""
 import sys,os,json,math,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
@@ -55,9 +56,21 @@ def zoomblur(f,s):                                    # fast push through each c
     n=8+int(40*s);I=Image.fromarray((f*255).clip(0,255).astype('uint8'));acc=np.zeros_like(f)
     for i in range(n): z=1+s*.24*i/(n-1);w,h=W/z,H/z;acc+=np.asarray(I.resize((W,H),Image.BILINEAR,box=((W-w)/2,(H-h)/2,(W+w)/2,(H+h)/2)),np.float32)
     return acc/n/255
+def motionblur(im,f):
+    """true camera blur: the picture is smeared along the path the camera takes around this frame (stored by rail.py)"""
+    p=f'{D}/render/c{f:04d}.json'
+    if not X.get('BLUR') or not os.path.exists(p):return im
+    import cv2;cv2.setNumThreads(1);q=json.load(open(p));M=[np.array(m) for m in q['m']];d=max(q['d'],.5);K=np.array([(0,0),(W,0),(W,H),(0,H)],np.float32);C=M[2];F=q['l'][2]/36*H;c=np.c_[(K[:,0]-W/2)/F*d,-(K[:,1]-H/2)/F*d,np.full(4,-d),np.ones(4)]@C.T
+    def corners(s):
+        i=min(int((s+1)*2),3);k=(s+1)*2-i;m=M[i]*(1-k)+M[i+1]*k;l=(q['l'][i]*(1-k)+q['l'][i+1]*k)/36*H;v=c@np.linalg.inv(m).T;z=np.minimum(v[:,2],-.05*d);return np.stack([W/2-v[:,0]/z*l,H/2+v[:,1]/z*l],1).astype(np.float32)
+    b=X['BLUR'];e=max(np.abs(corners(-b)-K).max(),np.abs(corners(b)-K).max());n=int(min(max(e/5,1),72))
+    if e<1.5:return im
+    a=np.asarray(im,np.float32);sc_=.5 if e>40 else 1.;small=cv2.resize(a,None,fx=sc_,fy=sc_,interpolation=cv2.INTER_AREA) if sc_<1 else a;acc=np.zeros_like(small);n=max(n,3)
+    for s in np.linspace(-b,b,n):acc+=cv2.warpPerspective(small,cv2.getPerspectiveTransform(K*sc_,corners(s)*sc_),(small.shape[1],small.shape[0]),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)
+    acc/=n;acc=cv2.resize(acc,(W,H),interpolation=cv2.INTER_LINEAR) if sc_<1 else acc;return Image.fromarray(acc.clip(0,255).astype(np.uint8))
 def frame(f):
     tail=f>=N;now=f/FPS;src=NT-f if tail else f;t=src/FPS
-    im=Image.open(f'{D}/render/f{src:04d}.png').convert('RGB').resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2,60,0));x=grade(np.asarray(im));s=max([ez(c-.13,c,now) if now<c else 1-ez(c,c+.15,now) for c in (CUT[1:] if LOOP else CUT[1:-1])]+[0]);x=zoomblur(x,s)
+    im=Image.open(f'{D}/render/f{src:04d}.png').convert('RGB').resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2,60,0));im=motionblur(im,src);x=grade(np.asarray(im));s=max([ez(c-.13,c,now) if now<c else 1-ez(c,c+.15,now) for c in X.get('ZOOMCUTS',CUT[1:] if LOOP else CUT[1:-1])]+[0]);x=zoomblur(x,s)
     for a,b,k in X.get('FLASH',[]):
         if a<=t<b:x=x+(1-x)*k*(1-(t-a)/(b-a))**2
     I=Image.fromarray((x*255).clip(0,255).astype(np.uint8))
@@ -80,7 +93,7 @@ if __name__=='__main__':
         for f in map(int,sys.argv[2].split(',')): Image.frombytes('RGB',(W,H),frame(f)).save(f'{sys.argv[3]}/e{f:04d}.png')
         sys.exit()
     miss=[f for f in range(N) if not os.path.exists(f'{D}/render/f{f:04d}.png')];assert not miss,('frames missing',miss[:20],len(miss))
-    import sound;sound.build(D+'/voice.wav',D+'/mix.wav',NT/FPS,X['SFX'],CUT[1:] if LOOP else CUT[1:-1],dip=X.get('DUCK',.45),loop=LOOP>0)
+    import sound;sound.build(D+'/voice.wav',D+'/mix.wav',NT/FPS,X['SFX'],X.get('ZOOMCUTS',CUT[1:] if LOOP else CUT[1:-1]),dip=X.get('DUCK',.45),loop=LOOP>0 or X.get('SEAM',False))
     from multiprocessing import Pool
     pool=Pool(4);out=f'{D}/{T}_{VER}.mp4'            # workers start before ffmpeg so the pipe is not inherited
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',D+'/mix.wav','-c:v','libx264','-crf','18','-maxrate','14M','-bufsize','28M','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)

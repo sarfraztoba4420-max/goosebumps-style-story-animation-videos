@@ -1,7 +1,8 @@
 """Reel: why you don't choke when you swallow. See kit.py for usage."""
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from swallow.parts import *
-from rail import Rail
+from rail import Rail as Rail_
+import functools;Rail=functools.partial(Rail_,keep=.38)          # short swings: the subject stays in the picture
 CUT=[0,3.56,4.22,7.20,8.78,10.58,12.74,14.28,15.94,18.62,21.40,23.16,24.41]
 END=CUT[-1];SHUT=lambda k:dict(soft=k,lift=k,flap=k,cords=k,ues=k)
 START=(((-3.6,-27,2.2),(-1.9,0,-2.2)),((-2.6,-22.5,.9),(-1.3,0,-2.8)),dict(roll=-.05,lens=40))
@@ -20,7 +21,7 @@ def B_():                                               # one mistake
     return fr
 def C_():                                               # and you choke. So why don't you? Look inside your throat
     s=Diner();p=s.p;at=V3(0,0,0);h=V3(0,-.9,16.4);bg=burger('bg',1.5);bx_('tbl',(-16,16),(-7.5,-1.9),(8.6,9.1),mat('tblm',(.95,.92,.86),.25,coat=.8),.12);pl=lathe('pl',[(0,0),(1.0,0),(1.6,.18),(1.65,.24),(1.0,.08),(0,.08)],mat('plm',(.20,.55,.62),.2,coat=.9),60);pl.location=(-2.4,-4.4,9.12);bg.location=(-2.4,-4.4,9.2)
-    R=Rail([(4.12,4.16,(h+V3(-3,-11,0),h+V3(-20,0,0)),(h+V3(-3,-11,0),h+V3(-16,0,0)),dict(roll=0.,lens=40)),(4.40,4.98,(h+V3(-1.8,-10.4,.5),h+V3(0,0,-1.0)),(h+V3(-1.,-8.6,.3),h+V3(0,0,-.8)),dict(roll=.07,lens=40)),(5.30,5.88,(h+V3(2.4,-15,.6),h+V3(0,0,-1.5)),(h+V3(1.5,-13.4,.4),h+V3(0,0,-1.4)),dict(roll=-.05,lens=40)),(6.20,6.62,(h+V3(.3,-6.0,.0),h+V3(0,0,-.35)),(h+V3(.1,-4.4,-.1),h+V3(0,0,-.5)),dict(roll=.03,lens=40)),(7.14,7.22,(h+V3(0,-1.15,-.62),h+V3(0,2,-.95)),(h+V3(0,-.95,-.65),h+V3(0,2,-.97)),dict(roll=0.,lens=30))],lambda t:(lambda k:(.05*k*math.sin(41*t),0,.04*k*math.sin(37*t),.004*k*math.sin(33*t)))(S(4.3,4.4,t)*(1-S(5.0,5.2,t))))
+    R=Rail(keep=(.38,1.),st=[(4.12,4.16,(h+V3(-3,-11,0),h+V3(-20,0,0)),(h+V3(-3,-11,0),h+V3(-16,0,0)),dict(roll=0.,lens=40)),(4.40,4.98,(h+V3(-1.8,-10.4,.5),h+V3(0,0,-1.0)),(h+V3(-1.,-8.6,.3),h+V3(0,0,-.8)),dict(roll=.07,lens=40)),(5.30,5.88,(h+V3(2.4,-15,.6),h+V3(0,0,-1.5)),(h+V3(1.5,-13.4,.4),h+V3(0,0,-1.4)),dict(roll=-.05,lens=40)),(6.20,6.62,(h+V3(.3,-6.0,.0),h+V3(0,0,-.35)),(h+V3(.1,-4.4,-.1),h+V3(0,0,-.5)),dict(roll=.03,lens=40)),(7.14,7.22,(h+V3(0,-1.5,-.30),h+V3(0,2,-.42)),(h+V3(0,-1.2,-.30),h+V3(0,2,-.42)),dict(roll=0.,lens=30))],shake=lambda t:(lambda k:(.05*k*math.sin(41*t),0,.04*k*math.sin(37*t),.004*k*math.sin(33*t)))(S(4.3,4.4,t)*(1-S(5.0,5.2,t))))
     def fr(t):
         k=1-S(5.02,5.35,t);o=S(6.15,6.6,t);sh=math.sin(23*t)*k
         H={sd:dict(at=lerp(V3(q*3.1,-2.3,14.2+.25*S(5.35,5.55,t)*(1-S(5.8,6.0,t))),V3(q*.80,-1.55,14.40+.05*sh),k),x=(-q*lerp(-.55,.75,k),lerp(-.6,-.10,k),lerp(.3,.45,k)),z=(q*lerp(.1,.35,k),lerp(.25,.9,k),lerp(-.95,-.35,k)),pole=(q*1.,-.1,-.7),curl=(lerp(.2,.55,k),lerp(.24,.6,k),lerp(.28,.65,k),lerp(.3,.7,k)),thumb=(.3,.3)) for sd,q in(('R',-1),('L',1))}

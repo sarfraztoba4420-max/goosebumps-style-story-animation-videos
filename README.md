@@ -31,6 +31,8 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `woodpecker/` | The tongue around a woodpecker's skull | Finished |
 | `lights/` | Why planes go dark before landing (moving camera, one connected place) | Finished |
 | `papercut/` | Why paper cuts hurt so much (moving camera, faces that react) | Finished |
+| `fat/` | Where fat goes when you lose weight | Finished |
+| `pizza/`, `runway/`, `pimple/`, `concrete/`, `swallow/` | The next five Shorts (17 to 21 January) | Rendering |
 
 ## Setup
 

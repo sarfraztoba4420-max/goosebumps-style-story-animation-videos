@@ -55,3 +55,5 @@ lights/lights_v1.mp4
 lights/lights_post_text.txt
 papercut/papercut_v1.mp4
 papercut/papercut_post_text.txt
+fat/fat_v1.mp4
+fat/fat_post_text.txt

@@ -7,8 +7,13 @@ def _car(s): r=math.exp(s[2]);return r*V3(math.sin(s[0])*math.cos(s[1]),math.cos
 def ease(u):                                            # quick start, soft landing
     u=min(max(u,0.),1.);v=u**.88;return v*v*v*(v*(6*v-15)+10)
 class Rail:
-    def __init__(s,st,shake=None):
+    def __init__(s,st,shake=None,keep=1.):
         s.st=[(a,b,V3(*A[0]),V3(*A[1]),V3(*B[0]),V3(*B[1]),dict(roll=0.,lens=50.)|(o[0] if o else {})) for a,b,A,B,*o in st];s.shake=shake
+        keep=keep if isinstance(keep,tuple) else (keep,keep)
+        if min(keep)<1 and len(s.st)>1:                      # a shorter first and last swing, so that the subject never leaves the picture
+            for i,j,k,kp in((0,1,2,keep[0]),(-1,-2,4,keep[1])):
+                q=s.st[i]
+                if q[1]-q[0]<.12:c=s.st[j][k+1];s.st[i]=(q[0],q[1],q[2],lerp(c,q[3],kp),q[4],lerp(c,q[5],kp),q[6])
     def view(s,t):
         """place, viewing vector, roll, lens at time t"""
         st=s.st;i=max([k for k,q in enumerate(st) if q[0]<=t] or [0]);a,b,A0,A1,B0,B1,o=st[i];r0,r1=o['roll'],o.get('roll2',o['roll']);l0,l1=o['lens'],o.get('lens2',o['lens'])

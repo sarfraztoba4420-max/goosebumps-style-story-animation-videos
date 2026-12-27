@@ -1,10 +1,11 @@
 """Reel: why new concrete gets cut. See kit.py for usage."""
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from concrete.parts import *
-from rail import Rail
+from rail import Rail as Rail_
+import functools;Rail=functools.partial(Rail_,keep=.38)          # short swings: the subject stays in the picture
 CUT=[0,3.26,4.80,6.88,8.54,11.66,13.80,15.56,18.74,21.94,22.63]
 YB=lambda t:-1.0-1.15*t                                   # where the blade is while he cuts
-START=((V3(3.6,-10.5,1.5),V3(.1,2.6,4.7)),(V3(4.4,-11.6,1.9),V3(.2,1.0,4.6)),dict(roll=-.06,lens=27))
+START=((V3(3.6,-11.0,1.7),V3(.1,2.6,8.4)),(V3(4.4,-11.8,2.0),V3(.2,1.0,7.6)),dict(roll=-.06,lens=26))
 def saw_at_work(R,t0=0.,mood=None):
     s=Site();w=Worker();m=Saw();sp=Spray()
     def fr(t):

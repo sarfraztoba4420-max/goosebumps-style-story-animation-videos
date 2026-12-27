@@ -2,7 +2,8 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from pimple.parts import *
 from fat.parts import bathroom
-from rail import Rail
+from rail import Rail as Rail_
+import functools;Rail=functools.partial(Rail_,keep=.38)          # short swings: the subject stays in the picture
 CUT=[0,2.84,6.22,9.00,10.22,11.58,14.60,16.08,18.46,21.56,23.14,24.08]
 W=V3(-.45,-1.06,15.35)                                    # where the pimple is; measured on the first set()
 START=((V3(-.55,-3.4,.05),V3(.17,0,.42)),(V3(-.30,-2.9,.0),V3(.13,0,.32)),dict(roll=-.05,lens=45))
@@ -10,9 +11,9 @@ def off(w,q): return tuple((w+a) for a in q)
 def girl():
     bathroom();light((-5,-9,18),(0,0,15),420,4);g=Girl();g.set(0.);return g,g.w.copy()
 def A_():                                               # you really want to pop this. But what happens if you don't?
-    g,w=girl();R=Rail([(0,.80,off(w,START[0]),off(w,START[1]),START[2]),(1.12,1.60,off(w,(V3(.5,-1.9,.1),V3(.0,0,.0))),off(w,(V3(.4,-1.55,.08),V3(0,0,0))),dict(roll=.06,lens=45)),(1.92,2.50,off(w,(V3(.35,-3.5,.35),V3(.32,0,.32))),off(w,(V3(.3,-3.2,.3),V3(.30,0,.30))),dict(roll=-.04,lens=45)),(2.86,2.92,off(w,(V3(.0,-.45,.0),V3(0,0,0))),off(w,(V3(0,-.35,0),V3(0,0,0))),dict(roll=0.,lens=45))])
+    g,w=girl();R=Rail(keep=(.38,1.),st=[(0,.80,off(w,START[0]),off(w,START[1]),START[2]),(1.12,1.60,off(w,(V3(.5,-1.9,.1),V3(.0,0,.0))),off(w,(V3(.4,-1.55,.08),V3(0,0,0))),dict(roll=.06,lens=45)),(1.92,2.50,off(w,(V3(.35,-3.5,.35),V3(.32,0,.32))),off(w,(V3(.3,-3.2,.3),V3(.30,0,.30))),dict(roll=-.04,lens=45)),(2.86,2.92,off(w,(V3(.0,-.45,.0),V3(0,0,0))),off(w,(V3(0,-.35,0),V3(0,0,0))),dict(roll=0.,lens=45))])
     def fr(t):
-        a=S(0,1.35,t);b=S(1.75,2.0,t);solve(g,t,tiphands(g,lerp(.34,.13,a)+.30*b+.015*math.sin(16*t)*a*(1-b),t),turn=0,gaze=lerp(V3(-.10,-1,-.12),V3(.02,-1,.02),b),squint=.25*(1-b),pain=.35*(1-b),wide=.35*b,jaw=3*a);R(t)
+        a=S(0,1.35,t);b=S(1.75,2.0,t);solve(g,t,tiphands(g,lerp(.17,.10,a)+.30*b+.015*math.sin(16*t)*a*(1-b),t),turn=0,gaze=lerp(V3(-.10,-1,-.12),V3(.02,-1,.02),b),squint=.25*(1-b),pain=.35*(1-b),wide=.35*b,jaw=3*a);R(t)
     return fr
 def B_():                                               # under your skin, one pore is blocked with oil and dead skin
     porelights();p=Pore()
@@ -42,7 +43,7 @@ def F_():                                               # squeeze it, and some c
         e=np.clip((t-t0)/.55,0,1);e=1-(1-e)**3;rr=q*(1.45+.65*S(13.4,14.3,t));C=np.stack([lerp(1.75+0*a,3.1+rr*np.cos(a)*1.15,e),0*a-.10,lerp(-5.7+0*a,-6.35+rr*np.sin(a*1.4)*.80,e)],1);sp.set(C+.06*np.sin(3*t+C*7),.30*np.clip(e*8,0,1),None,t,.30,1.8,.6);R(t)
     return fr
 def G_():                                               # follow, because if you wait, this happens
-    g,w=girl();R=Rail([(14.50,14.54,off(w,(V3(-3,-4.6,.2),V3(-7,0,.3))),off(w,(V3(-3,-4.6,.2),V3(-6,0,.3))),dict(roll=0.,lens=45)),(14.84,15.74,off(w,(V3(.9,-5.2,.5),V3(.42,0,-.25))),off(w,(V3(.7,-4.5,.4),V3(.40,0,.0))),dict(roll=.05,lens=45)),(16.10,16.18,off(w,(V3(.0,-.45,.0),V3(0,0,0))),off(w,(V3(0,-.35,0),V3(0,0,0))),dict(roll=0.,lens=45))])
+    g,w=girl();R=Rail(keep=(.38,1.),st=[(14.50,14.54,off(w,(V3(-3,-4.6,.2),V3(-7,0,.3))),off(w,(V3(-3,-4.6,.2),V3(-6,0,.3))),dict(roll=0.,lens=45)),(14.84,15.74,off(w,(V3(.9,-5.2,.5),V3(.42,0,-.25))),off(w,(V3(.7,-4.5,.4),V3(.40,0,.0))),dict(roll=.05,lens=45)),(16.10,16.18,off(w,(V3(.0,-.45,.0),V3(0,0,0))),off(w,(V3(0,-.35,0),V3(0,0,0))),dict(roll=0.,lens=45))])
     def fr(t):
         k=S(14.62,15.25,t);solve(g,t,tiphands(g,.25+1.0*k,t,-3.2*k*k),turn=6*k,tilt=-5*k,gaze=lerp(V3(-.10,-1,-.12),V3(.0,-1,.0),k),grin=.55*S(15.0,15.4,t),pain=.3*(1-k),wide=.15*k);R(t)
     return fr
@@ -65,6 +66,6 @@ def J_():                                               # most are gone in about
     return fr
 def K_():                                               # so, even if (first picture again)
     g,w=girl();T=CUT[-1];R=Rail([(23.02,23.06,off(w,(V3(0,-4.4,.2),V3(-6,0,.4))),off(w,(V3(0,-4.4,.2),V3(-5,0,.4))),dict(roll=0.,lens=45)),(T,T+.80,off(w,START[0]),off(w,START[1]),START[2])])
-    def fr(t): solve(g,t,tiphands(g,lerp(.34,.13,S(T,T+1.35,t))+.5*(1-S(23.3,24.0,t)),t),gaze=(-.10,-1,-.12),squint=.25,pain=.35);R(t)
+    def fr(t): solve(g,t,tiphands(g,lerp(.17,.10,S(T,T+1.35,t))+.5*(1-S(23.3,24.0,t)),t),gaze=(-.10,-1,-.12),squint=.25,pain=.35);R(t)
     return fr
 if __name__=='__main__': run(dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_),CUT)

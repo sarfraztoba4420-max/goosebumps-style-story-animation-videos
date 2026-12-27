@@ -103,7 +103,7 @@ class Girl:
 def tiphands(g,gap,t,up=0.):
     """both index fingers at the two sides of the pimple; gap: distance of each fingertip from its middle"""
     w=g.w;H={};H4=g.p.Hm
-    for sd,q in(('R',-1),('L',1)):u=g.c[0]+q*(gap+.05);h=g.p.cast((float(np.clip(u,-.72,.72)),-6,g.c[2]-.07),(0,1,0));h=g.c if h is None else h[0];k=(H4@np.r_[h,1])[:3];k=k+V3(u-np.clip(u,-.72,.72),-.085-.25*max(gap-.2,0),up);H[sd]=dict(tip=k,x=(q*.22,.10,1.) if sd=='R' else (q*.42,.05,.95),z=(q*1.,.55,.12),pole=(q*.8,.1,-.8),curl=(.10,.80,.88,.92),thumb=(.75,.75))
+    for sd,q in(('R',-1),('L',1)):u=g.c[0]+q*(gap*(1. if q<0 else .62)+.05);h=g.p.cast((float(np.clip(u,-.72,.72)),-6,g.c[2]-.07),(0,1,0));h=g.c if h is None else h[0];k=(H4@np.r_[h,1])[:3];k=k+V3(u-np.clip(u,-.72,.72),-.085-.25*max(gap-.2,0),up);H[sd]=dict(tip=k,x=(q*.22,.10,1.) if sd=='R' else (q*.42,.05,.95),z=(q*1.,.55,.12),pole=(q*.8,.1,-.8),curl=(.10,.80,.88,.92),thumb=(.75,.75))
     return H
 def solve(g,t,hands,**k):
     """puts the hands so that the tip of each index finger lands on its 'tip'"""

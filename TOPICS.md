@@ -24,9 +24,9 @@ subject. They show demand only: our script, pictures and title stay our own.
 | 16 Jan | Where fat goes when you lose weight | 4.6M views | Checked: about 84% leaves as carbon dioxide you breathe out, 16% as water ([BMJ 2014](https://pubmed.ncbi.nlm.nih.gov/25516540/)); breathing faster does not burn fat |
 | 17 Jan | The tiny table in the pizza box | 5.9M and 3.4M views | Checked: Carmela Vitale, US patent 4,498,586 in 1985; an Argentine inventor had a similar one in 1974, so never say "first" ([Pizza saver](https://en.wikipedia.org/wiki/Pizza_saver)) |
 | 18 Jan | Runway lights that are built to break | 4.7M views | Checked: frangible connections give way when a plane hits them ([FAA](https://www.faa.gov/documentLibrary/media/Advisory_Circular/150-5220-23A-Frangible-Connections.pdf)) |
-| 19 Jan | What happens to a pimple you don't pop | 4.1M views | To check before scripting |
+| 19 Jan | What happens to a pimple you don't pop | 4.1M views | Checked: most settle on their own in 3 to 7 days; squeezing can push the contents deeper and inflame it more ([AAD](https://www.aad.org/public/diseases/acne-and-rosacea/pimple-popping-why-only-a-dermatologist-should-do-it)). Still to source: how the body clears the pus |
 | 20 Jan | Why workers cut brand-new concrete | 4.7M views | Checked: a cut about a quarter deep makes the shrinkage crack form there ([cement.org](https://www.cement.org/learn/concrete-technology/concrete-construction/contraction-control-joints-in-concrete-flatwork)) |
-| 21 Jan | Why you don't choke when you swallow | 0.9M views | To check before scripting |
+| 21 Jan | Why you don't choke when you swallow | 0.9M views | Checked: breathing pauses about 0.5 to 1.5 s, the vocal cords close and the epiglottis tips over the airway ([NCBI](https://www.ncbi.nlm.nih.gov/books/NBK541071/)) |
 
 # New ideas
 

@@ -207,6 +207,19 @@ class Person:
         for q in(-1,1):
             for c,r,m in(((q*.25,L[1]+.10,L[2]),(.17,.34,.13),(q*.085,.045,.125)),((q*.40,L[1]+.22,L[2]+.33),(.21,.32,.17),(q*.01,-.045,.055)),((q*.31,L[1]+.42,h.head['eye.L'][2]-.13),(.17,.30,.07),(0,0,.030))): w=np.exp(-(((V-V3(*c))/V3(*r))**2).sum(1));d+=w[:,None]*V3(*m)
         w=np.exp(-(((V-V3(0,L[1]+.05,L[2]-.03))/V3(.15,.30,.10))**2).sum(1));d+=w[:,None]*V3(0,0,-.035);d[~b]=0;return d*k
+    def mood(s,pain=0.,squint=0.,wide=0.,grin=0.,P=None):
+        """a readable face. Adds to the pose P and returns (P, shift of the face points for extra=). pain: brows up in the middle, teeth showing, corners pulled out and down; squint: lids together; wide: lids and brows up"""
+        h=s.h;V=h.V;L=s.lips;P=dict(P or {});X_=(1,0,0);lid=24*squint+4*pain-9*wide
+        for q in'LR':P['orbicularis03.'+q]=(X_,lid);P['orbicularis04.'+q]=(X_,-.42*lid*(lid>0))
+        d=s.smile(grin) if grin else np.zeros_like(V);b=np.zeros(len(V),bool);b[np.unique(np.concatenate([np.asarray(f) for f,g in zip(h.F,h.G) if g=='body']))]=True;e=h.head['eye.L'];D=np.zeros_like(V)
+        for q in(-1,1):
+            for c,r,m in(((q*.27,L[1]+.12,L[2]),(.15,.34,.15),(q*.10*pain,.05*pain,-.055*pain)),((q*.13,L[1]+.02,L[2]+.13),(.15,.25,.07),(0,-.01*pain,.050*pain)),((q*.13,e[1]-.4,e[2]+.24),(.15,.4,.13),(-q*.03*pain,0,.085*pain+.07*wide-.05*squint)),((q*.46,e[1]-.3,e[2]+.22),(.16,.4,.12),(0,0,-.050*pain+.07*wide-.04*squint)),((q*.36,L[1]+.30,e[2]-.30),(.20,.35,.12),(0,-.03*(pain+squint),.05*(pain+squint)))):w=np.exp(-(((V-V3(*c))/V3(*r))**2).sum(1));D+=w[:,None]*V3(*m)
+        D[~b]=0
+        o=bpy.data.objects.get(s.n+'brow')
+        if o is not None:
+            if not hasattr(s,'b0'):s.b0=verts(o).copy()
+            v=s.b0.copy();u=np.clip((np.abs(v[:,0])-.115)/.40,0,1);v[:,2]+=(.105*(1-u)**1.2-.050*u)*pain+.085*wide-(.055-.02*u)*squint;v[:,0]-=np.sign(v[:,0])*.03*(pain+.6*squint)*(1-u);v[:,1]-=.012*pain;mesh(o.name,v)
+        return P,d+D
     def visible(s,on): show(on,*[p[0] for p in s.parts],*[r[0] for r in s.rigid])
 def roundeye(col,pupil=.215):
     """eyeball for close-ups: rings around the line of sight, so the pupil and the coloured part have clean round edges and fibres"""

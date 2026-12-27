@@ -4,7 +4,7 @@ ZOOMCUTS=[4.80,15.56]
 SEAM=True
 CAPS="This *concrete*|is only *hours* old,|and they're already|*cutting* it.|They're not|fixing a *mistake.*|As concrete *dries,*|it *shrinks.*|But the *ground*|*holds on* to it.|So it *pulls*|itself *apart,*|and *cracks*|wherever it *wants.*|*Follow,*|because you *can't*|*stop* that crack.|You can only|tell it *where*|to go.|*One cut,*|a *quarter*|of the way down,|makes the|*weakest line.*|So the *crack*|forms *right there,*|*hidden*|at the bottom|of the *groove.*|That's why,"
 HOOK="WHY CUT\nIT?"
-TAGS=[(-.5,2.60,HOOK,dict(size=150,y=300)),(6.06,6.72,'SHRINKS',dict(size=160,y=250)),(7.28,8.30,'STUCK',dict(size=180,y=250)),(9.86,11.3,'RANDOM CRACK',dict(size=112,y=250)),(16.62,17.36,'1/4 DEEP',dict(size=160,y=250)),(17.74,18.45,'WEAK LINE',dict(size=140,y=250)),(20.42,21.05,'HIDDEN',dict(size=170,y=250)),(22.40,23.6,HOOK,dict(size=150,y=300))]
+TAGS=[(-.5,2.60,HOOK,dict(size=150,y=300)),(6.06,6.72,'SHRINKS',dict(size=160,y=250)),(7.28,8.30,'STUCK',dict(size=180,y=250)),(9.86,10.62,'RANDOM CRACK',dict(size=112,y=250)),(16.62,17.36,'1/4 DEEP',dict(size=160,y=250)),(17.74,18.45,'WEAK LINE',dict(size=140,y=250)),(20.42,21.05,'HIDDEN',dict(size=170,y=250)),(22.40,23.6,HOOK,dict(size=150,y=300))]
 CHIP=(11.66,12.20,12.96)
 W=lambda t,g=.5,d=.42:('whoosh',t,g,dict(d=d))
 SFX=[('pop',.05,.35),('motor',.0,.26,dict(d=4.6)),('scrape',.1,.22,dict(d=3.0)),W(1.12,.5),W(2.18,.5),W(3.06,.6),('ding',3.75,.3),W(4.62,.65),

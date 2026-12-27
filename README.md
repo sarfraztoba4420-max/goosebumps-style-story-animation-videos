@@ -35,7 +35,8 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `pizza/` | The little table in the pizza box | Finished |
 | `runway/` | Why runway lights are built to break | Finished |
 | `pimple/` | What happens if you don't pop a pimple | Finished |
-| `concrete/`, `swallow/` | The next two Shorts (20 and 21 January) | Rendering |
+| `concrete/` | Why they cut brand new concrete | Finished |
+| `swallow/` | Why you don't choke when you swallow (21 January) | Rendering |
 
 ## Setup
 

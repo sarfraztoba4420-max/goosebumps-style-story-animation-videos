@@ -36,7 +36,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `runway/` | Why runway lights are built to break | Finished |
 | `pimple/` | What happens if you don't pop a pimple | Finished |
 | `concrete/` | Why they cut brand new concrete | Finished |
-| `swallow/` | Why you don't choke when you swallow (21 January) | Rendering |
+| `swallow/` | Why you don't choke when you swallow | Finished |
 
 ## Setup
 

@@ -61,3 +61,5 @@ pizza/pizza_v1.mp4
 pizza/pizza_post_text.txt
 runway/runway_v1.mp4
 runway/runway_post_text.txt
+pimple/pimple_v1.mp4
+pimple/pimple_post_text.txt

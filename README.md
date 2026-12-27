@@ -34,7 +34,8 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `fat/` | Where fat goes when you lose weight | Finished |
 | `pizza/` | The little table in the pizza box | Finished |
 | `runway/` | Why runway lights are built to break | Finished |
-| `pimple/`, `concrete/`, `swallow/` | The next three Shorts (19 to 21 January) | Rendering |
+| `pimple/` | What happens if you don't pop a pimple | Finished |
+| `concrete/`, `swallow/` | The next two Shorts (20 and 21 January) | Rendering |
 
 ## Setup
 

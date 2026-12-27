@@ -33,7 +33,8 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `papercut/` | Why paper cuts hurt so much (moving camera, faces that react) | Finished |
 | `fat/` | Where fat goes when you lose weight | Finished |
 | `pizza/` | The little table in the pizza box | Finished |
-| `runway/`, `pimple/`, `concrete/`, `swallow/` | The next four Shorts (18 to 21 January) | Rendering |
+| `runway/` | Why runway lights are built to break | Finished |
+| `pimple/`, `concrete/`, `swallow/` | The next three Shorts (19 to 21 January) | Rendering |
 
 ## Setup
 

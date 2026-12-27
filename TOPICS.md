@@ -13,6 +13,21 @@ Shorter reels (18 to 24 seconds) with the hook on the first frame and the follow
 ## New style from 14 January 2027
 One connected 3D place per story, a camera that swings, settles and creeps in, and the "imagine it wasn't there" way of explaining: `lights/` (why planes go dark before landing).
 
+## Week of 15 January 2027 (picked with vidIQ data on 27 December 2026)
+What broke out on small 3D channels in the last three months: a plain "why" or "what happens" question about something
+the viewer has touched, usually 20 to 55 seconds, with one clear answer. View counts below are other channels' videos on the same
+subject. They show demand only: our script, pictures and title stay our own.
+
+| Day | Topic | Demand seen | Facts |
+|---|---|---|---|
+| 15 Jan | Why paper cuts hurt so much | 5.8M views | Checked: rough edge, dense nerves, cut too shallow to bleed and seal ([OSU](https://health.osu.edu/health/general-health/why-do-papercuts-hurt)) |
+| 16 Jan | Where fat goes when you lose weight | 4.6M views | Checked: about 84% leaves as carbon dioxide you breathe out, 16% as water ([BMJ 2014](https://pubmed.ncbi.nlm.nih.gov/25516540/)); breathing faster does not burn fat |
+| 17 Jan | The tiny table in the pizza box | 5.9M and 3.4M views | Checked: Carmela Vitale, US patent 4,498,586 in 1985; an Argentine inventor had a similar one in 1974, so never say "first" ([Pizza saver](https://en.wikipedia.org/wiki/Pizza_saver)) |
+| 18 Jan | Runway lights that are built to break | 4.7M views | Checked: frangible connections give way when a plane hits them ([FAA](https://www.faa.gov/documentLibrary/media/Advisory_Circular/150-5220-23A-Frangible-Connections.pdf)) |
+| 19 Jan | What happens to a pimple you don't pop | 4.1M views | To check before scripting |
+| 20 Jan | Why workers cut brand-new concrete | 4.7M views | Checked: a cut about a quarter deep makes the shrinkage crack form there ([cement.org](https://www.cement.org/learn/concrete-technology/concrete-construction/contraction-control-joints-in-concrete-flatwork)) |
+| 21 Jan | Why you don't choke when you swallow | 0.9M views | To check before scripting |
+
 # New ideas
 
 None of these are fact-checked yet. Each gets checked before its script is written.

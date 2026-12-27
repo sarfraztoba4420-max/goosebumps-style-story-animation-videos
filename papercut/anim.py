@@ -10,7 +10,7 @@ def redtip(w):
     h=w.p.h;o,mv,f,off,u=w.p.parts[0];b='finger2-3.R';c,B,x,y,z=handinfo(h,'R');p=lerp(h.head[b],h.tail[b],.55)-z*.09;a=o.data.color_attributes['Col'].data;C=np.empty(len(a)*4,np.float32);a.foreach_get('color',C);C=C.reshape(-1,4);k=np.exp(-(np.linalg.norm(h.V[u]-p,axis=1)/.085)**2);C[:,:3]=mix(C[:,:3],[.70,.02,.02],np.clip(k*1.3,0,1));a.foreach_set('color',C.astype(np.float32).ravel())
 def A_():                                               # the sheet slides over the fingertip and leaves a thin red line
     T=Tip();c=V3(0,-6,ZC)
-    R=Rail([(0,.95,((5.,-47,3.),c+V3(0,0,1.2)),((1.5,-31,-3.),c+V3(.2,0,.3)),dict(roll=-.08,lens=50)),(1.32,1.36,((26,-40,14),(60,20,20)),((28,-40,14),(66,20,20)),dict(roll=.1,lens=42))])
+    R=Rail([(0,1.22,((5.,-47,3.),c+V3(0,0,1.2)),((.505,-26.45,-4.71),c+V3(.257,0,.044)),dict(roll=-.08,lens=50)),(1.60,1.64,((26,-40,14),(60,20,20)),((28,-40,14),(66,20,20)),dict(roll=.1,lens=42))])
     def fr(t): e=T0c(t);T.sheet(e,0.,wob=.2*math.sin(9*t));T.set(e-.1,.10*S(.5,1.,t),.75*S(.35,1.1,t));R(t)
     return fr
 T0c=lambda t:1.7-10.5*S(-.35,.80,t)-6*S(.8,1.5,t)       # where the corner of the sheet is
@@ -36,7 +36,7 @@ def skinlights(): light((0,1.5,10),(0,1.5,0),420,5);world(top=(.10,.50,.62),low=
 def E_():                                               # it rips the skin open, right where the nerves are packed tight
     skinlights();s=Slab('E',.95,seed=2,n=34);y=np.linspace(-.75,7.2,900);z=np.r_[0,np.linspace(.02,1,60)**1.5]*8.5;Y,Z=np.meshgrid(y,z,indexing='ij');J=.105*Edge.jag(Y*9)*np.exp(-Z/.35);o=mesh('blade',np.stack([0*Y,Y,Z-J],-1),gridfaces(900,61),mat('bladep',tuple(PAPERC),.75,bump=.35,bscale=6,bdist=.03));q=o.modifiers.new('t','SOLIDIFY');q.thickness=.11;q.offset=0
     bits=Dust(70,5,mat('flk',(.93,.70,.56),.5),.075,'flk');r=np.random.default_rng(1);t0=r.uniform(8.2,9.0,70);yy=r.uniform(-.1,2.5,70)
-    R=Rail([(7.90,7.94,((3.6,-9,8.5),(0,1,30)),((3.6,-9,8.5),(0,1,24)),dict(roll=0.,lens=48)),(8.16,8.95,((4.4,-8.2,3.6),(.1,.3,.35)),((3.0,-6.6,2.1),(.0,.1,.05)),dict(roll=-.07,lens=48)),(9.38,10.9,((-1.7,-7.8,.5),(-.1,0,-.95)),((.9,-6.3,-.5),(.1,0,-.95)),dict(roll=.05,lens=48)),(11.14,11.2,((1.2,-7,-.5),(12,0,2)),((1.2,-7,-.5),(14,0,2)),dict(roll=.05,lens=48))])
+    R=Rail([(7.90,7.94,((3.6,-9,8.5),(0,1,30)),((3.6,-9,8.5),(0,1,24)),dict(roll=0.,lens=48)),(8.16,8.95,((4.4,-8.2,3.6),(.1,.3,.35)),((3.0,-6.6,2.1),(.0,.1,.05)),dict(roll=-.07,lens=48)),(9.38,10.9,((-1.7,-7.8,.5),(-.1,0,-.95)),((.9,-6.3,-.5),(.1,0,-.95)),dict(roll=.05,lens=48)),(11.26,11.3,((1.2,-7,-.5),(12,0,2)),((1.2,-7,-.5),(14,0,2)),dict(roll=.05,lens=48))])
     def fr(t):
         a=S(8.02,8.30,t);saw=math.sin(21*(t-8.2))*S(8.2,8.3,t)*(1-S(8.95,9.05,t));zb=lerp(2.6,.12,a)-.92*S(8.25,8.95,t)+9*S(9.02,9.45,t)**2;o.location=(.0,.55*saw-3.0*S(9.0,9.4,t)*0,zb);show(t<9.5,o);cut=S(8.28,8.95,t);G=.005+.055*cut+.20*snap(9.0,9.35,t)+.012*math.sin(13*t)*S(9.4,9.6,t);k=S(9.30,9.75,t);hit=S(8.45,8.8,t)
         s.set(G,t,es=.18+.25*hit+1.0*k+.25*k*math.sin(14*t),fire=max(.4*hit,k),ends=max(.5*hit,k),lift=.05+.05*cut,rate=1.9);bits.set(np.stack([r.normal(0,.0,70)+.08*np.sign(yy-1.2),yy-.1,0*yy+.08],1),t-t0,.7,(0,-.5,2.6),.55,5.);R(t)
@@ -50,7 +50,7 @@ def F_():                                               # follow, because here's
     return fr
 def G_():                                               # a deep cut bleeds and gets covered; the shallow one stays open
     skinlights();light((9.4,-8,8),(9.4,0,-1),640,4);light((15,-6,2),(9.4,0,-1),260,5,(1,.93,.85));d=Slab('D',3.5,0.,seed=5,small=True,n=22);s=Slab('S',.85,9.4,seed=2,small=True,n=30);bl=Blood(d);na=130;r=np.random.default_rng(7);air=Swarm('air',na,glow('airm',(.62,.90,1.),1.25,.9),sub=2);air.o.visible_shadow=False;ax=r.normal(0,1,na);ay=r.uniform(-.25,1.8,na);ap=r.uniform(0,1,na);o=V3(9.4,0,0)
-    R=Rail([(13.24,13.52,((1.8,-17,3.),(0,0,-1.2)),((1.2,-13.6,2.4),(0,0,-1.1)),dict(roll=-.05,lens=48)),(13.70,15.42,((-2.2,-11.4,3.2),(0,0,-1.0)),((1.2,-10.2,2.5),(0,0,-.75)),dict(roll=.04,lens=48)),(15.78,16.85,(o+V3(-2.6,-11.2,3.0),o+V3(0,0,-.95)),(o+V3(-1.2,-9.4,2.4),o+V3(0,0,-.85)),dict(roll=-.05,lens=48)),(17.18,18.98,(o+V3(-1.0,-5.4,1.0),o+V3(0,0,-.55)),(o+V3(.9,-4.5,.7),o+V3(0,0,-.50)),dict(roll=.05,lens=48)),(19.2,19.25,(o+V3(1.2,-4.8,.8),o+V3(12,0,3)),(o+V3(1.2,-4.8,.8),o+V3(14,0,3)),dict(roll=.05,lens=48))])
+    R=Rail([(13.24,13.52,((1.8,-17,3.),(0,0,-1.2)),((1.2,-13.6,2.4),(0,0,-1.1)),dict(roll=-.05,lens=48)),(13.70,15.42,((-2.2,-11.4,3.2),(0,0,-1.0)),((1.2,-10.2,2.5),(0,0,-.75)),dict(roll=.04,lens=48)),(15.78,16.85,(o+V3(-2.6,-11.2,3.0),o+V3(0,0,-.95)),(o+V3(-1.2,-9.4,2.4),o+V3(0,0,-.85)),dict(roll=-.05,lens=48)),(17.18,18.98,(o+V3(-1.0,-5.4,1.0),o+V3(0,0,-.55)),(o+V3(.9,-4.5,.7),o+V3(0,0,-.50)),dict(roll=.05,lens=48)),(19.34,19.4,(o+V3(1.2,-4.8,.8),o+V3(12,0,3)),(o+V3(1.2,-4.8,.8),o+V3(14,0,3)),dict(roll=.05,lens=48))])
     def fr(t):
         near=t<16.0
         if near:
@@ -62,7 +62,7 @@ def G_():                                               # a deep cut bleeds and 
     return fr
 def I_():                                               # every time you use that finger, it opens again. That's why (and the first picture)
     T=Tip();c=V3(0,-6,ZC);b=lambda t:46*(S(19.35,19.62,t)*(1-S(19.86,20.10,t))+S(20.30,20.52,t)*(1-S(20.72,21.05,t)))
-    R=Rail([(19.10,19.14,((-20,-44,-6),(-50,0,-9)),((-20,-44,-6),(-44,0,-9)),dict(roll=-.06,lens=50)),(19.46,20.95,((13,-44,-19),(0,-5,-12.6)),((9,-39,-14),(0,-5,-11.6)),dict(roll=-.05,lens=50)),(21.18,22.02,((1.8,-25,-7.5),c+V3(.2,0,.1)),((.8,-21.,-8.5),c+V3(.2,0,0)),dict(roll=.05,lens=50)),(22.80,22.9,((5.,-47,3.),c+V3(0,0,1.2)),((4.63,-45.3,2.4),c+V3(.02,0,1.1)),dict(roll=-.08,lens=50))])
+    R=Rail([(19.10,19.14,((-14,-44,-8),(-20,0,-9)),((-13.6,-44,-8),(-19,0,-9)),dict(roll=-.06,lens=50)),(19.46,20.95,((13,-44,-19),(0,-5,-12.6)),((9,-39,-14),(0,-5,-11.6)),dict(roll=-.05,lens=50)),(21.18,22.02,((1.8,-25,-7.5),c+V3(.2,0,.1)),((.8,-21.,-8.5),c+V3(.2,0,0)),dict(roll=.05,lens=50)),(22.80,22.9,((5.,-47,3.),c+V3(0,0,1.2)),((4.63,-45.3,2.4),c+V3(.02,0,1.1)),dict(roll=-.08,lens=50))])
     def fr(t):
         o=S(19.86,20.1,t)*(1-S(20.3,20.5,t))*.55+snap(20.98,21.35,t);j=S(22.10,22.75,t);o=o*(1-j)+.0*j;q=S(22.05,22.60,t);x=lerp(-34,1.7+8.8*0+T0c(0)-1.7,q);T.sheet(x,3.5*(1-S(22.35,22.7,t)),wob=.0);show(t>22.05,T.o)
         T.set(-9 if t<22.42 else T0c(0)-.1,o+.06*math.sin(9*t)*(1-j)*S(21.3,21.5,t),lerp(.80+.20*S(21.0,21.3,t),0.,j),.62*spring(21.36,t,.4,13)*S(21.34,21.4,t)*(1-S(22.0,22.3,t)),b(t));R(t)

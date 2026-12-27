@@ -126,7 +126,7 @@ class Swarm:
         if v is None:v,f=ico(sub)
         s.b=np.asarray(v,float);s.n=n;s.name=name;k=len(s.b);s.col=col;s.o=mesh(name,np.concatenate([s.b]*n),np.concatenate([np.asarray(f)+i*k for i in range(n)]),m,np.ones((n*k,3)) if col else None)
     def set(s,C,R,M=None,col=None):
-        R=np.asarray(R,float);R=np.repeat(R[:,None],3,1) if R.ndim==1 else R;b=s.b[None]*np.maximum(R,1e-5)[:,None]
+        R=np.asarray(R,float);R=np.full(len(C),float(R)) if R.ndim==0 else R;R=np.repeat(R[:,None],3,1) if R.ndim==1 else R;b=s.b[None]*np.maximum(R,1e-5)[:,None]
         if M is not None:b=np.einsum('nij,nkj->nki',M,b)
         mesh(s.name,np.asarray(C)[:,None]+b,col=np.repeat(np.asarray(col),len(s.b),0) if col is not None else None);return s
 def rotto(d,up=(0,0,1)):

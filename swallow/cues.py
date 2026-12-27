@@ -5,7 +5,7 @@ SEAM=True
 CAPS="Every *bite*|you swallow|slides right over|the *hole*|to your *lungs.*|One *mistake,*|and you *choke.*|So why *don't* you?|Look *inside*|your *throat.*|Your *tongue*|pushes the food|*back,*|and for about|a *second,*|you *stop*|*breathing.*|*Follow,*|because *three* things|shut at *once.*|Your *voice box*|*jumps up.*|A *flap*|*folds down* over it.|And *below* that,|your *vocal cords*|*squeeze* closed.|So the food|*slides past,*|into the pipe|*behind.*|Then it all *opens,*|and you *breathe.*|It's *wild,*|because,"
 HOOK="WHY DON'T\nYOU CHOKE?"
 TAGS=[(-.5,1.95,HOOK,dict(size=122,y=290)),(2.56,3.36,'TO LUNGS',dict(size=150,y=250)),(9.90,10.45,'NO AIR',dict(size=170,y=250)),(13.10,14.15,'1. VOICE BOX',dict(size=118,y=250)),(14.62,15.80,'2. EPIGLOTTIS',dict(size=108,y=250)),(16.90,18.50,'3. VOCAL CORDS',dict(size=104,y=250)),(20.42,21.20,'FOOD PIPE',dict(size=145,y=250)),(24.08,25.4,HOOK,dict(size=122,y=290))]
-CHIP=(10.62,11.14,11.90)
+CHIP=(10.62,11.14,11.90,330)
 W=lambda t,g=.5,d=.42:('whoosh',t,g,dict(d=d))
 SFX=[('pop',.05,.35),('squish',.35,.4),W(1.02,.55),('squish',1.4,.4),('squish',2.0,.35),W(2.34,.5),('rise',2.5,.26,dict(d=.8,a=80,b=300)),W(3.38,.6),
  ('squish',3.62,.4),('thump',3.98,.75),('boom',4.0,.45),W(4.06,.55),('heart',4.4,.45),('heart',4.75,.4),W(5.08,.5),('ding',5.5,.3),W(6.0,.5),('pop',6.4,.35),W(6.96,.7),

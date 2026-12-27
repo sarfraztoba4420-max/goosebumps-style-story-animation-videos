@@ -57,3 +57,5 @@ papercut/papercut_v1.mp4
 papercut/papercut_post_text.txt
 fat/fat_v1.mp4
 fat/fat_post_text.txt
+pizza/pizza_v1.mp4
+pizza/pizza_post_text.txt

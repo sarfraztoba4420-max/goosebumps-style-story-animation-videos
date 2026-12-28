@@ -41,10 +41,10 @@ def crystals(name,C,R,M,m,col):
     return mesh(name,v,f,m,np.repeat(np.broadcast_to(col,(n,3)),24,0),smooth=False)
 class Stone:
     """a rough brown kidney stone: a lumpy core covered in sharp crystals. radius about 1"""
-    def __init__(s,name='stone',n=620,seed=3,size=(.13,.30)):
+    def __init__(s,name='stone',n=2600,seed=3,size=(.045,.15)):
         r=np.random.default_rng(seed);i=np.arange(n);z=1-2*(i+.5)/n;a=i*2.39996;d=np.stack([np.sqrt(1-z*z)*np.cos(a),np.sqrt(1-z*z)*np.sin(a),z],1);d+=r.normal(size=d.shape)*.05;d/=np.linalg.norm(d,axis=1)[:,None]
-        lump=.74+.34*(n3(d*1.0+3,1.7,seed,3)-.3);s.C=d*lump[:,None]*V3(1.,.92,1.16);s.R=r.uniform(*size,n)*(.75+.5*n3(d+9,2.5,seed+3,2));s.M=rots(n,r);b=r.uniform(0,1,n)[:,None];s.col=(V3(.36,.15,.045)*(1-b)+V3(.80,.50,.20)*b)*(.65+.6*n3(d+5,2.2,seed+5,2))[:,None]
-        s.name=name;s.m=crystalmat('stonem',trans=.12,rough=.20,sss=.25);s.o=crystals(name,s.C,s.R,s.M,s.m,s.col)
+        w1,_=worley(a*0+d[:,0]*1.9+d[:,1]*.9+20,d[:,2]*1.9+d[:,1]*1.1+20,seed);lump=.70+.24*(n3(d*1.0+3,1.7,seed,3)-.3)+.17*np.sqrt(np.clip(1-w1**2,0,1));s.C=d*lump[:,None]*V3(1.,.92,1.16);s.R=(size[0]+(size[1]-size[0])*r.uniform(0,1,n)**2.2)*(.7+.6*n3(d+9,2.5,seed+3,2));s.M=rots(n,r);b=r.uniform(0,1,n)[:,None];dk=sm(.70,.92,lump)[:,None];s.col=(V3(.20,.060,.014)*(1-b)+V3(.74,.36,.09)*b)*(.30+.85*dk)
+        s.name=name;s.m=mat('stonem',rough=.13,coat=1.,trans=.30,ior=1.5,sss=.20,bump=.25,bscale=26,bdist=.012,attr=True);s.o=crystals(name,s.C,s.R,s.M,s.m,s.col)
     def put(s,c,rot=(0,0,0),k=1.): put(s.o,c,rot,k)
 # ---------- an opened tube (ureter), cut lengthways, open towards the camera (-y) ----------
 class Tube:

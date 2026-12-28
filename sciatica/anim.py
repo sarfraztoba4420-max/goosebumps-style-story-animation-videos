@@ -219,14 +219,14 @@ def A_():                                               # hook: pain in the leg,
     from people import skincol,cloth
     world(top=(.10,.30,.42),low=(.012,.045,.075),k=.45,soft=.85);light((-7,7,7),(0,0,-1),760,1.8,(1,.94,.86));light((7,4,1),(0,0,-2),420,2.5,(1,.70,.50));light((4,-8,5),(0,0,0),900,4,(.55,.78,1));light((-5,6,-7),(-1,0,-5),240,2.5,(.8,.9,1));h=Human('male','pt');body=[f for f,g in zip(h.F,h.G) if g=='body'];C=skincol(h,V3(.50,.245,.15),False);o,mv=h.build('skin',body,mat('skA',rough=.48,coat=.14,sss=.15,bump=.20,bscale=24,bdist=.010,attr=True),C,3);mv(h.pose({'upperarm01.R':((0,1,0),-16),'upperarm01.L':((0,1,0),16)}))
     from people import vnormals
-    T=[f for f,g in zip(h.F,h.G) if g=='helper-tights' and np.abs(h.V[f][:,0]).max()<2.6 and h.V[f][:,2].max()<1.6 and h.V[f][:,2].min()>-2.6];nn=vnormals(h.V,[f for f,g in zip(h.F,h.G) if g=='helper-tights']);top,bot=1.02,-1.55;so,sv=h.build('shorts',T,cloth('shc',(.03,.06,.13),(('plane',(0,0,top),(0,0,1)),('plane',(0,0,bot),(0,0,-1))),.8,.35,60),None,3);sv(h.V+nn*.065)
+    T=[f for f,g in zip(h.F,h.G) if g=='helper-tights' and np.abs(h.V[f][:,0]).max()<2.6 and h.V[f][:,2].max()<2.1 and h.V[f][:,2].min()>-2.6];nn=vnormals(h.V,[f for f,g in zip(h.F,h.G) if g=='helper-tights']);top,bot=1.46,-1.55;so,sv=h.build('shorts',T,cloth('shc',(.03,.06,.13),(('plane',(0,0,top),(0,0,1)),('plane',(0,0,bot),(0,0,-1))),.8,.35,60),None,3);sv(h.V+nn*.065)
     bo,bv=h.build('band',T,cloth('shb',(.62,.66,.70),(('plane',(0,0,top),(0,0,1)),('plane',(0,0,top-.17),(0,0,-1))),.7,.5,90),None,3);bv(h.V+nn*.085);ps=painshell(h);bk=[glow('bkm%d'%i,(1.,.06,.015),1.7,.95,edge=3.6) for i in range(1)];bb=ball('bb',(0,0,0),1.,bk[0],4);bb.visible_shadow=False;rg=[ball('rg%d'%i,(0,0,0),1.,glow('rgm%d'%i,(1.,.35,.15),1.6,.6,edge=-3.),4) for i in range(2)]
     for q in rg:q.visible_shadow=False
-    c=V3(-.10,.86,1.62)
+    c=V3(-.06,.74,2.12)
     def fr(t):
         g=1-.72*S(1.7,2.6,t);ps(h.V,lambda u:g*(.55+.18*math.sin(TAU*1.7*t)+.9*pulse(u,.95*t+.25,.075)));on=S(2.25,2.75,t);pu=.5+.5*math.sin(TAU*1.7*t);put(bb,tuple(c),(0,0,0),(.66+.14*pu)*on+1e-4)
         for i,q in enumerate(rg): x=((t-2.4)*.9+i/2)%1.;put(q,tuple(c),(0,0,0),((.4+.9*x)*(t>2.4))+1e-4);setalpha(q.data.materials[0],.5*(1-x)**1.4*on)
-        k=S(1.35,2.75,t);s=S(-.2,1.5,t);look(lerp(lerp((-4.6,6.4,-5.4),(-3.6,7.2,-4.2),s),(1.6,7.6,2.7),k),lerp(lerp((-1.35,0,-4.1),(-1.3,0,-3.5),s),(-.12,.3,1.55),k),50,t,.005,roll=lerp(-.09,.05,k))
+        k=S(1.35,2.75,t);s=S(-.2,1.5,t);look(lerp(lerp((-4.6,6.4,-5.4),(-3.6,7.2,-4.2),s),(1.6,7.6,3.1),k),lerp(lerp((-1.35,0,-4.1),(-1.3,0,-3.5),s),(-.10,.3,1.95),k),50,t,.005,roll=lerp(-.09,.05,k))
     return fr
 def H_():                                               # so the leg hurts
     night(top=(.13,.04,.06),low=(.012,.004,.012),k=.4);H=Holo(a=.62,col=(.24,.42,.95));ps=painshell(H.h,off=.01,es=1.5,wd=.50);hs=ball('src',(-.10,.36,1.36),1.,glow('srcm',(1.,.45,.10),3.,1.,edge=5.),4);hs.visible_shadow=False

@@ -22,6 +22,8 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `bullet/` | Where a bullet fired into the air goes | Finished |
 | `door/` | Why revolving doors have a normal door beside them | Finished |
 | `dog/` | The dog that walks upright | Finished |
+| `kidney_stone/` | What happens when a kidney stone gets stuck | Finished |
+| `hernia/` | Why a hernia lump disappears when you lie down | Rendering |
 
 ## Setup
 
@@ -38,7 +40,7 @@ Every reel folder holds `script.txt`, `voice.wav`, `words.json` (time of each wo
 4. Finished video: `python3 edit.py REEL`
 5. Checks: `python3 check.py REEL` (size, length, frozen or black pictures, loudness, flicker, and speech recognition against the script)
 
-Shared code: `kit.py` (scene, materials, shapes, camera), `flesh.py` (skin and cells), `props.py` (objects), `human.py` and `people.py` (people), `car.py` (car with an opening trunk), `follow.py` (the follow button at the end of a reel), `sound.py` (sound effects). `addline.py` adds the spoken follow line to a narration.
+Shared code: `kit.py` (scene, materials, shapes, camera), `flesh.py` (skin and cells), `wet.py` (realistic wet tissue, kidney, stones), `props.py` (objects), `human.py` and `people.py` (people), `car.py` (car with an opening trunk), `follow.py` (the follow button at the end of a reel), `sound.py` (sound effects). `addline.py` adds the spoken follow line to a narration.
 
 The first two reels have their own older scripts inside their folders. `pistol_shrimp/shrimp.py` reuses code from `goosebumps/scene.py`, so keep both.
 

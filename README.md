@@ -23,7 +23,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `door/` | Why revolving doors have a normal door beside them | Finished |
 | `dog/` | The dog that walks upright | Finished |
 | `kidney_stone/` | What happens when a kidney stone gets stuck | Finished |
-| `hernia/` | Why a hernia lump disappears when you lie down | Rendering |
+| `hernia/` | Why a hernia lump disappears when you lie down | Finished |
 
 ## Setup
 

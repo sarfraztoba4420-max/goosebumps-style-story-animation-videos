@@ -158,7 +158,7 @@ def A_():                                               # hook: a lump in the gr
         k=S(1.05,2.25,t);u=1-S(1.55,2.75,t);u=u*(1+.05*math.sin(TAU*1.2*t));T=Matrix.Rotation(-math.pi/2*k,4,'X')
         for nm,v,n,f,c,m in B:
             d=np.linalg.norm((v-GR)*[1,.6,1],axis=1);h=.64*np.exp(-(d/.44)**2.5)*u;P=v+n*h[:,None]*.35+V3(0,-1,-.12)*h[:,None]*.75;o=mesh(nm,P,f,m,None if c is None else mix(c,[.62,.17,.11],np.exp(-(d/.5)**2)*u*.45));o.matrix_world=T
-        bpy.data.objects['bed'].hide_render=k<.55;bpy.data.objects['bed'].location=(0,0,-1.55-3*(1-S(1.4,2.2,t)))
+        bpy.data.objects['bed'].hide_render=t<1.15;bpy.data.objects['bed'].location=(0,0,-1.55-11*(1-S(1.1,2.25,t)))
         g=np.array(T.to_3x3())@GR;q=S(-.3,3.9,t);look(g+lerp((-3.2,-5.6,1.3),(-4.2,-5.2,4.6),k)*lerp(.95,1.12,q),g+V3(.35,.0,.15),50,t,.005,roll=lerp(-.07,.04,q),focus=tuple(g),fstop=9.)
     return fr
 def holo(alarm=False):

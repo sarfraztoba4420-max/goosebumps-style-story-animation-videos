@@ -24,7 +24,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `dog/` | The dog that walks upright | Finished |
 | `kidney_stone/` | What happens when a kidney stone gets stuck | Finished |
 | `hernia/` | Why a hernia lump disappears when you lie down | Finished |
-| `sciatica/` | Why a back problem hurts in your leg | Rendering |
+| `sciatica/` | Why a back problem hurts in your leg | Finished |
 
 ## Setup
 

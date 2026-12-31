@@ -2,6 +2,8 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from stage import *
 from rail import Rail
+from functools import partial
+Rail=partial(Rail,keep=.5)                                                      # shorter swings in and out, so that no frame shows only the background
 T=23.08;CUT=[0,1.92,4.02,5.22,8.50,10.90,12.70,15.36,17.00,20.24,T]
 HK=.36;IN=2.54;TOP=4.0;RZ_=math.pi
 HIM=dict(sex='male',hair='short',haircol=(.10,.045,.015),shirt=(.55,.07,.05),pants=(.05,.08,.16),shoes=(.2,.12,.06),tone=(.74,.44,.31),eye=(.06,.17,.28),sleeve='long',fineeye=True)
@@ -41,7 +43,7 @@ def grip(x=38.5,z=7.5): return dict(at=(x,2.2,z+1.6),x=(-.55,-.8,-.25),z=(.05,.2
 START=((-9.5,-23.5,11.6),(3.4,8,11.0)),((-8.0,-20.5,11.4),(3.4,8,10.6)),dict(roll=-.05,lens=31)
 def wig(t): return HK*(.5+.5*math.sin(t*TAU/.52-math.pi/2))
 def A_(end=False):
-    shop();T_=Tape();wood('brd',(0,60),(-4.6,4.6),(0,TOP-.02),(.80,.52,.24),2);p=man();h=Hand('L',name='hnd',tone=HIM['tone'],arm=('lowerarm01','lowerarm02'));h.k=10
+    shop();T_=Tape();wood('brd',(HK+.01,60),(-4.6,4.6),(0,TOP-.02),(.80,.52,.24),2);p=man();h=Hand('L',name='hnd',tone=HIM['tone'],arm=('lowerarm01','lowerarm02'));h.k=10
     R=Rail([(21.66,21.76,((-10,-26,7),(-34,0,5)),((-10,-26,7),(-32,0,5)),dict(roll=0.,lens=36)),(22.10,T,*[START[0],START[0],START[2]]),(T,T+1.6,*START)]) if end else Rail([(0,1.62,*START),(1.92,1.98,((-8.6,-18.,12.0),(26,2,10)),((-8.6,-18.,12.0),(28,2,10)),dict(roll=0.,lens=36))])
     def fr(t):
         a=t-T if end else t;s=wig(a);T_.set(0,s);bench(p,a,13.,(-14,-2+2*math.sin(1.3*a)),{'R':grip()},y=35.,z=-139.,wide=.45,pain=.25,gaze=(-.12,-1,-.22));w=V3(s-HK-.75,-.35,TOP-1.0);tipto(h,w,(.55,.55,-.62),(-.62,.30,.72),scale=10,curl=((.20,.45,.30),(.30,.55,.4),.75,.8),thumb=(.75,.55));cuffon(h,'cufl',HIM['shirt'],7.);R(t,focus=(0,0,TOP),fstop=2.2)
@@ -78,11 +80,11 @@ def E_():                                               # so every shelf is too 
         P={'neck01':(X,8*S(9.9,10.2,t)),'head':[(X,8*S(9.9,10.2,t)),(Z,0)]};P,e=p.mood(P=P,wide=.3+.7*S(9.95,10.15,t),pain=.1+.8*S(9.95,10.2,t),grin=.3*(1-S(9.0,9.3,t)));P['jaw']=(X,11*S(10.0,10.2,t));q=S(9.95,10.25,t);posed(p,P,TR(51,-27,-128)@RZ(-.75)@Matrix.Scale(10,4),{sd:dict(at=(51+z_*lerp(10.,12.,q)-1,-35+4*z_,lerp(-38.,36.,q)),x=(-.1*z_,-.2,1),z=(z_*.8,.5,.1),pole=(z_,.4,-.6),curl=(.3,.32,.35,.4),spread=.4,thumb=(.2,.1)) for sd,z_ in(('L',1),('R',-1))},gaze=(-.25,-1,-.05),extra=e);R(t)
     return fr
 def F_():                                               # the slots, close
-    shop();T_=Tape(fine=True);wood('brd',(0,60),(-4.6,4.6),(0,TOP-.02),(.80,.52,.24),2);R=Rail([(10.86,10.90,((3,-14,10),(-30,0,4)),((3,-14,10),(-27,0,4)),dict(roll=0.,lens=40)),(11.24,12.40,((-6.2,-13,12.6),(1.0,0,3.3)),((-4.6,-10.8,11.5),(1.2,0,3.4)),dict(roll=-.06,lens=40)),(12.70,12.76,((-4.6,-10.8,11.5),(12,0,-4)),((-4.6,-10.8,11.5),(13,0,-5)),dict(roll=0.,lens=40))])
+    shop();T_=Tape(fine=True);wood('brd',(HK+.01,60),(-4.6,4.6),(0,TOP-.02),(.80,.52,.24),2);R=Rail([(10.86,10.90,((3,-14,10),(-30,0,4)),((3,-14,10),(-27,0,4)),dict(roll=0.,lens=40)),(11.24,12.40,((-6.2,-13,12.6),(1.0,0,3.3)),((-4.6,-10.8,11.5),(1.2,0,3.4)),dict(roll=-.06,lens=40)),(12.70,12.76,((-4.6,-10.8,11.5),(12,0,-4)),((-4.6,-10.8,11.5),(13,0,-5)),dict(roll=0.,lens=40))])
     def fr(t): T_.set(0,wig(t));R(t)
     return fr
 def G_():                                               # the holes are too long
-    shop();T_=Tape(fine=True);wood('brd',(0,60),(-4.6,4.6),(0,TOP-.02),(.80,.52,.24),2);R=Rail([(12.66,12.70,((2,-5,13),(-14,0,14)),((2,-5,13),(-11,0,13)),dict(roll=0.,lens=42)),(13.02,14.10,((2.0,-5.2,10.8),(1.55,0,4.2)),((1.6,-3.9,9.6),(1.5,0,4.3)),dict(roll=.06,lens=42)),(14.44,15.06,((-1.4,-3.6,8.2),(1.15,-.1,4.3)),((-1.0,-3.2,7.7),(1.2,-.1,4.3)),dict(roll=-.08,lens=42)),(15.36,15.42,((-1.0,-3.2,7.7),(12,0,2)),((-1.0,-3.2,7.7),(13,0,2)),dict(roll=0.,lens=42))]);ar=[tubes('ax%d'%i,[np.array([(0,0,0),(1,0,0)])],[np.full(2,.05)],glow('arg',(1.,.06,.03),2.6),8) for i in range(1)]
+    shop();T_=Tape(fine=True);wood('brd',(HK+.01,60),(-4.6,4.6),(0,TOP-.02),(.80,.52,.24),2);R=Rail([(12.66,12.70,((2,-5,13),(-14,0,14)),((2,-5,13),(-11,0,13)),dict(roll=0.,lens=42)),(13.02,14.10,((2.0,-5.2,10.8),(1.55,0,4.2)),((1.6,-3.9,9.6),(1.5,0,4.3)),dict(roll=.06,lens=42)),(14.44,15.06,((-1.4,-3.6,8.2),(1.15,-.1,4.3)),((-1.0,-3.2,7.7),(1.2,-.1,4.3)),dict(roll=-.08,lens=42)),(15.36,15.42,((-1.0,-3.2,7.7),(12,0,2)),((-1.0,-3.2,7.7),(13,0,2)),dict(roll=0.,lens=42))]);ar=[tubes('ax%d'%i,[np.array([(0,0,0),(1,0,0)])],[np.full(2,.05)],glow('arg',(1.,.06,.03),2.6),8) for i in range(1)]
     def fr(t): T_.set(0,HK*(.5+.5*math.sin((t-14.75)*TAU/.62)) if t>14.44 else 0.);show(False,*ar);R(t)
     return fr
 def H_():                                               # push: it slides in
@@ -91,7 +93,7 @@ def H_():                                               # push: it slides in
     return fr
 def I_():                                               # pull: it slides out
     shop();T_=Tape(fine=True);wood('brd',(0,60),(-4.6,4.6),(0,TOP-.02),(.80,.52,.24),2);z0=flag(-.03,.03,TOP+.75,'zl',(-1.35,1.35),1.7);z0.data.materials[0]=glow('zg',(.10,1.,.25),.85);g=flag(-HK,0,TOP-1.1,'th',(-1.12,-1.06),2.2);g.data.materials[0]=glow('thg',(1.,.70,.03),.9);R=Rail([(16.96,17.02,((-10,-12,9),(-26,0,4)),((-10,-12,9),(-23,0,4)),dict(roll=0.,lens=40)),(17.34,18.10,((-6.8,-11.2,8.6),(.9,0,3.4)),((-5.6,-9.6,8.),(.7,0,3.5)),dict(roll=-.06,lens=40)),(18.46,19.94,((-3.0,-7.4,5.4),(-.1,0,3.3)),((-2.0,-6.4,4.9),(-.1,0,3.4)),dict(roll=.05,lens=42)),(20.24,20.3,((-2.0,-6.4,4.9),(-3,0,20)),((-2.0,-6.4,4.9),(-3,0,22)),dict(roll=0.,lens=42))])
-    def fr(t): u=S(17.36,17.80,t);T_.set(0,HK*(1-u));k=S(17.78,17.9,t);show(k>.02,z0);z0.scale=(1,1,max(k,.01));q=S(18.7,18.9,t);show(q>.02,g);g.scale=(1,1,max(q*(1+.06*math.sin(9*t)),.01));R(t)
+    def fr(t): u=S(17.36,17.80,t);T_.set(-HK*(1-u),HK*(1-u));k=S(17.78,17.9,t);show(k>.02,z0);z0.scale=(1,1,max(k,.01));q=S(18.7,18.9,t);show(q>.02,g);g.scale=(1,1,max(q*(1+.06*math.sin(9*t)),.01));R(t)
     return fr
 def J_():                                               # zero is always zero
     shop();T_=Tape();wood('brd',(0,60),(-4.6,4.6),(0,TOP-.02),(.80,.52,.24),2);p=man();z0=flag(-.05,.05,TOP+.9,'zl',(-1.6,1.6),3.2);z0.data.materials[0]=glow('zg',(.10,1.,.25),.85);R=Rail([(20.20,20.24,((-12,-30,8),(-14,0,-20)),((-12,-30,8),(-14,0,-17)),dict(roll=0.,lens=37)),(20.56,21.36,((-8,-30,12),(5,8,12)),((-6,-25,12),(5,8,11.5)),dict(roll=.05,lens=32)),(21.66,21.70,((-6,-25,12),(40,14,12)),((-6,-25,12),(44,14,12)),dict(roll=0.,lens=32))])

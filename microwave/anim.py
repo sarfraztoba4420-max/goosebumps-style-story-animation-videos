@@ -2,6 +2,8 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from stage import *
 from rail import Rail
+from functools import partial
+Rail=partial(Rail,keep=.5)                                                      # shorter swings in and out, so that no frame shows only the background
 from pizza.parts import Pizza
 T=23.80;CUT=[0,2.78,4.66,7.84,9.58,12.02,13.92,15.86,17.66,20.96,22.40,T]
 LAM=12.2;SHE=dict(sex='female',hair='bob',haircol=(.018,.012,.012),shirt=(.92,.30,.42),pants=(.10,.13,.24),shoes=(.8,.8,.8),tone=(.50,.27,.16),eye=(.06,.03,.015),sleeve='long',fineeye=True)

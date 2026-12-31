@@ -7,7 +7,7 @@ HEAD=[(10.1,16.7,'ROOT CANAL','How dentists save a dying tooth'),(17.0,24.9,'INS
  (121.4,129.7,'STEP 1','Numb and isolate the tooth'),(129.95,136.8,'STEP 2','Open the tooth'),(137.05,151.7,'STEP 3','Remove the pulp, shape the canals'),(152.0,163.9,'STEP 4','Wash the canals'),(164.2,178.6,'STEP 5','Dry, fill and seal'),(178.9,188.4,'STEP 6','Filling and crown'),
  (188.8,199.8,'LIFE WITHOUT A PULP','Fed by the tissues around the root'),(200.2,208.2,'DOES IT HURT?','Little pain, then a few tender days'),(208.6,219.8,'DOES IT LAST?','For most teeth, yes'),(220.3,231.7,'WARNING','Go to the emergency room',RD)]
 LAB=[(19.8,23.9,'enamel','ENAMEL',(.14,.20)),(24.3,25.25,'dentin','DENTIN',(.14,.40)),
- (29.6,33.8,'pulp','PULP',(.86,.16)),(31.9,33.8,'nerve','NERVES',(.86,.42)),(32.6,33.8,'artery','BLOOD VESSELS',(.15,.42)),(38.0,40.1,['cm','cd'],'ROOT CANALS',(.50,.80)),
+ (29.6,33.8,'pulp','PULP',(.86,.16)),(31.9,33.8,'nerve','NERVES',(.15,.42)),(32.6,33.8,'artery','BLOOD VESSELS',(.15,.70)),(38.0,40.1,['cm','cd'],'ROOT CANALS',(.50,.80)),
  (42.4,45.6,['r1','r2'],'TWO ROOTS',(.80,.90)),(43.9,45.6,['c1','c2','c3'],'THREE CANALS',(.18,.55)),(48.2,51.6,'bact','BACTERIA',(.16,.30)),(50.6,51.6,'acid','ACID',(.84,.32)),
  (55.2,56.3,'cav','CAVITY',(.84,.22)),(59.5,61.2,'inf','INFLAMED PULP',(.22,.18)),(68.0,70.2,'wall','HARD DENTIN',(.13,.52)),
  (70.8,72.1,'press','PRESSURE RISES',(.50,.84),RD),(72.2,73.5,'sq','VESSELS SQUEEZED',(.20,.62)),(74.0,75.5,'ner','NERVE FIRES',(.80,.66),YE),

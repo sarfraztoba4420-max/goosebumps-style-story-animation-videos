@@ -3,7 +3,7 @@ import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__f
 from stage import *
 from rail import Rail
 from functools import partial
-Rail=partial(Rail,keep=.5)                                                      # shorter swings in and out, so that no frame shows only the background
+Rail=partial(Rail,keep=.3)                                                      # shorter swings in and out, so that no frame shows only the background
 T=23.08;CUT=[0,1.92,4.02,5.22,8.50,10.90,12.70,15.36,17.00,20.24,T]
 HK=.36;IN=2.54;TOP=4.0;RZ_=math.pi
 HIM=dict(sex='male',hair='short',haircol=(.10,.045,.015),shirt=(.55,.07,.05),pants=(.05,.08,.16),shoes=(.2,.12,.06),tone=(.74,.44,.31),eye=(.06,.17,.28),sleeve='long',fineeye=True)

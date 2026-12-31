@@ -2,6 +2,8 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from stage import *
 from rail import Rail
+from functools import partial
+Rail=partial(Rail,keep=.4)                                                      # shorter swings in and out, so that no frame shows only the background
 from mathutils.bvhtree import BVHTree
 T=21.45;CUT=[0,2.44,5.90,7.56,9.06,10.92,12.44,14.60,16.50,18.14,20.38,T]
 DV=nrm((0,40,20));V_=42.;WX=51.;STEP=48.6;TOE=27

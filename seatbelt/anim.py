@@ -2,6 +2,8 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from stage import *
 from rail import Rail
+from functools import partial
+Rail=partial(Rail,keep=.4)                                                      # shorter swings in and out, so that no frame shows only the background
 from mathutils.bvhtree import BVHTree
 T=23.08;CUT=[0,2.40,4.56,7.30,9.46,12.50,14.24,17.10,20.50,21.90,T]
 HE=dict(sex='male',hair='short',haircol=(.16,.07,.025),shirt=(.90,.36,.03),pants=(.07,.12,.28),shoes=(.8,.8,.8),tone=(.70,.40,.26),eye=(.10,.22,.30),sleeve='long',fineeye=True)

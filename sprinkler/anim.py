@@ -2,6 +2,8 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from stage import *
 from rail import Rail
+from functools import partial
+Rail=partial(Rail,keep=.4)                                                      # shorter swings in and out, so that no frame shows only the background
 T=24.33;CUT=[0,2.86,5.56,8.40,14.10,16.76,18.44,20.62,21.72,T];HIT=13.10
 HE=dict(sex='male',hair='short',haircol=(.02,.015,.012),shirt=(.90,.88,.82),pants=(.10,.11,.15),shoes=(.05,.03,.02),tone=(.36,.19,.11),eye=(.05,.025,.01),sleeve='long',fineeye=True)
 WAT=lambda:mat('wat',(.03,.36,.85),.08,coat=1.,emit=(.05,.42,1.),es=.30);LITE=lambda:mat('watl',(.55,.85,1.),.1,coat=1.,emit=(.45,.80,1.),es=.55);BR=lambda:mat('brs',(.88,.60,.22),.22,metal=.9,coat=.4)
@@ -108,7 +110,7 @@ def E_():                                               # in movies they all go 
 def F_():                                               # that is wrong
     s=Room(GRID);p=Person('him',**HE);r=np.random.default_rng(2);n=60;o=r.uniform(0,1,n);x=r.uniform(-20,20,n);y=r.uniform(-8,8,n);dr=Swarm('dr',n,LITE(),sub=1);R=Rail([(16.72,16.76,((-10,-150,-90),(-190,0,-80)),((-10,-150,-90),(-170,0,-80)),dict(roll=0.,lens=36)),(17.08,18.10,((-22,-112,-92),(2,0,-92)),((-14,-92,-92),(2,0,-90)),dict(roll=-.05,lens=36)),(18.44,18.48,((-14,-92,-92),(150,40,-90)),((-14,-92,-92),(170,40,-90)),dict(roll=0.,lens=36))])
     def fr(t):
-        a=.30*math.sin(9*t)*S(17.1,17.3,t);him(p,2,0,.05,{'neck01':(Z,24*math.sin(8.5*t)*S(17.2,17.4,t)),'spine05':(X,3)},{'R':dict(at=(-15+4*math.sin(17*t),-25,-96),x=(.15*math.sin(17*t),-.15,1),z=(0,1,.1),pole=(-1,.3,-.7),curl=(.02,.85,.9,.95),thumb=(.75,.7))},squint=.35,pain=.25,gaze=(-.05,-1,0));u=(o+t*1.4)%1;dr.set(np.stack([2+x,y-6,-62-150*u*u],1),np.c_[np.full(n,.5),np.full(n,.5),np.full(n,1.8)]*.9);R(t)
+        a=.30*math.sin(9*t)*S(17.1,17.3,t);him(p,2,0,.05,{'neck01':(Z,24*math.sin(8.5*t)*S(17.2,17.4,t)),'spine05':(X,3)},{'R':dict(at=(-19.5+3*math.sin(17*t),-22,-97),x=(.15*math.sin(17*t),-.15,1),z=(0,1,.1),pole=(-1,.3,-.7),curl=(.02,.85,.9,.95),thumb=(.75,.7))},squint=.35,pain=.25,gaze=(-.05,-1,0));u=(o+t*1.4)%1;dr.set(np.stack([2+x,y-6,-62-150*u*u],1),np.c_[np.full(n,.5),np.full(n,.5),np.full(n,1.8)]*.9);R(t)
     return fr
 def G_():                                               # only the one above the fire
     pos=[(0,0),(0,130),(0,260),(0,390)];s=Room(pos);f=Fire(H=58.);sp=Spray(520,'spg',1.8);r=np.random.default_rng(8);n=90;o=r.uniform(0,1,n);a=r.uniform(0,TAU,n);st=Swarm('stm',n,smoke('stmm',(.95,.96,1.),.5),sub=2);st.o.visible_shadow=False

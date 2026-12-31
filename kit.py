@@ -195,7 +195,7 @@ def run(shots,cuts,view='Khronos PBR Neutral',look_='None',exposure=0.,bounces=3
     """shots: {'A':build,...}, cuts: start time of each shot plus the end. build() makes the scene and returns frame(t)"""
     i=list(shots).index(SH);fr=range(math.ceil(cuts[i]*FPS-1e-6),math.ceil(cuts[i+1]*FPS-1e-6));fr=[f for f in fr if f in ONLY] if ONLY else list(fr)[W::NW];fr=[f for f in fr if not os.path.exists(f'{OUTD}/f{f:04d}.png')]
     if not fr:return
-    r=sc.render;c=sc.cycles;r.engine='CYCLES';c.samples=SP;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_prefilter='FAST';c.denoising_quality=os.environ.get('DQ','FAST');c.max_bounces=int(os.environ.get('MB',bounces));c.transparent_max_bounces=16;c.caustics_reflective=c.caustics_refractive=False;c.use_light_tree=False
+    r=sc.render;c=sc.cycles;r.engine='CYCLES';c.samples=SP;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_prefilter='FAST';c.denoising_quality=os.environ.get('DQ','FAST');c.max_bounces=int(os.environ.get('MB',bounces));c.transparent_max_bounces=16;c.caustics_reflective=c.caustics_refractive=False;c.use_light_tree=os.environ.get('LT','0')=='1'
     c.sample_clamp_indirect=4;c.sample_clamp_direct=0;r.use_persistent_data=True;r.threads_mode='FIXED';r.threads=int(os.environ.get('TH',1));r.resolution_x,r.resolution_y,r.resolution_percentage=1080,1920,SC;r.image_settings.color_mode='RGB';r.image_settings.compression=30
     sc.view_settings.view_transform=view;sc.view_settings.look=look_;sc.view_settings.exposure=exposure;t0=time.time();fn=shots[SH]()
     if sc.world is None:world()

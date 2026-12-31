@@ -47,6 +47,9 @@ Animals:
 6. How a bombardier beetle fires a boiling spray
 7. How a gecko walks on glass
 
+## Week of 22 January 2027: hidden features of everyday things
+The trunk handle did best on YouTube, so this week is all about things the viewer has touched: `gap/` (a stuck elevator), `pump/` (gas pump), `escalator/` (the brushes), `sprinkler/`, `seatbelt/`, `microwave/` (the holes in the door), `tape/` (the loose hook). All fact-checked. Shared helpers are in `stage.py`.
+
 ## Not checked yet
 - How a woodpecker survives its own pecking (made: `woodpecker/`)
 - What happens to a coin falling into a black hole

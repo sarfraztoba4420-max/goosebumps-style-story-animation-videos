@@ -133,7 +133,7 @@ def G_():                                               # worn away: bone on bon
         w=S(13.5,14.5,t);show(w<.5,c);show(w>=.5,cw);a=.10+.45*(.5-.5*math.cos(2*math.pi*(t-13.2)/1.1));M=flex(-a,ti,fi,tc);dz=.42*w
         for o in(ti,fi,tc):o.matrix_world=Matrix.Translation((0,0,dz))@M
         tc.scale=(1,1,max(1-w,.02)) if 0 else tc.scale;show(w<.5,tc);b=S(14.5,15.,t)*(.6+.4*math.sin(2*math.pi*(t-14.5)/.55));put(hot,(-2.2,-2.7,.75),(0,0,0),(1.9*b+1e-4,1.5*b+1e-4,1.0*b+1e-4));put(h2,(2.2,-2.7,.75),(0,0,0),(1.9*b+1e-4,1.5*b+1e-4,1.0*b+1e-4))
-        q=(t*1.1+ph)%1.;D.set(np.c_[np.where(v[:,0]>0,2.2,-2.2)+v[:,0]*.8,-2.0-1.1*q,.1+(.5*v[:,2]+.3)*q-1.5*q*q],.06*np.sin(np.pi*q)*S(14.4,14.9,t)+1e-4);pin('bb',(-2.2,-2.3,.1));move('G',t,(-13,-22,2.5),(-7,-20,.6),(0,-.3,.9),(-.3,-.3,.5))
+        q=(t*1.1+ph)%1.;D.set(np.c_[np.where(v[:,0]>0,2.2,-2.2)+v[:,0]*.8,-2.0-1.1*q,.1+(.5*v[:,2]+.3)*q-1.5*q*q],.06*np.sin(np.pi*q)*S(14.4,14.9,t)+1e-4);pin('bb',(-2.2,-2.6,.62));move('G',t,(-13,-22,2.5),(-7,-20,.6),(0,-.3,.9),(-.3,-.3,.5))
     return fr
 def H_():                                               # cut away the damaged surfaces
     dark();lamps(1.05,(0,0,2));f=thigh(cut=True);P=[]
@@ -218,10 +218,10 @@ def Q_():                                               # eight in ten after 25 
     for k in K:k.hide_render=True
     def fr(t):
         for i,(e,o) in enumerate(G):
-            a=spring(44.0+.07*i,t,1.2,9);bad=i in(7,9);d=S(45.9,46.5,t) if bad else 0.;x=-7.2+14.4*(i%2);z=23-11.5*(i//2);put(e,(x,0,z-1.2*d),(.05,.35*d,-.55+.10*math.sin(1.2*t+i)),max(a,1e-3)*1.12)
+            a=spring(44.0+.07*i,t,1.2,9);bad=i in(7,9);d=S(45.9,46.5,t) if bad else 0.;x=-7.2+14.4*(i%2);z=21.5-9.4*(i//2);put(e,(x,0,z-1.2*d),(.05,.35*d,-.55+.10*math.sin(1.2*t+i)),max(a,1e-3)*1.08)
             for q in o:
                 if bad and d>.5 and q.data.materials[0].name!='dead':q.data.materials.clear();q.data.materials.append(g)
-        move('Q',t,(-10,-88,8),(4,-84,2),(0,0,0),(0,0,0))
+        move('Q',t,(-11,-104,8),(4,-100,2),(0,0,0),(0,0,0))
     return fr
 SH_={k:globals()[k+'_'] for k in NM}
 if __name__=='__main__':run(SH_,CUT,view='AgX',look_='AgX - Medium High Contrast',exposure=.25,bounces=4)

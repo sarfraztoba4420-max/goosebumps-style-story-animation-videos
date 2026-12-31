@@ -42,7 +42,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `escalator/` | What escalator brushes are really for | Rendering |
 | `sprinkler/` | The fire sprinkler lie in every movie | Rendering |
 | `seatbelt/` | How a seat belt knows when to lock | Rendering |
-| `microwave/` | Why microwave doors have tiny holes | Rendering |
+| `microwave/` | Why microwave doors have tiny holes | Finished |
 | `tape/` | Why a tape measure hook is loose | Finished |
 
 ## Setup

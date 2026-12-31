@@ -29,9 +29,10 @@ def capimg(w,z=1.):
     for x,a in P: d.text((x,h/2),a.replace('*',''),font=F,fill=(255,216,54) if '*' in a else 'white',stroke_width=5,stroke_fill=(12,12,14),anchor='lm')
     return im
 POPS=(.80,1.07,1.03);LY=[[capimg(c[2],z) for z in(*POPS,1.)] for c in CAP]
-def tagimg(txt,size=150,col=(255,214,60),y=300,z=1.):
-    F=ImageFont.truetype(FN,round(size*z));im=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(im);sh=Image.new('L',(W,H),0);ImageDraw.Draw(sh).multiline_text((W/2+4,y+7),txt,font=F,fill=255,stroke_width=9,anchor='mm',align='center')
-    im.putalpha(sh.filter(ImageFilter.GaussianBlur(8)).point(lambda v:int(v*.65)));d.multiline_text((W/2,y),txt,font=F,fill=col,stroke_width=7,stroke_fill=(20,15,5),anchor='mm',align='center');return im
+def tagimg(txt,size=150,col=(255,214,60),y=300,z=1.,x=None):
+    x=W/2 if x is None else x
+    F=ImageFont.truetype(FN,round(size*z));im=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(im);sh=Image.new('L',(W,H),0);ImageDraw.Draw(sh).multiline_text((x+4,y+7),txt,font=F,fill=255,stroke_width=9,anchor='mm',align='center')
+    im.putalpha(sh.filter(ImageFilter.GaussianBlur(8)).point(lambda v:int(v*.65)));d.multiline_text((x,y),txt,font=F,fill=col,stroke_width=7,stroke_fill=(20,15,5),anchor='mm',align='center');return im
 # ---- the quick follow chip: CHIP=(start, press, end[, y]) pops up over the story, turns green, leaves ----
 def chip(t):
     a,p,b,*r=X['CHIP'];y=r[0] if r else 1240

@@ -38,7 +38,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `concrete/` | Why they cut brand new concrete | Finished |
 | `swallow/` | Why you don't choke when you swallow | Finished |
 | `gap/` | Why you never climb out of a stuck elevator | Rendering |
-| `pump/` | How a gas pump knows when to stop | Rendering |
+| `pump/` | How a gas pump knows when to stop | Finished |
 | `escalator/` | What escalator brushes are really for | Rendering |
 | `sprinkler/` | The fire sprinkler lie in every movie | Rendering |
 | `seatbelt/` | How a seat belt knows when to lock | Rendering |

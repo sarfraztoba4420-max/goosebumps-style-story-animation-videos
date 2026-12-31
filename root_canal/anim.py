@@ -194,7 +194,7 @@ def W_():                                               # step 1: numb it, put t
     cl=tubes('clamp',[np.c_[5.45*np.cos(a),5.2*np.sin(a),np.full(90,3.1)] for a in(np.linspace(.62,math.pi-.62,90),np.linspace(math.pi+.62,TAU-.62,90))]+[np.c_[4.43+3.2*np.sin(np.linspace(0,math.pi,60)),np.linspace(-3.02,3.02,60),3.1+6.*np.sin(np.linspace(0,math.pi,60))**.8]],[.38,.38,.34],st,14)
     def fr(t):
         k=S(121.5,122.7,t);u=S(123.6,124.5,t);p=V3(-1.5,-6.7,-1.2)+ax*(16*(1-k)+34*u);sy.matrix_world=Matrix.Translation(tuple(p))@q;show(u<.99,*A);w=S(122.7,124.0,t);put(nb,(-1.0,-4.2,-1.6),(0,0,0),(5.5*w,3.4*w,4.2*w) if w>0 else 1e-4);setalpha(nb.data.materials[0],.75*(1-S(126.,127.5,t)))
-        d=S(124.6,126.1,t);o=S(125.9,126.7,t);D(d,o).hide_render=t<124.6;c=S(126.7,127.4,t);cl.hide_render=c<=0;cl.matrix_world=Matrix.Translation((0,0,14*(1-c)));pin('numb',(-2,-6.4,-1.6));pin('dam',(-9,-9,1.0));q2=S(124,129.5,t);look(lerp((-20,-38,20),(-10,-38,32),q2),lerp((-1,-1,2.5),(0,0,2.6),q2),50,t,.003)
+        d=S(124.6,126.1,t);o=S(125.9,126.7,t);dm=D(d,o);dm.hide_render=t<124.6;dm.location.z=30*(1-S(124.6,125.8,t));c=S(126.7,127.4,t);cl.hide_render=c<=0;cl.matrix_world=Matrix.Translation((0,0,14*(1-c)));pin('numb',(-2,-6.4,-1.6));pin('dam',(-9,-9,1.0));q2=S(124,129.5,t);look(lerp((-20,-38,20),(-10,-38,32),q2),lerp((-1,-1,2.5),(0,0,2.6),q2),50,t,.003)
     return fr
 CR0=dict(decay=1.,open=1.)
 def X__():                                              # step 2: open the tooth

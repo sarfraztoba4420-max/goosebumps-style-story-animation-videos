@@ -43,7 +43,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `sprinkler/` | The fire sprinkler lie in every movie | Rendering |
 | `seatbelt/` | How a seat belt knows when to lock | Rendering |
 | `microwave/` | Why microwave doors have tiny holes | Rendering |
-| `tape/` | Why a tape measure hook is loose | Rendering |
+| `tape/` | Why a tape measure hook is loose | Finished |
 
 ## Setup
 

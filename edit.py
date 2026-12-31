@@ -1,7 +1,7 @@
 """Finish a reel: colour, cuts, captions and sound -> REEL/REEL_v1.mp4
 usage: python3 edit.py REEL            whole video (needs REEL/render/f####.png)
        python3 edit.py REEL f,f,f OUT  only some finished frames, as pictures in OUT
-REEL/cues.py holds CUT (shot times + end), CAPS (caption chunks split by |, *word* = yellow), TAGS, SFX, CHIP (the follow button that pops up in the middle of the story)
+REEL/cues.py holds CUT (shot times + end), CAPS (caption chunks split by |, *word* = yellow), TAGS, SFX, CAPY (other caption heights: start, end, y), CHIP (the follow button that pops up in the middle of the story)
 BLUR (0..1: camera motion blur, needs rail.py), ZOOMCUTS (only these cuts get the zoom push), SEAM (the last frame already flows into the first)
 and LOOP (extra frames at the end that push back into the opening picture and land on frame 0, so the video repeats without a visible jump)."""
 import sys,os,json,math,subprocess,numpy as np
@@ -86,7 +86,7 @@ def frame(f):
         c=chip(t)
         if c:I.paste(c[0],c[1],c[0])
     for (a,b,w),l in zip(CAP,LY):
-        if a<=t<b: k=min(int((t-a)*FPS+1e-6),3);I.paste(l[k],(0,YCAP-l[k].height//2),l[k])
+        if a<=t<b: k=min(int((t-a)*FPS+1e-6),3);yc=next((y for p,q,y in X.get('CAPY',[]) if p<=t<q),YCAP);I.paste(l[k],(0,yc-l[k].height//2),l[k])
     return I.tobytes()
 if __name__=='__main__':
     if len(sys.argv)>3:

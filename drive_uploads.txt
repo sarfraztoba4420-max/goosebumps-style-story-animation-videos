@@ -75,3 +75,5 @@ tape/tape_v1.mp4
 tape/tape_post_text.txt
 microwave/microwave_v1.mp4
 microwave/microwave_post_text.txt
+sprinkler/sprinkler_v1.mp4
+sprinkler/sprinkler_post_text.txt

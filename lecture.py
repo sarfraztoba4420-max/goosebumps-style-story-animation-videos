@@ -20,6 +20,7 @@ class Pen:
     def text(s,xy,txt,size,col=(255,255,255),anchor='lm',a=1.,w='ExtraBold'):
         F=FT(size,w);s.on=True;s.e.text((xy[0]/2+1,xy[1]/2+2),txt,font=FT(size/2,w),fill=int(230*a),anchor=anchor,stroke_width=3);s.d.text(xy,txt,font=F,fill=(*col,int(255*a)),anchor=anchor);return F.getlength(txt)
     def line(s,p,q,a=1.,w=3): s.on=True;s.e.line([p[0]/2+1,p[1]/2+1,q[0]/2+1,q[1]/2+1],fill=int(170*a),width=4);s.big(lambda d,k:d.line([p[0]*k,p[1]*k,q[0]*k,q[1]*k],fill=(255,255,255,int(255*a)),width=w*k),p,q)
+    def box(s,x0,y0,x1,y1,a=1.): s.on=True;s.big(lambda d,k:d.rounded_rectangle([x0*k,y0*k,x1*k,y1*k],radius=12*k,fill=(9,14,24,int(205*a))),(x0,y0),(x1,y1))
     def dot(s,p,r,a=1.,col=(255,255,255)): s.on=True;s.e.ellipse([p[0]/2-r/2-1,p[1]/2-r/2-1,p[0]/2+r/2+2,p[1]/2+r/2+2],fill=int(200*a));s.big(lambda d,k:d.ellipse([(p[0]-r)*k,(p[1]-r)*k,(p[0]+r)*k,(p[1]+r)*k],fill=(*col,int(255*a))),(p[0]-r,p[1]-r),(p[0]+r,p[1]+r))
     def big(s,f,p,q,k=3):                                  # smooth edges: draw three times larger in a small window
         x0,y0=int(max(min(p[0],q[0])-8,0)),int(max(min(p[1],q[1])-8,0));x1,y1=int(min(max(p[0],q[0])+8,W)),int(min(max(p[1],q[1])+8,H))
@@ -28,6 +29,7 @@ class Pen:
         class Sh:
             def line(_,c,**q):o[0]([v-(x0 if i%2==0 else y0)*k for i,v in enumerate(c)],**q)
             def ellipse(_,c,**q):o[1]([v-(x0 if i%2==0 else y0)*k for i,v in enumerate(c)],**q)
+            def rounded_rectangle(_,c,**q):d.rounded_rectangle([v-(x0 if i%2==0 else y0)*k for i,v in enumerate(c)],**q)
         f(Sh(),k);s.im.alpha_composite(t.resize((x1-x0,y1-y0),Image.LANCZOS),(x0,y0))
     def put(s,I):
         if not s.on:return I
@@ -44,11 +46,12 @@ def overlay(I,f):
             pn=[pn] if isinstance(pn,str) else pn;al=1-ez(b-.25,b,t);x*=W;y*=H;L=txt.split('\n');sz=46;tw=max(FT(sz).getlength(l) for l in L);left=x<np.mean([pins[p][0]*W for p in pn if p in pins] or [W/2]);g=ez(a,a+.32,t)
             for p in pn:
                 if p not in pins:continue
-                px,py=pins[p][0]*W,pins[p][1]*H;ex=x+(tw/2+18)*(1 if left else -1)
+                px,py=pins[p][0]*W,pins[p][1]*H;ex=x+(tw/2+(20 if len(q)>5 else 18))*(1 if left else -1)
                 if abs(px-x)<tw/2+30: ex=x;ey=y+(sz*.62*len(L)+6)*(1 if py>y else -1)
                 else: ey=y
                 P.line((px,py),(px+(ex-px)*g,py+(ey-py)*g),al);P.dot((px,py),8*min(1,ez(a-.05,a+.12,t)+.2),al)
             ta=ez(a+.18,a+.42,t)*al
+            if len(q)>5:P.box(x-tw/2-20,y-sz*.58*len(L)-9,x+tw/2+20,y+sz*.58*len(L)+9,ta)      # coloured words get a dark box, readable on pale bone
             for i,l in enumerate(L):P.text((x,y+(i-(len(L)-1)/2)*sz*1.16),l,sz,col,'mm',ta)
     for q in X.get('BIG',[]):
         a,b,txt,(x,y),sz=q[:5];col=q[5] if len(q)>5 else (255,255,255)
@@ -56,7 +59,7 @@ def overlay(I,f):
             al=ez(a,a+.22,t)*(1-ez(b-.25,b,t));z=sz*(1.10-.10*ez(a,a+.28,t));s=txt(t) if callable(txt) else txt
             for i,l in enumerate(s.split('\n')):P.text((x*W,y*H+i*sz*1.15),l,z,col,'mm',al)
     for a,b,txt in X.get('NOTE',[]):
-        if a<=t<b:P.text((W-60,H-48),txt,26,(214,224,236),'rm',ez(a,a+.4,t)*(1-ez(b-.3,b,t)),'Medium')
+        if a<=t<b:al=ez(a,a+.4,t)*(1-ez(b-.3,b,t));P.box(W-76-FT(28,'Medium').getlength(txt),H-74,W-44,H-26,al);P.text((W-60,H-50),txt,28,(232,238,246),'rm',al,'Medium')
     return P.put(I)
 HG=Image.fromarray((255*.80*np.clip((yy-.42)/.45,0,1)**1.2*np.clip((.55-xx)/1.1,0,1)**.8).astype(np.uint8));FAD=5
 def frame(f):

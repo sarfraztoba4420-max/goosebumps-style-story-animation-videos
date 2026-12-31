@@ -28,12 +28,34 @@ def heart(): q=q_(.5);a=np.sin(2*np.pi*52*q)*np.exp(-q*18);o=a.copy();k=int(.17*
 def boom(d=1.2,f=48): q=q_(d);return np.sin(2*np.pi*(f*q+30*(1-np.exp(-q*14))/14*2))*np.exp(-q*4)+low(noise(len(q)),500)*np.exp(-q*9)*1.2
 def scrape(d=.6): q=q_(d);u=q/d;return band(noise(len(q)),1800,6000)*np.sin(np.pi*u)*(.6+.4*np.sin(2*np.pi*31*q))*.7
 FX={k:v for k,v in globals().items() if callable(v) and k not in('q_','band','low','noise','butter','sosfilt')}
-def build(voice,out,dur,cues,cuts,pad=.010):
+def pluck(f,d=.5): q=q_(d);return (np.sin(2*np.pi*f*q)+.35*np.sin(4*np.pi*f*q)*np.exp(-q*9)+.18*np.sin(2*np.pi*3.98*f*q)*np.exp(-q*26))*np.exp(-q*7)*np.clip(q*400,0,1)
+def music(dur,parts,bpm=100):
+    """own score in D minor. parts: (start time, level) with level 0 = held breath, 1 = dark pulse, 2 = pulse and plucks, 3 = full beat, 4 = warm (major) ending"""
+    D=int(dur*SR)+SR*3;o=np.zeros(D);b=60/bpm;lev=lambda t:[k for a,k in parts if a<=t+1e-6][-1];CH=[(146.8,174.6,220.,329.6),(116.5,174.6,233.1,293.7),(174.6,220.,261.6,349.2),(130.8,196.,261.6,329.6)];ARP=(0,2,1,3,2,1,3,2)
+    def add(t,x,k): i=int(t*SR);n=min(len(x),D-i);o[i:i+n]+=x[:n]*k if n>0 else 0
+    n8=int(dur/(b/2))+1;hat=noise(int(.05*SR));hat=(hat-low(hat,7000))*np.exp(-q_(.05)*90);kick=lambda:thump(52,.30)
+    for i in range(n8):
+        t=i*b/2;k=lev(t);c=CH[(i//16)%4]
+        if k>=1 and i%8 in(0,3): x=q_(.55);add(t,np.sin(2*np.pi*c[0]/2*x)*np.exp(-x*4)*np.clip(x*150,0,1)+.3*np.sin(2*np.pi*c[0]*x)*np.exp(-x*7),.34)
+        if k>=2: add(t,pluck(c[ARP[i%8]]*2),.085 if i%2 else .12)
+        if k>=3:
+            if i%4==0:add(t,kick(),.42)
+            if i%2:add(t,hat,.05)
+        elif k==1 and i%8==0:add(t,kick(),.30)
+    for j in range(int(dur/(8*b))+1):                                                                          # one soft chord every two bars
+        q=q_(8*b+1.2);e=np.clip(q/1.2,0,1)*np.clip((q[-1]-q)/1.2,0,1);x=sum(np.sin(2*np.pi*f*m*q+a) for a,f in enumerate(CH[j%4]) for m in(1,1.004,.5));add(j*8*b,x*e,.012)
+    for a,k in parts:
+        if k==0 or a==0:continue
+        x=rise(1.2,90,300);add(max(a-1.2,0),x,.10)
+    return low(o[:int(dur*SR)],9000)
+def build(voice,out,dur,cues,cuts,pad=.010,parts=None,talk=True,wh=.50):
     """cues: (name, time, loudness, {options}); a soft whoosh is added on every cut"""
     D=int(dur*SR);v=np.zeros(D);a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',voice,'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32);n=min(D,len(a));v[:n]=a[:n];v*=.89/np.abs(v).max();fx=np.zeros(D);tt=np.arange(D)/SR
-    for c in [('whoosh',c-.24,.50) for c in cuts]+list(cues):
+    for c in [('whoosh',c-.24,wh) for c in cuts]+list(cues):
         s=FX[c[0]](**(c[3] if len(c)>3 else {}));i=max(int(c[1]*SR),0);n=min(len(s),D-i)
         if n>0:fx[i:i+n]+=s[:n]*c[2]
     env=np.sqrt(np.maximum(low(v*v,6),0));duck=1-.45*np.clip(env/.12,0,1)                                      # effects step back while Michael talks
-    bed=sum(np.sin(2*np.pi*f*tt+p)*(.6+.4*np.sin(2*np.pi*.11*tt+p)) for f,p in((110,0),(164.8,1),(220,2),(277.2,3)))*pad;x=v+fx*.62*duck+bed*np.clip(tt/.3,0,1)*np.clip((dur-tt)/.3,0,1);x=np.tanh(x*1.05)*.93
+    bed=sum(np.sin(2*np.pi*f*tt+p)*(.6+.4*np.sin(2*np.pi*.11*tt+p)) for f,p in((110,0),(164.8,1),(220,2),(277.2,3)))*pad;x=(v if talk else 0)+fx*(.62*duck if talk else .85)+bed*np.clip(tt/.3,0,1)*np.clip((dur-tt)/.3,0,1)
+    if parts: x=x+music(dur,parts)*(.55*(1-.35*np.clip(env/.12,0,1)) if talk else 1.25)*np.clip((dur-tt)/.5,0,1)
+    x=np.tanh(x*1.05)*.93
     with wave.open(out,'wb') as o:o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes((x*32767).astype(np.int16).tobytes())

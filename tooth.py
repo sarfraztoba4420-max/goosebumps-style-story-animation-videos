@@ -71,7 +71,7 @@ class Sec:
     def access(s,q):
         """distance to the drilled opening, q = depth 0..1; it takes the decay with it"""
         X,Z=s.X,s.Z;zb=8.2-(8.2-.2)*q;w=1.95+.10*(Z-1);c=smax(np.abs(X-.25)-w,zb-Z,.35);return np.minimum(c,np.where(q>.55,s.lesion(1.,.12)-.62,9.)+max(0,(.75-q))*2.) if q>0 else X*0+9
-    def set(s,decay=0.,red=0.,dead=0.,pus=0.,open=0.,wide=0.,clean_m=9.,clean_d=9.,gone=0.,gp_m=-99.,gp_d=-99.,fill=0.,bleach=-99.,t=0.,beat=0.,infl=0.,hl=None,hlk=0.,film=0.):
+    def set(s,decay=0.,red=0.,dead=0.,pus=0.,open=0.,wide=0.,clean_m=9.,clean_d=9.,gone=0.,gp_m=-99.,gp_d=-99.,fill=0.,bleach=-99.,t=0.,beat=0.,infl=0.,hl=None,hlk=0.,film=0.,pus_m=1.):
         X,Z=s.X,s.Z;C=s.C0.copy();H=s.H.copy();me=~s.far;pd=pulp2(s.Xl,Z,0.) if wide<=0 else np.where(me,pulp2(X,Z,wide),s.pd);inp=sm(.03,-.03,pd)*(s.a<=0)
         # decay: brown rot with a hole
         if decay>0:
@@ -92,7 +92,8 @@ class Sec:
         if bleach>-20: f=np.maximum(inp,(sm(.03,-.03,s.access(open)) if open>0 else 0)*(Z>-.2))*(1-pres)*me*(s.a<=0)*sm(.05,-.05,Z-bleach-.05*np.sin(X*4+6*t));C=mix(C,V3(.42,.78,.86)*(.75+.5*s.nz1)[...,None],f*.75);H=H*(1-f*.75)
         # infection at the root tips
         if pus>0:
-            for (cx,cz),sz in(((CM(AM),AM-.5),.78),((CD(AD),AD-.6),1.)):
+            for (cx,cz),sz in(((CM(AM),AM-.5),.78*pus_m),((CD(AD),AD-.6),1.)):
+                if sz<=0:continue
                 D=np.hypot(X-cx,(Z-cz)*1.05)-2.75*sz*pus-.9*(s.nz1-.47)*pus;k=sm(.10,-.10,D)*(s.a>0);C=mix(C,mix(np.broadcast_to(V3(.70,.60,.16),C.shape),[.90,.82,.42],np.clip((s.nz2-.3)*2,0,1)),k);H=H*(1-k)-k*(.25+.25*np.sqrt(np.clip(-D,0,2)));rr=np.exp(-((D-.22)/.30)**2)*(s.a>0)*min(1,pus*3);C=mix(C,[.72,.02,.02],rr*(.75+.25*beat))
         if red>0 and pus<=0: rr=np.exp(-(np.clip(s.o,0,None)/.5)**2)*(s.o>0)*sm(-9,-13,Z);C=mix(C,[.80,.05,.04],rr*red*.5)
         if hl is not None and hlk>0:                                                  # teach one layer: the rest steps back

@@ -2,6 +2,7 @@
 render/
 frames/
 mix.wav
+mix_music.wav
 goosebumps_v1.mp4
 # voice model files (about 350 MB)
 models/

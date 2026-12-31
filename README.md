@@ -25,7 +25,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `kidney_stone/` | What happens when a kidney stone gets stuck | Finished |
 | `hernia/` | Why a hernia lump disappears when you lie down | Finished |
 | `sciatica/` | Why a back problem hurts in your leg | Finished |
-| `root_canal/` | Lecture (landscape, 4 minutes): how a root canal saves a tooth | Rendering |
+| `root_canal/` | Lecture (landscape, 4 minutes): how a root canal saves a tooth | Finished |
 
 ## Setup
 

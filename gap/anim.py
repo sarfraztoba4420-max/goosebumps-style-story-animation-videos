@@ -44,19 +44,21 @@ class Set:
         s.car.location=(0,0,F0+dz);s.dr[0].location[0]=-2.715-5.3*op;s.dr[1].location[0]=2.715+5.3*op;s.rl.data.energy=1+700*red;show(red>.02,*s.rg)
         for o in s.rg:o.scale=(1,1,1)
         tint(s.am,es=.25+5*al)
-    def cam(s): x=CAM.matrix_world.translation[0];w=x>-8.6;show(w,*s.wide);show(w,s.side)
+    def cam(s): x=CAM.matrix_world.translation[0];w=x>-7.72;show(w,*s.wide);show(w,s.side)
 def FC(p): return p.bone('head',True)
 START=((-49,-13,17),(0,3.2,16.5)),((-41,-12,17.5),(0,3.6,17.2)),dict(roll=.04,lens=34)
 def A_():
     s=Set();g=Person('guy',**GUY);h=Hand('R',name='hnd',tone=GUY['tone'],sleeve=GUY['shirt'],arm=('lowerarm01','lowerarm02'));cuff=tubes('cuf',[np.zeros((12,3))+np.linspace(0,1,12)[:,None]],[np.full(12,.5)],mat('cufm',GUY['shirt'],.75),24);X_=[bx('x%d'%i,(-3.4,3.4),(-.3,.3),(-.55,.55),glow('xr',(1.,.06,.04),2.4),.1) for i in(0,1)]
+    def shake(t):                                                                  # small jolts, and two detours: out through the gap (not the floor) and into the car (not the wall)
+        q=bump(t,(.36,1.),(12.44,1.6),(12.9,1.));a=S(7.22,7.32,t)*(1-S(7.40,7.60,t));b=S(16.92,17.02,t)*(1-S(17.10,17.22,t));return (-1.2*a,.10*q+4.*a+4.*b,.16*q+15.*a,.006*q)
     R=Rail([(0,.80,*START),(1.22,2.62,((7,-35,9),(0,0,12.5)),((3,-28,10),(0,0,13)),dict(roll=-.05,lens=34)),(3.02,3.66,((-3.6,-15.5,17),(0,1.5,16.6)),((-1.8,-12.2,16.8),(0,1.5,16.6)),dict(roll=.05,lens=36)),(4.02,5.16,((5.5,-19,3.2),(0,0,6.2)),((2.2,-12.5,3.4),(0,2,5.0)),dict(roll=-.05,lens=34)),(5.62,7.22,((-.8,2.6,6.4),(0,11.5,-90)),((.6,4.6,-13),(0,11.5,-130)),dict(roll=.0,roll2=.16,lens=28)),(7.66,8.34,((7.5,-30,19),(0,0,14)),((5,-26,17.5),(0,0,14)),dict(roll=-.05,lens=34)),(8.74,10.72,((-44,-13,16),(0,0,11.0)),((-34,-9,9.5),(0,.6,9.2)),dict(roll=.05,lens=36)),(11.06,11.86,((-5.5,12.4,-2.5),(0,-.4,6.6)),((-3.4,11.4,.6),(0,-.2,6.8)),dict(roll=-.07,lens=28)),(12.18,13.96,((-4.6,11.6,17.6),(.2,5.2,13.6)),((-3.0,10.8,16.4),(.2,5.4,14.0)),dict(roll=.07,lens=27)),
-        (14.34,15.96,((-31,-5,25),(0,5.2,24.4)),((-25,-6,25.5),(0,5.2,25)),dict(roll=-.04,lens=36)),(16.26,16.92,((-24,-5,24),(0,8.2,23.5)),((-21,-4,24),(0,8.4,24.0)),dict(roll=.04,lens=34)),(17.22,18.00,((-4.4,-.5,24.6),(7.2,3.6,22.6)),((-2.0,.4,23.8),(7.3,3.5,22.2)),dict(roll=-.05,lens=34)),(18.34,19.22,((-25,-3,20.5),(0,8.4,17.0)),((-20,-1.5,19.5),(0,8.8,17.0)),dict(roll=.05,lens=34)),(19.58,20.92,((-6.5,-27,6.5),(0,0,10.6)),((-3.0,-21,7.5),(0,0,10.6)),dict(roll=-.05,lens=34)),(T,T+.80,*START)],
-        lambda t:(lambda q:(.0,.10*q,.16*q,.006*q))(bump(t,(.36,1.),(12.44,1.6),(12.9,1.)))) 
+        (14.34,15.96,((-31,-5,25),(0,5.2,24.4)),((-25,-6,25.5),(0,5.2,25)),dict(roll=-.04,lens=36)),(16.26,16.92,((-24,-5,24),(0,8.2,23.5)),((-21,-4,24),(0,8.4,24.0)),dict(roll=.04,lens=34)),(17.22,18.00,((-4.4,1.5,24.6),(7.2,3.7,22.6)),((-2.0,1.6,23.8),(7.3,3.6,22.2)),dict(roll=-.05,lens=34)),(18.34,19.22,((-25,-3,20.5),(0,8.4,17.0)),((-20,-1.5,19.5),(0,8.8,17.0)),dict(roll=.05,lens=34)),(19.58,20.92,((-6.5,-27,6.5),(0,0,10.6)),((-3.0,-21,7.5),(0,0,10.6)),dict(roll=-.05,lens=34)),(T,T+.80,*START)],
+        shake) 
     def stand(t,y,rz,look_,hands,z=0.,**m):
         P={'neck01':[(X,look_[1]*.4),(Z,look_[0]*.4)],'head':[(X,look_[1]*.6),(Z,look_[0]*.6)],'spine05':(X,2+.8*math.sin(2.3*t))};P,e=g.mood(P=P,**m);g.act(P,(0,y,F0+z),rz,hands,gaze=(0,-1,-.05),extra=e);return rigid(g)
-    def crouch(t):                                                                 # kneels at the edge and looks out and down
+    def crouch(t,d=0.):                                                                 # kneels at the edge and looks out and down
         P=legs((65,57),(88,80),8,-35);P.update({'spine05':(X,6),'neck01':(X,-20),'head':[(X,-20+6*S(3.8,4.3,t)),(Z,9*math.sin(1.9*t))]});P,e=g.mood(P=P,wide=.9,pain=.45)
-        H={sd:dict(at=(q*2.7,.95,F0+.42),x=(q*.15,-1,-.10),z=(0,-.1,1),pole=(q,.8,.2),curl=(.12,.12,.14,.18),spread=.3,thumb=(.1,.1)) for sd,q in(('L',1),('R',-1))};return posed(g,P,TR(0,13.6,0)@RX(1.15),H,F0,gaze=(.25*math.sin(1.5*t),-1,-.15),extra=e)
+        H={sd:dict(at=(q*2.7,.95+d,F0+.42),x=(q*.15,-1,-.10),z=(0,-.1,1),pole=(q,.8,.2),curl=(.12,.12,.14,.18),spread=.3,thumb=(.1,.1)) for sd,q in(('L',1),('R',-1))};return posed(g,P,TR(0,13.6+d,0)@RX(1.15),H,F0,gaze=(.25*math.sin(1.5*t),-1,-.15),extra=e)
     def hang(t,dz):                                                                # belly on the car floor, feet first; the legs drop outside and then swing under the car
         u=S(8.5,9.5,t);sw=S(9.95,10.75,t);k=math.sin(7.5*t)*(.3+.7*sw);hip=lerp(12,84,u)+30*sw;P=legs((hip+9*k,hip-9*k),(12+10*u+16*max(k,0),12+10*u+16*max(-k,0)),4,-20);P.update({'neck01':(X,-26),'head':[(X,-24),(Z,8*math.sin(3*t))],'spine05':(X,-10),'spine04':(X,-8)});P,e=g.mood(P=P,wide=.9,pain=.9);P['jaw']=(X,10*S(10.,10.5,t))
         y=lerp(4.6,-.9,u);H={sd:dict(at=(q*2.9,y+8.4+.35*max(math.sin(5*t+2*q),0),F0+dz+.42),x=(-q*.12,1,-.04),z=(0,.05,1),pole=(q,-.5,.3),curl=(.25,.28,.32,.36),spread=.5,thumb=(.2,.2)) for sd,q in(('L',1),('R',-1))}
@@ -71,7 +73,7 @@ def A_():
         s.bell[0].location[0]=7.34+.12*pr;j=bump(t,(.36,.2));show(False,h.o,cuff);HD={sd:dict(at=(q*1.1,3.6,F0+13.2),x=(-q*.6,-.3,.8),z=(q*.4,-1,0),pole=(q,.2,-1),curl=(.6,.65,.7,.75),thumb=(.4,.3)) for sd,q in(('L',1),('R',-1))}
         a=t if t<11 else t-T
         if t<1.05 or t>21.42:stand(t,6.2,-1.0,(0,-6*S(.3,.6,a)),{sd:dict(at=(q*3.2*math.cos(1.)-.6,6.2-q*3.2*math.sin(1.)-.3,F0+lerp(8.6,10.4,S(.34,.5,a))),x=(q*.4,-.6,.3),z=(0,.1,1),pole=(q,.4,-.8),curl=(.2,.2,.25,.3),spread=.4,thumb=(.1,.1)) for sd,q in(('L',1),('R',-1))},wide=.9*S(.34,.5,a),pain=.4*S(.34,.5,a))
-        elif t<7.4:crouch(t)
+        elif t<7.4:crouch(t,3.6*(1-S(2.30,2.95,t)))
         elif t<8.45:crouch(t)
         elif t<14.14:hang(t,dz)
         elif t<16.1:stand(t,4.9,-1.05,(-10+6*math.sin(1.5*t),8),HD,pain=.75,wide=.3)

@@ -126,7 +126,7 @@ class Swarm:
         if v is None:v,f=ico(sub)
         s.b=np.asarray(v,float);s.n=n;s.name=name;k=len(s.b);s.col=col;s.o=mesh(name,np.concatenate([s.b]*n),np.concatenate([np.asarray(f)+i*k for i in range(n)]),m,np.ones((n*k,3)) if col else None)
     def set(s,C,R,M=None,col=None):
-        R=np.asarray(R,float);R=np.repeat(R[:,None],3,1) if R.ndim==1 else R;b=s.b[None]*np.maximum(R,1e-5)[:,None]
+        R=np.asarray(R,float);R=np.full(s.n,float(R)) if R.ndim==0 else R;R=np.repeat(R[:,None],3,1) if R.ndim==1 else R;b=s.b[None]*np.maximum(R,1e-5)[:,None]
         if M is not None:b=np.einsum('nij,nkj->nki',M,b)
         mesh(s.name,np.asarray(C)[:,None]+b,col=np.repeat(np.asarray(col),len(s.b),0) if col is not None else None);return s
 def rotto(d,up=(0,0,1)):
@@ -191,14 +191,20 @@ def rig(c=(0,0,0),r=10.,e=1.,warm=(1,.93,.85),cool=(.75,.88,1)):
 # ---------- render loop ----------
 A=sys.argv[1:] if len(sys.argv)>6 else ['A','0','1','/tmp','30','4']
 SH,W,NW,OUTD,SC,SP=A[0],int(A[1]),int(A[2]),A[3],int(A[4]),int(A[5]);ONLY=[int(x) for x in A[6].split(',')] if len(A)>6 else None
-def run(shots,cuts,view='Khronos PBR Neutral',look_='None',exposure=0.,bounces=3):
+PINS={}
+def pin(name,p): PINS[name]=tuple(map(float,p))                                 # a 3D point that a label in the edit should follow
+def run(shots,cuts,view='Khronos PBR Neutral',look_='None',exposure=0.,bounces=3,size=(1080,1920)):
     """shots: {'A':build,...}, cuts: start time of each shot plus the end. build() makes the scene and returns frame(t)"""
-    i=list(shots).index(SH);fr=range(math.ceil(cuts[i]*FPS-1e-6),math.ceil(cuts[i+1]*FPS-1e-6));fr=[f for f in fr if f in ONLY] if ONLY else list(fr)[W::NW];fr=[f for f in fr if not os.path.exists(f'{OUTD}/f{f:04d}.png')]
+    i=list(shots).index(SH);fr=range(math.ceil(cuts[i]*FPS-1e-6),math.ceil(cuts[i+1]*FPS-1e-6));fr=[f for f in fr if f in ONLY] if ONLY else list(fr)[W::NW];fr=[f for f in fr if os.environ.get('PINONLY') or not os.path.exists(f'{OUTD}/f{f:04d}.png')]
     if not fr:return
     r=sc.render;c=sc.cycles;r.engine='CYCLES';c.samples=SP;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_prefilter='FAST';c.denoising_quality=os.environ.get('DQ','FAST');c.max_bounces=int(os.environ.get('MB',bounces));c.transparent_max_bounces=16;c.caustics_reflective=c.caustics_refractive=False;c.use_light_tree=False
-    c.sample_clamp_indirect=4;c.sample_clamp_direct=0;r.use_persistent_data=True;r.threads_mode='FIXED';r.threads=int(os.environ.get('TH',1));r.resolution_x,r.resolution_y,r.resolution_percentage=1080,1920,SC;r.image_settings.color_mode='RGB';r.image_settings.compression=30
+    c.sample_clamp_indirect=4;c.sample_clamp_direct=0;r.use_persistent_data=True;r.threads_mode='FIXED';r.threads=int(os.environ.get('TH',1));r.resolution_x,r.resolution_y,r.resolution_percentage=*size,SC;r.image_settings.color_mode='RGB';r.image_settings.compression=30
     sc.view_settings.view_transform=view;sc.view_settings.look=look_;sc.view_settings.exposure=exposure;t0=time.time();fn=shots[SH]()
     if sc.world is None:world()
     print('built',round(time.time()-t0,1),flush=True)
     for f in fr:
-        a=time.time();fn(f/FPS);bpy.context.view_layer.update();b=time.time();tmp=f'{OUTD}/_{SH}{f:04d}.png';r.filepath=tmp;bpy.ops.render.render(write_still=True);os.replace(tmp,f'{OUTD}/f{f:04d}.png');print('F',f,round(b-a,1),round(time.time()-b,1),flush=True)
+        a=time.time();PINS.clear();fn(f/FPS);bpy.context.view_layer.update();b=time.time()
+        if PINS:
+            M=np.array(CAM.matrix_world.inverted());k=_c.lens/18.;P={n:M@np.r_[p,1.] for n,p in PINS.items()};json.dump({n:[round(float(q[0]/-q[2]*k*size[1]/size[0]*.5+.5),4),round(float(.5-q[1]/-q[2]*k*.5),4)] for n,q in P.items() if q[2]<0},open(f'{OUTD}/p{f:04d}.json','w'))
+        if os.environ.get('PINONLY'):continue
+        tmp=f'{OUTD}/_{SH}{f:04d}.png';r.filepath=tmp;bpy.ops.render.render(write_still=True);os.replace(tmp,f'{OUTD}/f{f:04d}.png');print('F',f,round(b-a,1),round(time.time()-b,1),flush=True)

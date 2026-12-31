@@ -25,6 +25,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `kidney_stone/` | What happens when a kidney stone gets stuck | Finished |
 | `hernia/` | Why a hernia lump disappears when you lie down | Finished |
 | `sciatica/` | Why a back problem hurts in your leg | Finished |
+| `root_canal/` | Lecture (landscape, 4 minutes): how a root canal saves a tooth | Rendering |
 
 ## Setup
 
@@ -41,7 +42,16 @@ Every reel folder holds `script.txt`, `voice.wav`, `words.json` (time of each wo
 4. Finished video: `python3 edit.py REEL`
 5. Checks: `python3 check.py REEL` (size, length, frozen or black pictures, loudness, flicker, and speech recognition against the script)
 
-Shared code: `kit.py` (scene, materials, shapes, camera), `flesh.py` (skin and cells), `wet.py` (realistic wet tissue, kidney, stones), `props.py` (objects), `human.py` and `people.py` (people), `car.py` (car with an opening trunk), `follow.py` (the follow button at the end of a reel), `sound.py` (sound effects). `addline.py` adds the spoken follow line to a narration.
+## Make a lecture (landscape, 1920x1080)
+
+Same steps, with these differences:
+
+- Voice: blank lines in `script.txt` become pauses; `python3 voice.py REEL 0.98 0.6`. Words that the voice gets wrong go in `REEL/say.txt`.
+- `anim.py` calls `run(..., size=(1920,1080))` and `pin('name', point)` for every part that gets a label.
+- Finished video, music and subtitles: `python3 lecture.py REEL`. `cues.py` holds headings, labels and big texts instead of captions.
+- `render.sh` takes 3 to 5 hours for 4 minutes. It can be stopped and started again.
+
+Shared code: `tooth.py` (teeth, gum, jaw bone, pulp, dental instruments), `kit.py` (scene, materials, shapes, camera), `flesh.py` (skin and cells), `wet.py` (realistic wet tissue, kidney, stones), `props.py` (objects), `human.py` and `people.py` (people), `car.py` (car with an opening trunk), `follow.py` (the follow button at the end of a reel), `sound.py` (sound effects). `addline.py` adds the spoken follow line to a narration.
 
 The first two reels have their own older scripts inside their folders. `pistol_shrimp/shrimp.py` reuses code from `goosebumps/scene.py`, so keep both.
 

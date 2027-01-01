@@ -39,7 +39,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `swallow/` | Why you don't choke when you swallow | Finished |
 | `gap/` | Why you never climb out of a stuck elevator | Finished |
 | `pump/` | How a gas pump knows when to stop | Finished |
-| `escalator/` | What escalator brushes are really for | Rendering |
+| `escalator/` | What escalator brushes are really for | Finished |
 | `sprinkler/` | The fire sprinkler lie in every movie | Finished |
 | `seatbelt/` | How a seat belt knows when to lock | Finished |
 | `microwave/` | Why microwave doors have tiny holes | Finished |

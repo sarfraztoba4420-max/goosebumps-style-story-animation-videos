@@ -79,3 +79,5 @@ sprinkler/sprinkler_v1.mp4
 sprinkler/sprinkler_post_text.txt
 seatbelt/seatbelt_v1.mp4
 seatbelt/seatbelt_post_text.txt
+escalator/escalator_v1.mp4
+escalator/escalator_post_text.txt

@@ -86,9 +86,9 @@ def rbcshape(nr=15,na=30):
 class RBC:
     """red blood cells (1 unit = 1 micrometre). bend 0 = flat disc, 1 = folded like a parachute to fit a tube of radius a; their axis points along dir"""
     def __init__(s,n,name='rbc',m=None): s.r,s.a,s.s,f=rbcshape();s.n=n;s.name=name;k=len(s.r);s.f=np.concatenate([f+i*k for i in range(n)]);s.m=m or mat('rbc',rough=.24,coat=.7,attr=True)
-    def set(s,C,D,bend=0.,a=2.1,D0=7.8,size=1.,wob=0.,t=0.,roll=0.,col=None,ck=0.):
+    def set(s,C,D,bend=0.,a=2.1,D0=7.8,size=1.,wob=0.,t=0.,roll=0.,col=None,ck=0.,thin=1.):
         n=s.n;C=np.asarray(C,float);D=np.broadcast_to(np.asarray(D,float),(n,3));bend=np.broadcast_to(np.asarray(bend,float),(n,));size=np.broadcast_to(np.asarray(size,float),(n,));roll=np.broadcast_to(np.asarray(roll,float),(n,));r=s.r[None];h=.5*D0*np.sqrt(np.maximum(1-r*r,0))*(.207+2.003*r**2-1.123*r**4);l=r*D0/2;k=np.maximum(bend,1e-3)[:,None]/a;th=l*k;cap=np.minimum(th,math.pi/2);x=-(1-np.cos(cap))/k-np.maximum(th-math.pi/2,0)/k;rad=np.sin(cap)/k
-        h=h*(1-.18*bend[:,None]);hh=h*s.s[None];X=x+hh*np.cos(cap);Q=rad+hh*np.sin(cap);an=s.a[None]+roll[:,None];Q=Q*(1+np.broadcast_to(np.asarray(wob,float),(n,))[:,None]*np.sin(2*an+3*t+np.arange(n)[:,None]))
+        h=h*thin*(1-.18*bend[:,None]);hh=h*s.s[None];X=x+hh*np.cos(cap);Q=rad+hh*np.sin(cap);an=s.a[None]+roll[:,None];Q=Q*(1+np.broadcast_to(np.asarray(wob,float),(n,))[:,None]*np.sin(2*an+3*t+np.arange(n)[:,None]))
         L=np.stack([X,Q*np.cos(an),Q*np.sin(an)],-1)*size[:,None,None];V=np.einsum('nij,nkj->nki',rotto(D),L)+C[:,None];c=mix(np.broadcast_to(V3(.60,.012,.014),(len(s.r),3)),[.34,.004,.008],np.exp(-(s.r/.42)**2)*.75);c=np.tile(c,(n,1));c=c if col is None else mix(c,np.repeat(np.broadcast_to(np.asarray(col,float),(n,3)),len(s.r),0),np.repeat(np.broadcast_to(np.asarray(ck,float),(n,)),len(s.r)));mesh(s.name,V,s.f,s.m,c);return s
 def halftube(name,X,Ri,Ro,a0,a1,m,col,cutcol,n=90,ax=None,nuc=0,seed=0):
     """a tube along x that is cut open towards -y: inner wall, outer wall and the two cut edges. Ri, Ro: radius for every x; a0..a1: kept angles measured from +y"""

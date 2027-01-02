@@ -1,0 +1,15 @@
+REFERENCES (fact in the script: source)
+Every 40 seconds; 1 in 5 silent: CDC, Heart Disease Facts. https://www.cdc.gov/heart-disease/data-research/facts-stats/index.html
+Plaque rupture and clot; blocked for 20 to 40 minutes leads to infarction; inner layer most at risk: StatPearls. https://www.ncbi.nlm.nih.gov/books/NBK537076/ and https://www.ncbi.nlm.nih.gov/books/NBK532281/
+Damage spreads outward as a wavefront (Reimer et al., Circulation 1977), full size about 3 to 6 hours after the artery closes (Jennings and Reimer, Circulation 1983). Both are animal studies.
+Most heart attacks come from plaques that did not badly narrow the artery: JACC Cardiovascular Imaging review, 2023. https://www.jacc.org/doi/10.1016/j.jcmg.2023.08.021
+Symptoms, also in women: American Heart Association. https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack/heart-attack-symptoms-in-women
+Call 911, do not drive, aspirin only if told to: NHLBI https://www.nhlbi.nih.gov/health/heart-attack/symptoms and MedlinePlus https://medlineplus.gov/ency/article/000063.htm
+ECG within 10 minutes; artery open within 90 minutes of first medical contact; clot-dissolving medicine if more than 120 minutes away: 2025 ACC/AHA guideline. https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309
+Dead muscle becomes scar: review. https://pmc.ncbi.nlm.nih.gov/articles/PMC5010608/
+
+TO CHECK IN YOUR TEXTBOOKS (written from general medical knowledge, not looked up online)
+Which artery feeds which wall: anatomy or cardiology textbook
+Foam cells, fatty core and fibrous cap: Robbins Pathology, Atherosclerosis
+The muscle stops squeezing properly within about 2 minutes: Robbins Pathology, Myocardial infarction
+Silent heart attacks in people with diabetes; troponin; steps of stenting: Harrison's Principles of Internal Medicine

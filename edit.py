@@ -77,7 +77,8 @@ def frame(f):
             q=t-a;z=.6+.5*min(1,q/.09) if q<.09 else max(1.,1.1-(q-.09)*1.1);im=tagimg(txt(t) if callable(txt) else txt,z=z,**o);al=min(1,q/.06,(b-t)/.12)
             if al<1:im.putalpha(im.getchannel('A').point(lambda v:int(v*al)))
             I.paste(im,(0,0),im)
-    if CLEAN:labels(I,t,f);cleancap(I,t);return I.tobytes()
+    if 'LAB' in X:labels(I,t,f)
+    if CLEAN:cleancap(I,t);return I.tobytes()
     for (a,b,w),l in zip(CAP,LY):
         if a<=t<b: k=min(int((t-a)*FPS+1e-6),3);I.paste(l[k],(0,YCAP-l[k].height//2),l[k])
     return I.tobytes()

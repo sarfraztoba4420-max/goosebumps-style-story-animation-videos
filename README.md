@@ -28,7 +28,7 @@ Each finished reel has its video and a `REEL_post_text.txt` with the Instagram, 
 | `root_canal/` | Lecture (landscape, 4 minutes): how a root canal saves a tooth | Finished |
 | `root_canal_reel/` | Why a dead tooth doesn't rot after a root canal (voice and music-only versions) | Finished |
 | `knee/` | What holds a knee replacement in place (voice and music-only versions) | Finished |
-| `toenail/` | Why you should not cut the corner of an ingrown toenail | In progress |
+| `toenail/` | Why you should not cut the corner of an ingrown toenail (voice and music-only versions) | Finished |
 | `heart_attack/` | Lecture (landscape, 4.5 minutes): what happens inside the heart in a heart attack | In progress |
 
 ## Setup

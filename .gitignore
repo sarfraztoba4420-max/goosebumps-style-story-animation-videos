@@ -14,3 +14,4 @@ __pycache__/
 *.log
 # lecture masters are over the 100 MB limit of GitHub; REEL_1080p.mp4 is the copy kept here
 root_canal/root_canal_v1.mp4
+heart_attack/heart_attack_v1.mp4

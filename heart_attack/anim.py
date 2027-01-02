@@ -328,7 +328,7 @@ def n1_():
     return fr
 def n2_():
     A,F=art()
-    def fr(t): A.set(.62-.22*S(252,255.5,t),cap=.34);F.set(A,3.4*(t-240)+.5*s_beat(t),t=t);cam(t,'2',(-3,-13,3),(1,-12,2.5),(0,0,-.1),(0,0,-.1))
+    def fr(t): A.set(.62-.06*S(252,255.5,t),cap=.18+.16*S(252,255.3,t));F.set(A,3.4*(t-240)+.5*s_beat(t),t=t);cam(t,'2',(-3,-13,3),(1,-12,2.5),(0,0,-.1),(0,0,-.1))
     return fr
 def n3_():
     from human import Human
@@ -348,7 +348,7 @@ def n5_(H):
     def fr(t): H.set(t,isch=S(263.3,264.3,t),block=1.,dead=.75*S(264.3,266.3,t),amp=.75);cam(t,'5',(4,-22,1),(6,-19,0),(.9,0,-.5),(1.2,0,-1.))
     return fr
 def n6_(H):
-    def fr(t): k=S(266.6,268.8,t);H.set(t,isch=1-k,block=1-k,dead=.75*(1-k),amp=.75+.25*k);cam(t,'6',(5,-21,1),(-2,-26,3),(.8,0,-.3),(0,.3,.6))
+    def fr(t): k=S(266.6,268.8,t);H.set(t,isch=1-k,block=1-k,dead=.26,amp=.75+.2*k);cam(t,'6',(5,-21,1),(-2,-26,3),(.8,0,-.3),(0,.3,.6))
     return fr
 SH_=dict(A=A_,B=B_,C=C_,D=D_,E=E_,F=F_,G=G_,H=H_,I=I_,J=J_,K=K_,L=L_,M=M_,N=N_,O=O_,P=P_,Q=Q_,R=R_,S=S__,T=T_,U=U_,V=V_,W=W_,X=hx('X',X__),Y=hx('Y',Y_),Z=sl(Z_),a=sl(a_),b=sl(b_),c=sl(c_),d=hx('d',d_),e=e_,f=f_,g=g_,h=h_,i=i_,j=j_,k=k_,l=l_,m=m_,n=n_,o=o_,p=p_,q=q_,r=r_,s=s_,t=t_,u=hx('u',u_),v=v_,w=hx('w',w_),x=sl(x_),y=hx('y',y_),z=hx('z',z_));SH_.update({'1':n1_,'2':n2_,'3':n3_,'4':n4_,'5':hx('5',n5_),'6':hx('6',n6_)})
 if __name__=='__main__':run(SH_,CUT,view='AgX',look_='AgX - Medium High Contrast',exposure=.25,bounces=4,size=(1920,1080))

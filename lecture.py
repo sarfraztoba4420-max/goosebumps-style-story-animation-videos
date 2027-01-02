@@ -115,6 +115,6 @@ if __name__=='__main__':
     miss=[f for f in range(N) if not os.path.exists(f'{RD}/f{f:04d}.png')];assert not miss,('frames missing',miss[:20],len(miss))
     from multiprocessing import Pool
     pool=Pool(4);out=f'{D}/{T}_{VER}.mp4'
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',D+'/mix.wav','-c:v','libx264','-crf','18','-maxrate','14M','-bufsize','28M','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',D+'/mix.wav','-c:v','libx264','-crf','18','-maxrate','14M','-bufsize','28M','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5,aresample=192000,alimiter=limit=.7:level=false:attack=1:release=60','-ar','48000','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
     for b in pool.imap(frame,range(N),chunksize=4):p.stdin.write(b)
     p.stdin.close();assert p.wait()==0;pool.close();print(out,round(os.path.getsize(out)/1e6,1),'MB')

@@ -91,9 +91,9 @@ if __name__=='__main__':
     import sound;sound.build(D+'/voice.wav',D+'/mix.wav',N/FPS,X['SFX'],CUT[1:-1],**(dict(parts=X['MUSIC'],pad=0,wh=X.get('WH',.22)) if 'MUSIC' in X else {}))
     from multiprocessing import Pool
     pool=Pool(4);out=f'{D}/{T}_{VER}.mp4'            # workers start before ffmpeg so the pipe is not inherited
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',D+'/mix.wav','-c:v','libx264','-crf','18','-maxrate','14M','-bufsize','28M','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',D+'/mix.wav','-c:v','libx264','-crf','18','-maxrate','14M','-bufsize','28M','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5,aresample=192000,alimiter=limit=.7:level=false:attack=1:release=60','-ar','48000','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
     for b in pool.imap(frame,range(N),chunksize=4):p.stdin.write(b)
     p.stdin.close();assert p.wait()==0;pool.close();print(out,round(os.path.getsize(out)/1e6,1),'MB')
     if 'MUSIC' in X:                                  # the same picture with music and effects only
         sound.build(D+'/voice.wav',D+'/mix_music.wav',N/FPS,X['SFX'],CUT[1:-1],pad=0,parts=X['MUSIC'],talk=False,wh=X.get('WH',.22));o2=out[:-4]+'_music.mp4'
-        subprocess.run(['ffmpeg','-v','error','-y','-i',out,'-i',D+'/mix_music.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-movflags','+faststart','-shortest',o2],check=True);print(o2)
+        subprocess.run(['ffmpeg','-v','error','-y','-i',out,'-i',D+'/mix_music.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5,aresample=192000,alimiter=limit=.7:level=false:attack=1:release=60','-ar','48000','-movflags','+faststart','-shortest',o2],check=True);print(o2)

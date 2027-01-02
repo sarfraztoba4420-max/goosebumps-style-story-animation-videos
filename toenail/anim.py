@@ -123,7 +123,8 @@ def clipper():
 def place2(e,tip,d,roll=0.,s=1.): return place(e,tip,d,roll,s)
 # ---------- shots ----------
 RED=lambda e=2.2,n='hotm':glow(n,(1.,.10,.04),2.2,.0,edge=e)
-def split(gap=None): a=nail('n',-NW_,XC,edge_cut,gap=gap,side='r');b=nail('st',XC,NW_,edge_cut,nu=130,gap=gap,side='l');return a,b
+def edge_strip(x): q=np.clip((x-XC)/(2.13-XC),0,1);return -1.25-1.22*q**2.1+1.5*np.clip((x-2.13)/.15,0,1)**1.3   # the strip on its own: one long sharp corner
+def split(gap=None,es=None): a=nail('n',-NW_,XC,edge_cut,gap=gap,side='r');b=nail('st',XC,NW_,es or edge_cut,nu=130,gap=gap,side='l');return a,b
 def B_():                                               # so you cut the corner deeper
     day();lamps(1.);bigtoe();restfoot();c,bl,lev=clipper();T=(3.05,)
     cor=nail('co',.95,2.0,lambda x:np.maximum(edge_in(x),-3.),nu=90,nv=40);v0=None
@@ -177,14 +178,14 @@ def forceps():
         b=extrude('fc%d'%s_,[[(x,z*s_) for x,z in P]],.42,steel(),.04);b.data.transform(Matrix.Rotation(math.pi/2,4,'X'));o.append(b)
     pn=rod('fcp',[(-6.4,-.40,0),(-6.4,.40,0)],[.34,.34],steel());return grp('forc',o+[pn]),o
 def I_():                                               # the strip rolls out
-    day();lamps(1.);bigtoe(h=.055,slot=.14);restfoot();split();e,J=forceps();st=bpy.data.objects['st'];va=verts(st).copy();ca=bpy.data.objects['st'].data.color_attributes['Col'];n=len(va);c0=np.empty(n*4,np.float32);ca.data.foreach_get('color',c0);c0=c0.reshape(-1,4)[:,:3].copy();nail('bare_',XC,NW_,edge_cut,nu=130,bare=1.);b_=bpy.data.objects['bare_'];c1=np.empty(n*4,np.float32);b_.data.color_attributes['Col'].data.foreach_get('color',c1);c1=c1.reshape(-1,4)[:,:3];show(False,b_)
+    day();lamps(1.);bigtoe(h=.055,slot=.14);restfoot();split(es=edge_strip);e,J=forceps();st=bpy.data.objects['st'];va=verts(st).copy();ca=bpy.data.objects['st'].data.color_attributes['Col'];n=len(va);c0=np.empty(n*4,np.float32);ca.data.foreach_get('color',c0);c0=c0.reshape(-1,4)[:,:3].copy();nail('bare_',XC,NW_,edge_strip,nu=130,bare=1.);b_=bpy.data.objects['bare_'];c1=np.empty(n*4,np.float32);b_.data.color_attributes['Col'].data.foreach_get('color',c1);c1=mix(c1.reshape(-1,4)[:,:3],[.90,.74,.60],np.full(n,.72));show(False,b_)
     G0=V3(1.62,-1.35,float(zn(1.62,-1.35)));C0=V3(1.8,.2,float(zn(1.8,.2)))
-    ax=V3(XC,0,float(zn(XC,0)));mid=V3(1.83,.1,float(zn(1.83,.1)));nv=nrm(V3(7.5,-13.5,5.5));up_=nrm(V3(-.35,.25,.95));up_=nrm(up_-nv*(up_@nv));yy_=-up_;FIN=Matrix(np.stack([np.cross(yy_,nv),yy_,nv],1).tolist()).to_quaternion()
+    ax=V3(XC,0,float(zn(XC,0)));mid=V3(1.83,.1,float(zn(1.83,.1)));nv=nrm(V3(7.5,-13.5,5.5));up_=nrm(V3(-.35,.25,.95));up_=nrm(up_-nv*(up_@nv));yy_=-up_;FIN=Matrix(np.stack([np.cross(yy_,nv),yy_,nv],1).tolist()).to_quaternion()@Matrix.Rotation(.40,3,'Y').to_quaternion()
     def fr(t):
-        k=S(16.5,17.1,t);r=S(17.2,18.0,t);u=S(17.55,18.45,t);w=S(18.35,19.1,t);q0=Matrix.Rotation(-.95*r,3,'Y').to_quaternion();h=Matrix.Translation(ax+V3(-.1*u,-4.3*u,.30*r+.5*u))@q0.to_matrix().to_4x4()@Matrix.Translation(-ax);c0_=np.array(h@Vector(mid));c1_=V3(3.0,-5.4,2.7);M=Matrix.Translation(lerp(c0_,c1_,w))@q0.slerp(FIN,w).to_matrix().to_4x4()@Matrix.Scale(1+.25*w,4)@Matrix.Translation(-mid);st.matrix_world=M;mesh('st',va,col=mix(c0,c1,np.full(n,S(17.4,18.2,t))))
+        k=S(16.5,17.1,t);r=S(17.2,18.0,t);u=S(17.55,18.45,t);w=S(18.35,19.1,t);q0=Matrix.Rotation(-.95*r,3,'Y').to_quaternion();h=Matrix.Translation(ax+V3(-.1*u,-4.3*u,.30*r+.5*u))@q0.to_matrix().to_4x4()@Matrix.Translation(-ax);c0_=np.array(h@Vector(mid));c1_=V3(2.9,-5.2,3.0);M=Matrix.Translation(lerp(c0_,c1_,w))@q0.slerp(FIN,w).to_matrix().to_4x4()@Matrix.Scale(1-.12*w,4)@Matrix.Translation(-mid);st.matrix_world=M;mesh('st',va,col=mix(c0,c1,np.full(n,S(17.4,18.2,t))))
         tip=G0+V3(.05,.35,0);d=nrm(V3(-.10,1.,-.24));Q=Matrix([list(map(float,q)) for q in rotto(d)[0]]).to_4x4();x=S(18.4,19.2,t);e.matrix_world=Matrix.Translation((-3.*x,-9.*x,-3.*x))@(h if k>=1 else Matrix.Identity(4))@Matrix.Translation(tuple(tip-d*(8*(1-k))))@Q
         for o,s_ in zip(J,(1,-1)):loc(o,(0,0,0),(0,.07*s_*(1-S(16.95,17.15,t)+S(18.35,18.6,t)),0))
-        pin('spk',M@Vector((2.13,-2.3,float(zn(2.13,-2.3)))));move('I',t,(8.,-15,9),(9.,-17,8.),(1.1,-1.2,1.5),(1.9,-3.0,1.9))
+        pin('spk',M@Vector((2.13,-2.38,float(zn(2.13,-2.38)))));move('I',t,(8.,-15,9),(9.,-17,8.),(1.1,-1.2,1.5),(1.9,-3.0,1.9))
     return fr
 def J_():                                               # the chemical on the root
     day();lamps(.9,(1,0,0));light((17,-3,9),(2,0,0),900,6);_,f=sect(.07,.011,slot=.62);nail('n',-NW_,XC,edge_cut);cot=ball('cot',(0,0,0),(1,1,1),mat('cotm',(.93,.92,.88),.9,bump=.8,bscale=9,bdist=.06,sss=.3),5,lump=.16,seed=3,s=3.);cot.scale=(.62,.235,.235);st=rod('stk',[(-.3,0,0),(-14,0,0)],[.085,.085],mat('stkm',(.93,.80,.58),.5));e=grp('swab',[cot,st])

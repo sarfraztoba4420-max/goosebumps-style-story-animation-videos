@@ -12,6 +12,8 @@ def cam(t,q,a,b,ta,tb,lens=50,**k):
     s,e=c0(q);u=S(-.12,1.12,(t-s)/(e-s));look(lerp(a,b,u),lerp(ta,tb,u),lens,t,.0025,**k)
 def beat(t,f=1.15): x=(t*f)%1.;return math.exp(-9*abs(x-.28))
 def hot(name,col=(1.,.07,.02),s=1.5,e=2.6): o=ball(name,(0,0,0),1.25,glow(name+'m',tuple(np.asarray(col)**1.4),s,.9,edge=e*1.9),5);o.visible_shadow=False;return o
+def aim_(h,P,sd,d1,d2):
+    u,l=['%s.%s'%(b,sd) for b in('upperarm01','lowerarm01')];m=arc(h.head[l]-h.head[u],np.asarray(d1,float));R=np.array(Matrix.Rotation(math.radians(m[1]),3,Vector(m[0])));P[u]=m;P[l]=arc(h.head['wrist.'+sd]-h.head[l],R.T@np.asarray(d2,float))
 class Body:
     """a glass person with a small beating heart inside"""
     def __init__(s,sex='male',col=(.20,.50,1.),a=.62,es=.95,name='bd',heart=True,edge=-1.6,hh=None):
@@ -36,7 +38,7 @@ def B_():
         k=S(6.5,7.3,t);b=beat(t)
         for i,(o,g) in enumerate(zip(O,G)):
             put(g,((i-2)*5.6+.25,-.75,4.55),(0,0,0),.75+.28*b);setalpha(g.data.materials[0],.9);setalpha(o.data.materials[0],lerp(.62,.62 if i==3 else .16,k));setalpha(g.data.materials[0],lerp(.9,.95 if i==3 else .2,k))
-        pin('one',(5.6,-.5,8.5));cam(t,'B',(-3,-40,2),(2,-35,1.6),(0,0,.2),(0,0,.2))
+        pin('one',(5.6,-.5,8.5));cam(t,'B',(-3,-41,2.5),(2,-37,2.1),(0,0,.9),(0,0,.9))
     return fr
 def C_():
     dark();lamps();H=Heart()
@@ -58,11 +60,11 @@ def F_():
 def s_beat(t,f=1.15): x=(t*f)%1.;return S(.10,.24,x)*(1-S(.36,.60,x))
 def G_():
     dark();lamps();H=Heart()
-    def fr(t): k=S(26.4,27.4,t);H.set(t,hl='LAD',hlk=0.);tint(H.ma,emit=(1.,.10,.04),es=.9*k*(1-S(31,32,t)));pin('c1',H.at(0,.30));pin('c2',H.at(1,.45));u=S(28.5,33.2,t);look(lerp((-6,-25,4),(7.0,-10.5,-1.4),u),lerp((0,.3,.6),(2.3,-1.9,-2.2),u),50,t,.0025)
+    def fr(t): k=S(26.4,27.4,t);H.set(t,hl='LAD',hlk=0.);tint(H.ma,emit=(1.,.10,.04),es=.9*k*(1-S(31,32,t)));pin('c1',H.at(0,.52));pin('c2',H.at(1,.45));u=S(28.5,33.2,t);look(lerp((-6,-25,4),(7.0,-10.5,-1.4),u),lerp((0,.3,.6),(2.3,-1.9,-2.2),u),50,t,.0025)
     return fr
 def H_():
     dark();lamps();H=Heart()
-    def fr(t): k=S(33.5,34.2,t);H.set(t,hl='RCA',hlk=k);tint(H.ma,emit=(.6,.05,.02),es=.5*k);pin('rca',H.at(0,.34));cam(t,'H',(-11,-23,3),(-13,-20,-3),(-.6,0,-.2),(-.8,0,-.8))
+    def fr(t): k=S(33.5,34.2,t);H.set(t,hl='RCA',hlk=k);tint(H.ma,emit=(.6,.05,.02),es=.5*k);pin('rca',H.at(0,.54));cam(t,'H',(-11,-23,3),(-13,-20,-3),(-.6,0,-.2),(-.8,0,-.8))
     return fr
 def I_():
     dark();lamps();H=Heart()
@@ -108,7 +110,7 @@ def Q_():
         k=S(70.0,70.8,t);A.set(1.,tight=.55,cap=.62);B.set(.80,cap=.10)
         for o in A.objs():o.location=(0,0,3.1)
         for o in B.objs():o.location=(0,0,-3.1)
-        pin('thick',(.2,-.1,float(A.span(.2)[0])+3.1-.25));pin('thin',(.9,-.1,float(B.span(.9)[0])-3.1-.03));cam(t,'Q',(1,-21,2.5),(.5,-19,2),(1.9,0,0),(1.9,0,0))
+        pin('thick',(.2,-.1,float(A.span(.2)[0])+3.1-.25));pin('thin',(.9,-.1,float(B.span(.9)[0])-3.1-.03));cam(t,'Q',(1,-21,2.),(.5,-19.5,1.5),(1.9,0,-.7),(1.9,0,-.7))
     return fr
 def R_():
     A,F=art()
@@ -129,7 +131,7 @@ def U_():
     return fr
 def V_():
     A,F=art(n=170);A.set(1.,**TEAR);K=Clot(A)
-    def fr(t): A.set(1.,**TEAR);F.set(A,1.5*(t-79),t=t);K.set(.115+.38*(t-88.8)/4.5,t,fib=.45*S(91.1,93.1,t));pin('plt',(1.1,-.5,-.45));pin('fib',(1.5,-.5,-.2));cam(t,'V',(.3,-5.6,1.3),(1.1,-4.2,.7),(.8,0,-.4),(1.1,0,-.4))
+    def fr(t): A.set(1.,**TEAR);F.set(A,1.5*(t-79),t=t);K.set(.115+.38*(t-88.8)/4.5,t,fib=.45*S(91.1,93.1,t));pin('plt',(.9,-.6,-1.0));pin('fib',(1.2,-.6,-.62));cam(t,'V',(.3,-5.6,1.3),(1.1,-4.2,.7),(.8,0,-.4),(1.1,0,-.4))
     return fr
 def W_():
     A,F=art();A.set(1.,**TEAR);K=Clot(A);d=lambda t:1.5*(93.3-79)+1.5*(min(t,95.)-93.3)*(1-.5*S(93.3,95.,t))
@@ -207,7 +209,7 @@ def i_():
     def fr(t): B.place(t,isch=1.,block=1.,amp=.7);b=beat(t);put(g,tuple(B.hc+V3(.1,-.5,0)),(0,0,0),.42+.05*b);setalpha(g.data.materials[0],.42);pin('h',tuple(B.hc+V3(.1,-.6,0)));cam(t,'i',(-5,-16,5.2),(-3,-14,5.),(0,-.2,4.7),(0,-.2,4.7))
     return fr
 def j_():
-    dark(top=(.05,.08,.13));lamps(.8,k=.9);b=rbox('ph',(7.,.75,14.2),.34,mat('phb',(.03,.035,.045),.22,metal=.6,coat=.8),6);sc_=rbox('phs',(6.4,.05,13.5),.02,mat('phs',(.02,.03,.05),.12,coat=1.,emit=(.03,.07,.14),es=1.));T=[text('n%d'%i,'911'[:i+1],3.1,.02,mat('ntm',(1,1,1),.4,emit=(1,1,1),es=1.4)) for i in range(3)];c=lathe('cb',[(0,0),(1.15,0),(1.15,.05),(0,.05)],mat('cbm',(.05,.75,.22),.35,emit=(.05,.85,.25),es=.9),64);ic=text('ic','CALL',.62,.02,mat('ntm'));R=[tubes('rg%d'%i,[np.stack([np.cos(q_),0*q_,np.sin(q_)],1) for q_ in [np.linspace(0,TAU,90)]],[.03],glow('rgm%d'%i,(.2,1.,.45),1.6,.6),8) for i in range(3)]
+    dark(top=(.05,.08,.13));lamps(.8,k=.9);b=rbox('ph',(7.,.75,14.2),.34,mat('phb',(.03,.035,.045),.22,metal=.6,coat=.8),6);sc_=rbox('phs',(6.4,.05,13.5),.02,mat('phs',(.02,.03,.05),.12,coat=1.,emit=(.03,.07,.14),es=1.));T=[text('n%d'%i,'911'[:i+1],3.1,.02,mat('ntm',(1,1,1),.4,emit=(1,1,1),es=1.4)) for i in range(3)];c=lathe('cb',[(0,0),(1.15,0),(1.15,.05),(0,.05)],mat('cbm',(.05,.75,.22),.35,emit=(.05,.85,.25),es=.9),64);ic=text('ic','CALL',.80,.02,mat('ctm',(.005,.06,.02),.4));R=[tubes('rg%d'%i,[np.stack([np.cos(q_),0*q_,np.sin(q_)],1) for q_ in [np.linspace(0,TAU,90)]],[.03],glow('rgm%d'%i,(.2,1.,.45),1.6,.6),8) for i in range(3)]
     for o in R:o.visible_shadow=False
     for o,z in((b,0.),(sc_,-.38)):o.location=(0,z,0)
     def fr(t):
@@ -226,12 +228,12 @@ def k_():
         k=S(166.95,167.25,t);e=max(t-166.95,0.);d=.05*0+1.15*k+.10*e*k;q=.28+.10*math.sin(t);put(a,(d,0,0),(0,.20*k,q));put(b,(-d,0,0),(0,-.24*k,q));cr.set(np.stack([0*Z,0*Z,Z],-1)+V*e*.9*np.exp(-.5*e)+V3(0,0,-.5)*e*e*.5,R_*(k>0)+1e-5);cam(t,'k',(-3,-15,5),(2.5,-13,3),(0,0,0),(0,0,0))
     return fr
 def l_():
-    dark(top=(.045,.075,.14));bodylight(0);B=Body();M=Matrix.Rotation(math.pi/2,4,'Z')@Matrix.Rotation(-math.pi/2,4,'X')@Matrix.Translation((0,0,-4.6));B.o.matrix_world=M;V0=B.h.pose({'upperarm01.R':((0,1,0),-34),'upperarm01.L':((0,1,0),34)});g=np.exp(-((V0[:,0]/.95)**2+((V0[:,2]-4.6)/1.3)**2))*(V0[:,1]<-.1);R=Hand('R',name='hr');L=Hand('L',name='hl');H2=[(h,np.where(np.linalg.norm(h.h.V-h.c,axis=1)<.36)[0],z,x,0) for h,z,x in((R,.20,-.04),(L,.50,.06))]
+    dark(top=(.045,.075,.14));bodylight(0);B=Body();M=Matrix.Rotation(math.pi/2,4,'Z')@Matrix.Rotation(-math.pi/2,4,'X')@Matrix.Translation((0,0,-4.6));B.o.matrix_world=M;PP={};[aim_(B.h,PP,sd,(.34*g,.16,-1),(.16*g,.05,-1)) for sd,g in(('R',-1),('L',1))];V0=B.h.pose(PP);g=np.exp(-((V0[:,0]/.95)**2+((V0[:,2]-4.6)/1.3)**2))*(V0[:,1]<-.1);R=Hand('R',name='hr');L=Hand('L',name='hl');H2=[(h,np.where(np.linalg.norm(h.h.V-h.c,axis=1)<.36)[0],z,x,0) for h,z,x in((R,.20,-.04),(L,.50,.06))]
     def fr(t):
         p=.5-.5*math.cos(TAU*1.83*(t-169));k=.52*p;B.mv(V0+np.outer(g*k,V3(0,1,0)));B.place(t,M=M@Matrix.Translation((0,.55*k,0)),amp=.0,isch=1.);top=1.43-k
         for h,i,z,x,d in H2:
-            ax=h.B[1];o3=V3(x,-.05,top+z);h.set((0,0,0),(0,-.22,-1.),(0,-1.,.22),(.10,.08,.08,.10),(.25,.1),.12,1.,extra={'wrist.'+h.sd:(tuple(ax),-72 if np.linalg.det(h.B)>0 else 72)},fix=lambda v:v+o3-v[i].mean(0))
-        cam(t,'l',(-5.2,-9.5,5.2),(-3.,-9.4,4.4),(-.1,0,1.05),(0,0,1.15))
+            ax=h.B[1];o3=V3(x,-.05,top+z);q=.34 if h.sd=='R' else -.34;h.set((0,0,0),(q,-.34,-.9),(0,-.92,.36),(.10,.08,.08,.10),(.25,.1),.12,1.,extra={'wrist.'+h.sd:(tuple(ax),-84 if np.linalg.det(h.B)>0 else 84)},fix=lambda v:v+o3-v[i].mean(0))
+        cam(t,'l',(-3.3,-5.5,3.5),(-2.,-5.7,3.0),(-.15,0,1.15),(-.05,0,1.25))
     return fr
 # --- ECG
 def wave(x,st):
@@ -259,7 +261,7 @@ def o_():
         RR=R*(1+.05*np.sin(G*.5+ph)+.02*q)-.55*d;P=np.stack([G,y+RR*np.cos(A),z+RR*np.sin(A)],-1);C=mix(np.broadcast_to(V3(.62,.12,.11),P.shape),[.95,.50,.44],q*.75);C=mix(C,[.20,.03,.05],d);return mesh(name,P,gridfaces(900,120,wrap=False)[:0].tolist() or np.stack([np.add.outer(np.arange(899)*120,np.arange(120)).ravel(),np.add.outer(np.arange(899)*120,(np.arange(120)+1)%120).ravel(),np.add.outer(np.arange(1,900)*120,(np.arange(120)+1)%120).ravel(),np.add.outer(np.arange(1,900)*120,np.arange(120)).ravel()],1),m,C)
     H=[(-2.2,math.radians(238),.62),(.9,math.radians(250),.75),(3.6,math.radians(228),.5)];cell('c1',.4,1.35,1.5,0.,H);cell('c2',1.6,4.5,1.5,2.);cell('c0',2.4,-1.2,1.3,1.);ht=halftube('capl',np.linspace(-11,11,200),.95,1.08,-1.5,1.5,wet('artw',sss=.35,scale=.1,cap=0,coat=.8,bump=.1),(.90,.45,.38),(.95,.6,.5));ht.location=(0,.3,-3.1);n=70;R_=RBC(n);p=r.uniform(0,1,(n,3));ax=r.normal(size=(n,3));N=150;b=ico(2)[0];v=np.concatenate([b*.6+V3(*o) for o in((.5,0,0),(-.35,.35,0),(-.35,-.4,.15))]);f=np.concatenate([ico(2)[1]+len(b)*i for i in range(3)]);T=Swarm('trop',N,mat('trm',(1.,.62,.08),.25,coat=.8,emit=(1.,.50,.05),es=.8),v,f);q=r.uniform(0,1,(N,4));MM=rots(N,r);src=np.array([[x,.4+1.4*math.cos(w),1.35+1.4*math.sin(w)] for x,w,_ in H])
     def fr(t):
-        R_.set(np.stack([-11+(p[:,0]*22+1.6*t)%22,.2+.5*p[:,1],-3.1+(p[:,2]-.5)*1.25],-1),ax,size=.62/7.8,thin=.55);u=np.clip((t-189.3)/5.2*1.5-q[:,0],0,1);i=(q[:,1]*3).astype(int);s=src[i]+np.stack([.5*(q[:,2]-.5),0*u,.3*(q[:,3]-.5)],-1);e=np.stack([s[:,0]+1.5*(q[:,2]-.5)+2.6*np.clip(u-.55,0,1)*2,-.45+.5*q[:,3],-3.1+(q[:,3]-.5)*1.1],-1);w=sm(0,.72,u)[:,None];c=s*(1-w)+e*w+np.stack([.5*np.sin(5*u+q[:,2]*6),-.7*np.sin(np.pi*w[:,0]),0*u],-1);T.set(c,.115*np.clip(u*12,0,1)+1e-5,MM);pin('trop',(1.2,-.9,-1.2));pin('cell',(-5.5,-1.0,1.6));pin('bl',(4.5,-.3,-3.1));cam(t,'o',(-2,-16,2),(1.5,-12.5,.2),(0,0,.2),(.3,0,-.5))
+        R_.set(np.stack([-11+(p[:,0]*22+1.6*t)%22,.2+.5*p[:,1],-3.1+(p[:,2]-.5)*1.25],-1),ax,size=.62/7.8,thin=.55);u=np.clip((t-189.3)/5.2*1.5-q[:,0],0,1);i=(q[:,1]*3).astype(int);s=src[i]+np.stack([.5*(q[:,2]-.5),0*u,.3*(q[:,3]-.5)],-1);e=np.stack([s[:,0]+1.5*(q[:,2]-.5)+2.6*np.clip(u-.55,0,1)*2,-.45+.5*q[:,3],-3.1+(q[:,3]-.5)*1.1],-1);w=sm(0,.72,u)[:,None];c=s*(1-w)+e*w+np.stack([.5*np.sin(5*u+q[:,2]*6),-.7*np.sin(np.pi*w[:,0]),0*u],-1);T.set(c,.115*np.clip(u*12,0,1)+1e-5,MM);pin('trop',(.1,-.6,-2.75));pin('cell',(-5.5,-1.0,1.6));pin('bl',(4.5,-.3,-3.1));cam(t,'o',(-2,-16,2),(1.5,-12.5,.2),(0,0,.2),(.3,0,-.5))
     return fr
 def p_():
     d=ecgscene();light((-6,-12,10),(-5,0,0),1500,5);light((8,-10,4),(-5,0,0),700,5,(.8,.9,1));g=lathe('vg',[(0,-4.9),(.75,-4.75),(1.15,-4.3),(1.2,-3.6),(1.2,4.6),(1.32,4.7),(1.32,4.9),(1.1,4.9),(1.08,-3.6),(1.0,-4.2),(0,-4.7)],glass('vgl',(.85,.95,1.),.10,.5),80);l=lathe('vb',[(0,-4.65),(.70,-4.5),(1.02,-4.1),(1.07,-3.6),(1.07,2.4),(0,2.4)],mat('vbm',(.42,.008,.012),.15,coat=.8,sss=.2),80);cp=lathe('vc',[(0,4.5),(1.36,4.5),(1.42,4.7),(1.42,6.0),(1.25,6.15),(0,6.15)],mat('vcm',(.45,.18,.62),.4,coat=.3),80);N=46;r=np.random.default_rng(2);a=r.uniform(-2.7,-.45,N);z=r.uniform(-3.6,2.0,N);T=hot('tg',(1.,.55,.06),1.2);q=Swarm('tv',N,mat('trm',(1.,.62,.08),.25,coat=.8,emit=(1.,.50,.05),es=2.6),sub=2)
@@ -326,19 +328,17 @@ def n1_():
     return fr
 def n2_():
     A,F=art()
-    def fr(t): A.set(.62-.22*S(252,255.5,t),cap=.34);F.set(A,3.4*(t-240)+.5*s_beat(t),t=t);cam(t,'2',(-3,-13,3),(1,-12,2.5),(0,0,-1.3),(0,0,-1.3))
+    def fr(t): A.set(.62-.22*S(252,255.5,t),cap=.34);F.set(A,3.4*(t-240)+.5*s_beat(t),t=t);cam(t,'2',(-3,-13,3),(1,-12,2.5),(0,0,-.1),(0,0,-.1))
     return fr
 def n3_():
     from human import Human
     dark(top=(.03,.10,.12));bodylight(1.);B=Body(col=(.16,.85,.72));h=B.h;X_=(1,0,0)
-    def aim_(P,sd,d1,d2):
-        u,l=['%s.%s'%(b,sd) for b in('upperarm01','lowerarm01')];m=arc(h.head[l]-h.head[u],np.asarray(d1,float));R=np.array(Matrix.Rotation(math.radians(m[1]),3,Vector(m[0])));P[u]=m;P[l]=arc(h.head['wrist.'+sd]-h.head[l],R.T@np.asarray(d2,float))
     fi=np.unique(np.concatenate([np.asarray(f) for f,g in zip(h.F,h.G) if g=='body']));b0=h.V[fi,2].min();pass
     def fr(t):
         f=1.05;a=math.sin(TAU*f*t);b=-a;kn=lambda p:max(0,math.sin(TAU*f*t+p+.95))**1.3;P={}
         for sd,s_,p in(('R',a,0.),('L',b,math.pi)):P['upperleg01.'+sd]=(X_,-26*s_-4);P['lowerleg01.'+sd]=(X_,50*kn(p)+5);P['foot.'+sd]=(X_,-9*kn(p)+6*s_)
-        for sd,s_,g in(('R',b,-1),('L',a,1)):an=.48*s_;aim_(P,sd,(.20*g,-math.sin(an)+.05,-math.cos(an)),(.10*g,-math.sin(an+.9),-math.cos(an+.9)))
-        P['spine03']=((0,0,1),5*a);v=h.pose(P);dz=b0-v[fi,2].min();B.mv(v+V3(0,0,dz));B.place(t,M=Matrix.Translation((0,0,dz)),f=1.5);cam(t,'3',(-17,-26,4),(-9,-30,3),(0,0,.6),(0,0,.6))
+        for sd,s_,g in(('R',b,-1),('L',a,1)):an=.48*s_;aim_(h,P,sd,(.20*g,-math.sin(an)+.05,-math.cos(an)),(.10*g,-math.sin(an+.9),-math.cos(an+.9)))
+        P['spine03']=((0,0,1),5*a);v=h.pose(P);dz=b0-v[fi,2].min();B.mv(v+V3(0,0,dz));B.place(t,M=Matrix.Translation((0,0,dz)),f=1.5);cam(t,'3',(-17,-28,4),(-9,-32,3),(0,0,1.7),(0,0,1.7))
     return fr
 def n4_():
     A,F=art();A.set(1.,**TEAR);K=Clot(A)
